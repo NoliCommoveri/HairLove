@@ -281,3 +281,35 @@ export function nearestTimes({ day, start, minutes, locId, ignoreHold, n = 3 }) 
   }
   return out.sort((a, b) => a[2] - b[2]).slice(0, n).sort((a, b) => (a[0] + String(a[1]).padStart(4, '0') > b[0] + String(b[1]).padStart(4, '0') ? 1 : -1));
 }
+
+// What no longer fits a booked visit or a waiting request after she changes her menu, hours or blocks
+// (decision 57): a size/length or add-on gone, the service no longer at that location, outside hours, a block.
+function fitNotes({ serviceId, size, len, addons = [], locId, day, start, minutes, ignoreId }) {
+  const out = [];
+  const s = service(serviceId), L = loc(locId);
+  if (s) {
+    if (Object.keys(s.grid || {}).length && (size || len) && !s.grid[`${size || ''}|${len || ''}`]) out.push(`${[size, len].filter(Boolean).join(' ')} is no longer on your menu`);
+    addons.filter((id) => !(s.addons || []).some((o) => o[0] === id)).forEach(() => out.push('An add-on is no longer on your menu'));
+    if (s.locs && L && !s.locs.includes(L.id)) out.push(`${s.name} is no longer offered at ${L.name}`);
+  }
+  if (day != null) out.push(...checks({ day, start, minutes, locId, ignoreId, ignoreHold: '§' }).filter((t) => !t.startsWith('Overlaps a hold') && !t.startsWith('Over the') && !/^Overlaps .*, with setup and cleanup$/.test(t)));
+  return out;
+}
+export const apptNotes = (a) => fitNotes({ serviceId: a.service, size: a.size, len: a.length, addons: a.addons, locId: a.loc, day: a.day, start: a.start, minutes: a.minutes, ignoreId: a.id });
+export function requestNotes(r) {
+  const e = requestEstimate(r);
+  return [...new Set([...r.people.flatMap((x) => fitNotes({ serviceId: x.service, size: x.size, len: x.len, addons: x.addons, locId: r.loc })),
+    ...(r.times.length ? fitNotes({ locId: r.loc, day: r.times[0][0], start: r.times[0][1], minutes: e.minutes }) : [])])];
+}
+// Booked visits and waiting requests that gained a note between two snapshots: notesNow() before, then after.
+export function notesNow() {
+  const d = D(), m = {};
+  d.appointments.filter((a) => a.status === 'confirmed' && a.day >= d.today).forEach((a) => { m[a.id] = apptNotes(a).join('|'); });
+  d.requests.filter((r) => r.status === 'requested').forEach((r) => { m[r.id] = requestNotes(r).join('|'); });
+  return m;
+}
+export function newlyAffected(before) {
+  const after = notesNow(), d = D();
+  const grew = (id) => after[id] && after[id] !== (before[id] || '');
+  return { appts: d.appointments.filter((a) => grew(a.id)), reqs: d.requests.filter((r) => grew(r.id)) };
+}

@@ -7,7 +7,8 @@ import { header, nav, icon, esc, toggle, info, wireInfo, sheet, toast, SAMPLE } 
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { money } from '../fmt.js';
-import { service } from '../model.js';
+import { service, notesNow, newlyAffected } from '../model.js';
+import { affectedSheet } from './affected.js';
 
 const CONSULT = [['never', 'Never'], ['new_client', 'New clients'], ['always', 'Always']];
 const HELP = {
@@ -190,10 +191,15 @@ function save(root, p) {
     addons: v.addons.map(([id, n, m, pr]) => [id, n, num(m), +String(pr).replace(/[^\d.]/g, '') || 0]) };
   delete out.errs; delete out.depOn;
   const s = p.id && service(p.id);
-  if (s) Object.assign(s, out);
-  else D.services.push({ ...out, id: `s${Date.now()}` });
-  toast(`${out.name} saved: from ${money(out.price)}`);
-  go('menu', { from: 'more' });
+  const done = () => { toast(`${out.name} saved: from ${money(out.price)}`); go('menu', { from: 'more' }); };
+  if (!s) { D.services.push({ ...out, id: `s${Date.now()}` }); done(); return; }
+  // A change that no longer fits booked visits or waiting requests asks first (decision 57).
+  const before = notesNow(), was = JSON.parse(JSON.stringify(s));
+  Object.assign(s, out);
+  const { appts, reqs } = newlyAffected(before);
+  if (!appts.length && !reqs.length) { done(); return; }
+  affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Cancel', onKeep: done,
+    onBack: () => { Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, was); } });
 }
 
 export const serviceEditor = { title: 'Service editor', render, mount };

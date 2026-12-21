@@ -490,3 +490,35 @@ test('delete a payment method: it leaves the list, past payments keep its name, 
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('a change that no longer fits a booked visit asks first; Save anyway marks the visit, Cancel puts it back', async () => {
+  const { page, errors } = await newPage();
+  // Remove the size/length a booked visit uses.
+  const a = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    const x = D.appointments.find((y) => y.status === 'confirmed' && y.day >= D.today && y.size && y.length && D.services.find((s) => s.id === y.service).grid[`${y.size}|${y.length}`]);
+    return { id: x.id, service: x.service, key: `${x.size}|${x.length}` };
+  });
+  await open(page, 'service', { id: a.service, from: 'menu' });
+  await page.click(`[data-delg="${a.key}"]`);
+  await page.click('[data-act=save]');
+  await page.waitForSelector('[data-fb=affected]');
+  assert.equal(await page.locator(`[data-fb="affected.appt.${a.id}"]`).count(), 1);
+  await page.click('[data-fb="affected.back"]');
+  const still = await page.evaluate(async (x) => !!(await import('./js/state.js')).state.data.services.find((s) => s.id === x.service).grid[x.key], a);
+  assert.equal(still, true);
+  await page.click('[data-act=save]');
+  await page.click('[data-fb="affected.keep"]');
+  await open(page, 'appointment', { id: a.id, from: 'today' });
+  assert.match(await page.textContent('[data-fb="appt.no-longer-fits"]'), /no longer on your menu/);
+  // Switching a location with visits booked lists them first.
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-kind=public][data-lid=L2]');
+  await page.waitForSelector('[data-fb=affected]');
+  assert.match(await page.textContent('[data-fb=affected]'), /full address/);
+  await page.click('[data-fb="affected.back"]');
+  assert.equal(await page.evaluate(async () => (await import('./js/state.js')).state.data.locations.find((l) => l.id === 'L2').kind), 'home');
+  assert.deepEqual(errors, []);
+  await page.close();
+});

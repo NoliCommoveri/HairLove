@@ -6,7 +6,7 @@ import { header, nav, icon, esc, panel, photo, face, toast, SAMPLE, pill } from 
 import { state, save } from '../state.js';
 import { go, redraw } from '../main.js';
 import { shortDate, range, time, monDayYear, money, clockOf, fromKey, nowMinutes } from '../fmt.js';
-import { client, service, loc, appt, guardianOf, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, runningLate, HAIR_SOURCE } from '../model.js';
+import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, runningLate, HAIR_SOURCE } from '../model.js';
 import { cancelSheet } from './cancel-sheet.js';
 import { paymentSheet } from './payment-sheet.js';
 
@@ -64,6 +64,7 @@ function render(p) {
       <p>${icon('calendar')}<span><b>${esc(shortDate(a.day))}</b> · ${range(a.start, a.minutes)}</span></p>
       <p>${icon(L.kind === 'home' ? 'home' : 'pin')}<b>${esc(L.name)}</b></p></div>
     <div class="status-bar ${cancelled ? 'is-bad' : ''}" data-fb="appt.status"><span>${status}</span><span class="sep"></span><span>${icon('card')}Deposit: ${depWord}</span></div>
+    ${(() => { const now = apptNotes(a); const left = (a.fitNotes || []).filter((t) => now.includes(t)); return a.status === 'confirmed' && left.length ? `<section class="card warn-card" data-fb="appt.no-longer-fits">${left.map((t) => `<p>${icon('triangle')} ${esc(t)}</p>`).join('')}</section>` : ''; })()}
   </section>`;
 
   const opts = [a.size && `Size: ${a.size}`, a.length && `Length: ${a.length}`].filter(Boolean).join(' • ');

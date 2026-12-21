@@ -7,7 +7,8 @@ import { header, nav, icon, esc, toggle, stepper, info, wireInfo, sheet, toast }
 import { state } from '../state.js';
 import { redraw } from '../main.js';
 import { time, shortDate } from '../fmt.js';
-import { client, service } from '../model.js';
+import { client, service, notesNow, newlyAffected } from '../model.js';
+import { affectedSheet } from './affected.js';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -128,21 +129,31 @@ function blockSheet(b) {
     const e = !label ? 'Enter a name, like Lunch.' : !v.days.length ? 'Pick at least one day.' : to <= from ? 'The end time must be after the start time.' : '';
     if (e) { el.querySelector('#bk-err').textContent = e; return; }
     Object.assign(v, { label, start: from, minutes: to - from, loc: el.querySelector('#bk-loc').value });
+    const before = notesNow(), was = b ? { ...b, days: [...b.days] } : null;
     if (isNew) D.blocks.push(v); else Object.assign(b, v);
     close();
     redraw();
-    toast(isNew ? 'Block added' : 'Block saved');
+    const { appts, reqs } = newlyAffected(before);
+    if (!appts.length && !reqs.length) { toast(isNew ? 'Block added' : 'Block saved'); return; }
+    affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Cancel',
+      onKeep: () => toast(isNew ? 'Block added' : 'Block saved'),
+      onBack: () => { if (isNew) D.blocks.splice(D.blocks.indexOf(v), 1); else Object.assign(b, was); redraw(); } });
   });
 }
 
 function mount(root, p) {
   const D = state.data;
-  root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { p.open = b.dataset.open; redraw(); root.querySelector(`[data-done="${p.open}"]`)?.focus({ preventScroll: true }); }));
+  root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { p.open = b.dataset.open; p.base = notesNow(); p.hoursWas = JSON.stringify(L(p.open).hours); redraw(); root.querySelector(`[data-done="${p.open}"]`)?.focus({ preventScroll: true }); }));
   const L = (id) => D.locations.find((l) => l.id === id);
   root.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => {
     const id = p.open;
     if (!L(id).name) { root.querySelector(`#${id}-name-err`).textContent = 'Enter a name.'; root.querySelector(`#${id}-name`).focus({ preventScroll: true }); return; }
-    p.open = ''; redraw(); root.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true });
+    const finish = () => { p.open = ''; redraw(); document.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true }); };
+    // Hours that no longer fit booked visits or waiting requests ask first (decision 57).
+    const { appts, reqs } = p.base ? newlyAffected(p.base) : { appts: [], reqs: [] };
+    if (!appts.length && !reqs.length) { finish(); return; }
+    affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Put hours back', onKeep: finish,
+      onBack: () => { if (p.hoursWas) L(id).hours = JSON.parse(p.hoursWas); redraw(); } });
   }));
   wireInfo(root, HELP);
   for (const loc of D.locations.filter((l) => l.id === p.open)) {
@@ -164,10 +175,17 @@ function mount(root, p) {
     else loc[what] = Math.max(0, Math.min(60, loc[what] + by * 5));
     redraw();
   }));
+  // Switching Public / Home while visits are booked there lists them first (decision 58).
   root.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
-    const loc = L(b.dataset.lid);
-    loc.kind = b.dataset.kind;
-    redraw();
+    const loc = L(b.dataset.lid), to = b.dataset.kind;
+    if (loc.kind === to) return;
+    const appts = D.appointments.filter((a) => a.loc === loc.id && a.status === 'confirmed' && a.day >= D.today);
+    const reqs = D.requests.filter((r) => r.loc === loc.id && r.status === 'requested');
+    const sw = () => { loc.kind = to; redraw(); };
+    if (!appts.length && !reqs.length) { sw(); return; }
+    affectedSheet({ title: `Switch ${loc.name} to ${to === 'home' ? 'Home' : 'Public'}`, withNotes: false,
+      lead: to === 'public' ? 'These clients will see the full address.' : 'These clients will see only the area until your release rule allows. Messages already sent keep the address.',
+      appts, reqs, keepLabel: 'Switch', backLabel: 'Cancel', onKeep: sw, onBack: () => {} });
   }));
   root.querySelectorAll('[data-rel]').forEach((b) => b.addEventListener('click', () => { L(b.dataset.lid).release = b.dataset.rel; redraw(); }));
   root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => deleteLocation(L(b.dataset.remove), p)));
