@@ -20,6 +20,7 @@ export function go(route, params = {}) {
 function routeName() {
   const r = location.hash.slice(1);
   if (PAGES[r]) return r;
+  if (['new', 'parent'].includes(state.hat)) return 'public';
   return state.hat === 'stylist' ? (state.signedIn ? 'today' : 'sign-in') : 'you-are';
 }
 

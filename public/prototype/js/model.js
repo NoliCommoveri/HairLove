@@ -148,7 +148,7 @@ export function family(c) {
     const gs = (c.guardians || []).map(client).filter(Boolean);
     return { guardians: gs, children: [] };
   }
-  return { guardians: [], children: (c.children || []).map(client).filter(Boolean) };
+  return { guardians: [], children: (c.children || []).map(client).filter((k) => k && !k.pending) };
 }
 // Everyone whose balance counts toward this person's family balance.
 export function familyOf(c) {
@@ -178,6 +178,7 @@ export const FORMS = {
 export const formsOf = (c) => D().forms.filter((f) => f.client === c.id).sort((a, b) => (a.day < b.day ? 1 : -1));
 
 // ---- Requests (§5.3, §6) ----
+// Someone new from a booking is `pending`, and out of her Clients, until she confirms (§3.9).
 export const request = (id) => D().requests.find((r) => r.id === id);
 export const holdOf = (r) => D().holds.find((h) => h.id === r.hold);
 export function requestEstimate(r) {

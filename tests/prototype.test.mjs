@@ -22,6 +22,8 @@ const SCREENS = [
   ['form', { client: 'c1' }], ['menu'], ['service', { id: 's1' }], ['time-menu'], ['locations'], ['locations', { open: 'L2' }],
   ['settings'], ['pay-methods'], ['needs-update'], ['not-sent'],
   ['request', { id: 'r1' }], ['request', { id: 'r2' }], ['request', { id: 'r3' }], ['to-send'], ['templates', { kind: 'confirm' }],
+  // S03c: booking's screens are opened by the flow below
+  ['public'], ['book'], ['my-page'],
   ['print'], ['print-edit', { t: 'card' }], ['print-edit', { t: 'sign' }], ['print-edit', { t: 'sheet' }],
 ];
 

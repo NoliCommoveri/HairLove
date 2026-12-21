@@ -102,7 +102,7 @@ function render(p) {
 }
 
 function pickClient(v) {
-  const list = (q) => state.data.clients.filter((c) => !c.archived && c.name.toLowerCase().includes(q.toLowerCase()))
+  const list = (q) => state.data.clients.filter((c) => !c.archived && !c.pending && c.name.toLowerCase().includes(q.toLowerCase()))
     .map((c) => `<button class="pick-row" data-cid="${c.id}" data-fb="picker.client.${c.id}">${face(c, 44)}<span>${esc(c.name)}${c.minor ? ' <span class="muted small">(child)</span>' : ''}</span>${icon('next')}</button>`).join('') || '<p class="empty">No clients match</p>';
   const { el, close } = sheet('Choose Client', `<label class="field"><span class="vh">Search clients</span><input id="pick-q" type="search" placeholder="Search clients" data-fb="picker.search"></label><div class="pick-list">${list('')}</div>`, { fb: 'picker' });
   const box = el.querySelector('.pick-list');

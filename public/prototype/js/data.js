@@ -22,7 +22,9 @@ export function makeData(T = todayKey()) {
   const salonDays = [2, 3, 4, 5, 6];
   const f1 = openAt(6, salonDays), f2 = openAt(f1 + 1, salonDays), f3 = openAt(f2 + 1, salonDays);
 
-  const stylist = { name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', email: '', website: '', logo: '' };
+  const stylist = { name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', email: '', website: '', logo: '',
+    // What her public page says (decision 59): one policy per line.
+    page: { photo: 'hero.jpg', about: 'Braids, installs, silk presses and color, by appointment.', policies: 'Deposits go toward your visit.\nCancel or move at least 48 hours ahead to keep your deposit.' } };
 
   // Hours per weekday (0 = Sunday): [open, close] in minutes, or null when closed.
   const wk = (days, open, close) => [0, 1, 2, 3, 4, 5, 6].map((i) => (days.includes(i) ? [open, close] : null));

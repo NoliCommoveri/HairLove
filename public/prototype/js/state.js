@@ -9,7 +9,7 @@ export const VERSION = '0.1';
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.data && s.data.today) return s;
+    if (s && s.data && s.data.today) { s.data.stylist.page ||= makeData().stylist.page; return s; }
   } catch { /* storage may be unavailable */ }
   return null;
 }
@@ -28,6 +28,7 @@ export function save() {
 export function resetData() {
   state.data = makeData();
   state.params = {};
+  state.book = null;
   save();
 }
 

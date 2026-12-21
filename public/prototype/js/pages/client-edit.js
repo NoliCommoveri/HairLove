@@ -2,6 +2,7 @@
 // status (incl. Blocked), minor, private notes; family: add a child or guardian, primary guardian,
 // remove a guardianship (with Undo), split off at 18. Also used for + Client.
 // Plan: §18.3 S42, §3.8, §3.9, §3.10, §4 (Client, Guardianship).
+import { AGES } from '../booking.js';
 import { header, nav, icon, esc, face, toggle, sheet, toast } from '../ui.js';
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
@@ -123,7 +124,7 @@ function mount(root, p) {
   };
   root.querySelector('[data-act=add-child]')?.addEventListener('click', () => {
     keep(root, v);
-    pickPerson('Add a child', D.clients.filter((x) => !x.archived && x.minor && !(c.children || []).includes(x.id)), 'addchild', (kid, name) => {
+    pickPerson('Add a child', D.clients.filter((x) => !x.archived && !x.pending && x.minor && !(c.children || []).includes(x.id)), 'addchild', (kid, name) => {
       kid ||= newClient(name, true);
       link(kid, c);
       redraw();
@@ -132,7 +133,7 @@ function mount(root, p) {
   });
   root.querySelector('[data-act=add-guardian]')?.addEventListener('click', () => {
     keep(root, v);
-    pickPerson('Add a guardian', D.clients.filter((x) => !x.archived && !x.minor && !(c.guardians || []).includes(x.id)), 'addguardian', (g, name) => {
+    pickPerson('Add a guardian', D.clients.filter((x) => !x.archived && !x.pending && !x.minor && !(c.guardians || []).includes(x.id)), 'addguardian', (g, name) => {
       g ||= newClient(name, false);
       link(c, g);
       redraw();
@@ -175,7 +176,7 @@ function mount(root, p) {
     if (Object.keys(v.errs).length) { redraw(); document.getElementById({ name: 'ce-name', phone: 'ce-phone', email: 'ce-email' }[Object.keys(v.errs)[0]])?.focus(); toast(Object.values(v.errs)[0]); return; }
     const fields = { name: v.name.trim(), phone: v.phone.trim(), email: v.email.trim(), contactBy: v.contactBy, marketingOk: v.marketingOk, pronouns: v.pronouns.trim(),
       birthday: v.birthday, referredBy: v.referredBy, tags: v.tags.split(',').map((t) => t.trim()).filter(Boolean), status: v.status, minor: v.minor,
-      age: v.minor ? +v.age || '' : undefined, notes: v.notes };
+      age: v.minor ? +v.age || (AGES.includes(c?.age) ? c.age : '') : undefined, notes: v.notes };
     let id = p.id;
     if (c) Object.assign(c, fields);
     else {

@@ -1,4 +1,4 @@
-// More tab: Menu, Locations & hours, To send, Message templates, Print studio and Settings (decision 46),
+// More tab: Menu, Locations & hours, To send, Message templates, My page (decision 59), Print studio and Settings (decision 46),
 // plus Lock now. Plan: decision 19, decision 46, §3.2.
 import { header, nav, icon, esc, toast } from '../ui.js';
 import { state } from '../state.js';
@@ -10,6 +10,7 @@ const ITEMS = [
   ['locations', 'Locations & hours', 'pin'],
   ['to-send', 'To send', 'send'],
   ['templates', 'Message templates', 'late'],
+  ['my-page', 'My page', 'store'],
   ['print', 'Print studio', 'printer'],
   ['settings', 'Settings', 'more'],
 ];

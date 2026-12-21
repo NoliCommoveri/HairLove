@@ -57,7 +57,7 @@ Each item has a working default so work can continue. Defaults are not decisions
 
 | # | Question | When | Working default |
 |---|---|---|---|
-| 36 | Is the prototype the right size (56 screens, mocked up per phase, under a strict no-simplification rule), now that selling is deferred? | Before P0 build | As written, with owner screens moved to a later round, and a 12-image stylist design guide instead of a mockup per screen (decision 16) |
+| 36 | Is the prototype the right size (57 screens, mocked up per phase, under a strict no-simplification rule), now that selling is deferred? | Before P0 build | As written, with owner screens moved to a later round, and a 12-image stylist design guide instead of a mockup per screen (decision 16) |
 | 37 | Who can recover production access and run a restore if Jen is unavailable? | R1 | Not set; needed for `docs/operations.md` |
 | 38 | Which real devices and assistive features are in acceptance testing? | P0 | Tiff's iPhone plus one lower-cost Android phone; the §18.6 checks |
 | 39 | When does the pilot end and the platform release begin? | After R4 | Decided at the pilot review |

@@ -1,4 +1,4 @@
-# 18.3 Screen list (56 mockups)
+# 18.3 Screen list (57 screens)
 
 Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, the screen shows the first items and **See more**. Where a screen has two states, they may be one image side by side or separate images (`S31a`, `S31b`).
 
@@ -12,7 +12,7 @@ The MVP is R1 and R2 (§19): its mockups are the Every round, R1 and R2 rows.
 |---|---|
 | Every round | S00, S37, S38, S39 |
 | R1 | S01, S02, S06–S13, S16–S18, S25, S26, S40–S46 |
-| R2 | S03–S05, S14, S15, S23, S24, S27–S30, S34, S35, S55 |
+| R2 | S03–S05, S14, S15, S23, S24, S27–S30, S34, S35, S55, S56 |
 | R3 | S31–S33, S47–S51, S54 |
 | R4 | S19–S22, S52, S53 |
 | Platform | S36 |
@@ -63,11 +63,12 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S53` **Figure detail** · R4: the records behind any report figure, with its basis and date range (§11.4).
 - `S54` **Receipt / invoice** · R3: the document (header with her business details, number, date, client; lines; totals; payment box on an invoice; her note if she wrote one), lines to leave off, Share PDF (Download PDF on a computer), Back (§25).
 - `S55` **Payment methods** · R2: her methods in order (↑ ↓), each with kind, her details, instructions, Deposits and At the visit ticks, and an on/off switch; + Method (§26).
+- `S56` **My page** · R2 (from More): the public page's hero photo, about and policies; View my page (§6.1).
 
 ## Client side
 - `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3); reviews (R5).
-- `S28` **Book 1: what** · R2: who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range.
-- `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration.
+- `S28` **Book 1: what** · R2: location, "Have you been to [stylist] before?", who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range; a "Consult first" tag where one applies.
+- `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration; consultation forms, optional.
 - `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you" with her deposit methods and the deposit amount (§26.3).
 - `S31` **Client page: upcoming** · R3, in two states:
   - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions, and the deposit's invoice while it's owed (§25.4); Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.
