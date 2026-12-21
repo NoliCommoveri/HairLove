@@ -250,6 +250,18 @@ export function makeData(T = todayKey()) {
     sheet: { template: 'sheet', style: 'photo', bg: '#4b1a72', ink: '#ffffff', photo: 'hair-braids.jpg', title: 'Hair by Tiff', line: 'Braids · Installs · Silk Press', handle: '@hairbytiff', phone: true, code: 'H9C5', source: 'Print-at-home cards', back: false },
   };
 
-  return { fullPacks: true, today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
+  // The owner's view (S34, S35): account-level counts only, never a stylist's clients or money (§14.3).
+  const kinds = [['Verify an email', 6, 0], ['Recovery code', 2, 1], ['Security alert', 4, 0], ['Client email check', 7, 2], ['Client’s lost link', 4, 0]];
+  const sentBefore = [18, 22, 9, 14, 31, 27, 12, 16, 20, 35, 41, 19, 11, 24, 28, 33, 17, 13, 21, 26, 38, 44, 15, 10, 19, 29, 34, 18, 12];
+  const owner = {
+    email: { cap: 80, warn: 60, clientCap: 40, kinds, days: [...sentBefore, kinds.reduce((t, k) => t + k[1], 0)] },
+    stylists: [
+      { id: 'st1', me: true, name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', slug: 'tiff', status: 'active', photos: 214, requests: 31, emails: 5, version: '0.1', synced: 'Today, 9:12 AM', failed: 0, codes: [] },
+      { id: 'st2', name: 'Jordan Sample', business: 'Sample Studio One', phone: '(555) 010-0151', slug: 'jordansample', status: 'active', photos: 86, requests: 12, emails: 11, version: '0.1', synced: 'Today, 8:40 AM', failed: 2, codes: ['PHOTO_TOO_BIG', 'OFFLINE'] },
+      { id: 'st3', name: 'Casey Sample', business: 'Sample Studio Two', phone: '(555) 010-0152', slug: 'caseysample', status: 'paused', photos: 40, requests: 0, emails: 0, version: '0.0', synced: `${d(-12)}`, failed: 0, codes: [] },
+    ],
+  };
+
+  return { fullPacks: true, owner, today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
     requests, forms, outbox, templates, drafts, actuals, settings, prints, tips: {}, online: true };
 }

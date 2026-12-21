@@ -1,0 +1,24 @@
+/* Accessibility (§18.6), loaded last: room to tap, and text at 200%. */
+
+/* Controls drawn a little smaller than 44px take taps from just past their edge. */
+.btn.sm, .btn.l, .appt-contact .btn, .seg button, .tabs button, .filters button, .check, .info-btn, .ph-btn, .hdr-btn, .ph-chip, .stepper button, .qa-more, .toast-undo, .tbl .del { position: relative; }
+.btn.sm::after, .btn.l::after, .appt-contact .btn::after, .seg button::after, .tabs button::after, .filters button::after, .check::after, .info-btn::after, .ph-btn::after, .hdr-btn::after, .ph-chip::after, .stepper button::after, .qa-more::after, .toast-undo::after, .tbl .del::after { content: ""; position: absolute; inset: -4px 0; }
+.check > * { position: relative; z-index: 1; }
+.switch::before { content: ""; position: absolute; inset: -7px 0; }
+
+/* At 200% the page is laid out half as wide: rows wrap, and wide tables scroll inside their panel. */
+@media (max-width: 300px) {
+  h1, h2, h3, p, b, .kv, .btn { overflow-wrap: anywhere; min-width: 0; }
+  .btn, .btn.sm { max-width: 100%; white-space: normal; flex-shrink: 1; }
+  .panel { overflow-x: auto; }
+  .ph, .pc-top, .sec-h, .own-line { flex-wrap: wrap; }
+  .pill { white-space: normal; }
+  .appt-name, .own-row .kv { min-width: 0; }
+  .appt-line { grid-template-columns: minmax(0, 1fr); }
+  .prof { grid-template-columns: minmax(0, 1fr); }
+  .prof-who h1 { padding-right: 0; }
+  .stepper, .steps .stepper { grid-template-columns: 34px minmax(0, 1fr) 34px; max-width: 100%; }
+  .stepper > * { min-width: 0; }
+  .rq-top { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}

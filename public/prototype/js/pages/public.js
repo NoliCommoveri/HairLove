@@ -22,7 +22,7 @@ export function serviceRow(s, attrs, fb, been) {
 // Her photo in Sign in's branded top. The sample photo already has the waves drawn in.
 export function heroTop({ back = '', small = false } = {}) {
   const B = state.data.stylist, own = B.page.photo !== 'hero.jpg';
-  return `<div class="brand pub-top ${small ? 'small-top' : ''}">
+  return `<div role="banner" class="brand pub-top ${small ? 'small-top' : ''}">
     <div class="pub-hero"><img class="brand-hero ${own ? 'own' : ''}" src="${esc(photoSrc(B.page.photo))}" alt="" width="780" height="506">
       ${own || small ? '<svg class="hdr-wave" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C90 30 180 0 270 8 C320 12 360 18 390 6 L390 26 L0 26Z" fill="rgba(200,160,240,.55)"/><path d="M0 16 C100 30 200 6 290 14 C340 18 370 22 390 14 L390 26 L0 26Z" fill="var(--bg)"/></svg>' : ''}${back}</div>
     <${small ? 'p' : 'h1'} class="pub-name">${esc(B.business)}</${small ? 'p' : 'h1'}>

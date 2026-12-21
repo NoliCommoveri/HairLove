@@ -48,7 +48,7 @@ function edit(p) {
       <label class="sw-row" data-fb="printedit.phone"><span>Show phone</span><input type="checkbox" role="switch" class="switch" data-chk="phone" ${d.phone ? 'checked' : ''} data-fb="printedit.phone.on"></label>
       <div class="pair two"><label class="field"><span>Background</span><input type="color" data-txt="bg" value="${esc(d.bg)}" data-fb="printedit.bg"></label>
         <label class="field"><span>Text ${info('printedit.color-info', 'Colors')}</span><input type="color" data-txt="ink" value="${esc(d.ink)}" data-fb="printedit.ink"></label></div>
-      ${d.style === 'photo' ? `<div class="field"><span>Photo</span><div class="pr-photos" role="group" data-fb="printedit.photo">${PHOTOS.map((f) => `<button aria-pressed="${d.photo === f}" data-set="photo" data-val="${f}" data-fb="printedit.photo.${f.split('.')[0]}">${photo(f, 'Your work', 'ph-sq', 56)}</button>`).join('')}</div></div>` : ''}
+      ${d.style === 'photo' ? `<div class="field"><span>Photo</span><div class="pr-photos" role="group" data-fb="printedit.photo">${PHOTOS.map((f, i) => `<button aria-label="Photo ${i + 1}" aria-pressed="${d.photo === f}" data-set="photo" data-val="${f}" data-fb="printedit.photo.${f.split('.')[0]}">${photo(f, 'Your work', 'ph-sq', 56)}</button>`).join('')}</div></div>` : ''}
       <label class="field"><span>Short-link source</span><input data-txt="source" value="${esc(d.source)}" data-fb="printedit.source"></label>
       <p class="small muted" data-fb="printedit.link">${esc(shortLink(d.code))}</p>
     </section>
@@ -58,12 +58,12 @@ function edit(p) {
   </main>${nav('more')}`;
 }
 
-async function pdfFile(t) {
+export async function pdfFile(t) {
   const D = state.data, d = D.prints[t];
   const b = await makePdf(t, d, D.stylist);
   return new File([b], fileName(D.stylist.name, t, d), { type: 'application/pdf' });
 }
-function download(f) {
+export function download(f) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(f); a.download = f.name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);

@@ -30,11 +30,11 @@ function screen(locked) {
   const rest = locked ? '' : `
     <button class="btn o block" data-go="recover" data-fb="signin.recovery-sheet">${icon('sheetLock')}Use my recovery sheet</button>
     <button class="btn o block" data-go="recover-email" data-fb="signin.email-code">${icon('mail')}Email me a code</button>`;
-  return `<div class="signin">${brandTop()}
+  return `<main class="signin"><h1 class="vh">${locked ? 'Locked' : 'Sign in'}</h1>${brandTop()}
     ${locked ? `<p class="locked-tag"><span class="pill">${icon('lock')}Locked</span></p>` : ''}
     <div class="signin-btns">${first}${rest}</div>
     <img class="brand-foot" src="img/hero-foot.jpg" alt="" width="780" height="140">
-  </div>`;
+  </main>`;
 }
 
 function mount(root) {

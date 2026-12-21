@@ -5,6 +5,8 @@ import { state, save } from './state.js';
 import { icon, setBadges } from './ui.js';
 import { counts } from './model.js';
 import { PAGES } from './pages/index.js';
+import { startComments } from './comments.js';
+import { startUpdates } from './updates.js';
 
 setBadges(counts);
 const app = document.getElementById('app');
@@ -21,6 +23,7 @@ function routeName() {
   const r = location.hash.slice(1);
   if (PAGES[r]) return r;
   if (['new', 'parent'].includes(state.hat)) return 'public';
+  if (state.hat === 'owner') return 'owner';
   return state.hat === 'stylist' ? (state.signedIn ? 'today' : 'sign-in') : 'you-are';
 }
 
@@ -32,6 +35,7 @@ function draw(toTop) {
   const focusId = document.activeElement?.id;
   current = r;
   app.innerHTML = page.render(state.params) + protoButton(page);
+  document.body.dataset.screen = r;
   document.title = `${page.title} · HairLove Prototype`;
   page.mount?.(app, state.params);
   if (keepScroll) {
@@ -40,6 +44,7 @@ function draw(toTop) {
   } else {
     window.scrollTo(0, 0);
   }
+  document.dispatchEvent(new CustomEvent('proto:drawn'));
 }
 export const redraw = () => { save(); draw(false); };
 
@@ -56,4 +61,6 @@ document.addEventListener('click', (e) => {
   go(t.dataset.go, p);
 });
 window.addEventListener('hashchange', () => draw(true));
+startComments();
+startUpdates();
 draw(true);

@@ -2,9 +2,9 @@
 // Saved in this browser under "proto:" keys so a reload keeps your place; Reset sample data restores it.
 // Plan: §17.2 (proto: storage keys), §17.3 (the "You are…" switcher).
 import { makeData } from './data.js';
+export { VERSION } from './version.js';
 
 const KEY = 'proto:state:v2';
-export const VERSION = '0.1';
 
 // Data saved while the grid held extra packs (1 to start, plus the cell) becomes the full number (decision 68).
 function fullPacks(D) {
@@ -19,7 +19,7 @@ function fullPacks(D) {
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.data && s.data.today) { s.data.stylist.page ||= makeData().stylist.page; fullPacks(s.data); return s; }
+    if (s && s.data && s.data.today) { s.data.stylist.page ||= makeData().stylist.page; s.data.owner ||= makeData().owner; fullPacks(s.data); return s; }
   } catch { /* storage may be unavailable */ }
   return null;
 }

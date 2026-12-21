@@ -104,7 +104,7 @@
 .ev.loc1 { background: var(--loc-1); border-left: 3px solid var(--loc-1-bar); }
 .ev.loc2 { background: var(--loc-2); border-left: 3px solid var(--loc-2-bar); }
 .ev.loc3 { background: var(--loc-3); border-left: 3px solid var(--loc-3-bar); }
-.ev.is-done { opacity: .6; }
+.ev.is-done { opacity: .8; }
 .ev b, .hold b { font-weight: 700; }
 .ev .in, .hold .in { display: none; }
 @container (max-width: 46px) { .ev .fn, .hold .fn { display: none; } .ev .in, .hold .in { display: block; } }
@@ -158,7 +158,7 @@
 /* Appointment form (S08) */
 .form .who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; align-items: center; }
 .sec-btn { margin-left: auto; flex: none; min-width: auto; font-size: 16px; }
-.form .who h3 { font-size: 22px; }
+.form .who h2 { font-size: 22px; }
 .est { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; color: var(--accent); font-weight: 600; }
 .est .link-btn { font-weight: 400; padding: 0 4px; }
 .addons { border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px 6px; margin: 0; }

@@ -24,6 +24,9 @@ const SCREENS = [
   ['request', { id: 'r1' }], ['request', { id: 'r2' }], ['request', { id: 'r3' }], ['to-send'], ['templates', { kind: 'confirm' }],
   // S03c: booking's screens are opened by the flow below
   ['public'], ['book'], ['my-page'],
+  // S03d
+  ['owner'], ['owner', { span: 30 }], ['owner-stylist', { id: 'st1' }], ['owner-stylist', { id: 'st2' }], ['owner-stylist', { id: 'st3' }],
+  ['questions', { at: 0 }], ['questions', { at: 2 }], ['questions', { at: 24 }], ['phone-check'], ['my-comments'],
   ['print'], ['print-edit', { t: 'card' }], ['print-edit', { t: 'sign' }], ['print-edit', { t: 'sheet' }],
 ];
 
@@ -521,6 +524,29 @@ test('a change that no longer fits a booked visit asks first; Save anyway marks 
   assert.match(await page.textContent('[data-fb=affected]'), /full address/);
   await page.click('[data-fb="affected.back"]');
   assert.equal(await page.evaluate(async () => (await import('./js/state.js')).state.data.locations.find((l) => l.id === 'L2').kind), 'home');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('text at 200%: nothing is past the edge or cut off, and every icon button has a name', async () => {
+  const { page, errors } = await newPage(195); // a 390px phone zoomed to 200% lays out at 195px
+  for (const [route, params, view] of SCREENS) {
+    await open(page, route, params, view);
+    const bad = await page.evaluate(() => {
+      const W = document.documentElement.clientWidth, out = [];
+      const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) return true; return false; };
+      for (const el of document.querySelectorAll('#app *')) {
+        const r = el.getBoundingClientRect();
+        if (r.width && !el.closest('.vh') && r.right > W + 1 && !scrolls(el)) out.push(`past: ${el.className || el.tagName}`);
+        // A week column is as narrow as the week allows; Day shows it in full.
+        else if (!el.matches('.vh, .ev, .hold') && el.innerText && /hidden|clip/.test(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 2) out.push(`cut: ${el.className}`);
+      }
+      for (const b of document.querySelectorAll('button, a[href]')) if (!(b.getAttribute('aria-label') || b.innerText || b.textContent).trim()) out.push(`no name: ${b.outerHTML.slice(0, 80)}`);
+      if (!document.querySelector('h1')) out.push('no heading');
+      return out.slice(0, 5);
+    });
+    assert.deepEqual(bad, [], `${route} ${JSON.stringify(params || {})} at 200%`);
+  }
   assert.deepEqual(errors, []);
   await page.close();
 });

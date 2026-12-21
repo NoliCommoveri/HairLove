@@ -33,6 +33,12 @@ import { book } from './book.js';
 import { bookHair } from './book-hair.js';
 import { bookWhen } from './book-when.js';
 
+import { owner } from './owner.js';
+import { ownerStylist } from './owner-stylist.js';
+import { questions } from './questions.js';
+import { phoneCheck } from './phone-check.js';
+import { myComments } from './my-comments.js';
+
 export const PAGES = {
   'you-are': youAre,
   'sign-in': signIn,
@@ -71,6 +77,11 @@ export const PAGES = {
   book,
   'book-hair': bookHair,
   'book-when': bookWhen,
+  owner,
+  'owner-stylist': ownerStylist,
+  questions,
+  'phone-check': phoneCheck,
+  'my-comments': myComments,
   more,
   'not-built': notBuilt,
 };

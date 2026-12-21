@@ -45,7 +45,7 @@ function render(p) {
   const end = endOf(v);
   const minutes = end - v.start;
 
-  const who = c ? `<div class="who">${face(c, 64, 'ph-sq')}<div><h3>${esc(c.name)}</h3><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
+  const who = c ? `<div class="who">${face(c, 64, 'ph-sq')}<div><h2>${esc(c.name)}</h2><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
     : `<button class="btn o block" data-act="pick" data-fb="form.choose-client">${icon('search')}Choose Client</button>`;
 
   const locs = D.locations.length === 1

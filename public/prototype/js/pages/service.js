@@ -58,7 +58,7 @@ function render(p) {
     <td><input data-a="${i}" data-j="3" value="${pr}" inputmode="decimal" aria-label="${esc(n)} price" data-fb="service.addon.${i}.price"></td>
     <td><button class="del" data-dela="${i}" aria-label="Remove ${esc(n)}" data-fb="service.addon.${i}.delete">${icon('trash')}</button></td></tr>`).join('');
 
-  return `${header({ back: 'Menu', backTo: 'menu', backParams: { from: 'more' }, right: `<button class="hdr-btn" data-act="save" data-fb="service.save-top">Save</button>` })}<main class="page form">
+  return `${header({ back: 'Menu', backTo: 'menu', backParams: { from: 'more' }, right: `<button class="hdr-btn" data-act="save" data-fb="service.save-top">Save</button>` })}<main class="page form"><h1 class="vh">Service</h1>
     <section class="panel" data-fb="service.main"><h2 class="ph">${icon('scissors')}<span class="grow">${s ? 'Edit Service' : 'Add Service'}</span></h2>
       <div class="pb">
         <div class="grid2"><label class="field"><span>Service Name <b class="req-mark">*</b></span><input id="sv-name" value="${esc(v.name)}" data-fb="service.name"></label>
