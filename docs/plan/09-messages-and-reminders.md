@@ -15,7 +15,7 @@
 - A filled-in sample is shown before anything goes out.
 
 ## 9.3 Reminders without the server sending anything
-- **Calendar alerts on the client's phone:** every confirmation includes **Add to my calendar**, an `.ics` with alarms 2 days and 2 hours before, her prep text, and the address only if released (§7). The client page also offers **Subscribe to my appointments**: a private `webcal:` feed per client with its own revocable token, which updates when she moves or cancels an appointment.
-- **Her Outbox ("To send"):** Today shows what's due (new links, confirmations, 48-hour reminders for clients without the calendar, aftercare, rebook nudges, renewal reminders), each one tap away and grouped so a morning run takes a minute. Unsent items stay until she sends or skips them. Marketing texts only go to clients with `marketing_ok`.
+- **Calendar alerts on the client's phone** (from R3, on the client page): every confirmation includes **Add to my calendar**, an `.ics` with alarms 2 days and 2 hours before, her prep text, and the address only if released (§7). The client page also offers **Subscribe to my appointments**: a private `webcal:` feed per client with its own revocable token, which updates when she moves or cancels an appointment.
+- **Her Outbox ("To send"):** Today shows what's due (new links, confirmations, 48-hour reminders for clients without the calendar (every client until R3), aftercare, rebook nudges, renewal reminders), each one tap away and grouped so a morning run takes a minute. Unsent items stay until she sends or skips them. Marketing texts only go to clients with `marketing_ok`.
 - **Group messages** (e.g. "I'm out sick, all of today's clients") open one text per client in turn, with **Next client →**, because iOS won't reliably prefill a group text.
 - **Her own alerts:** web push to her installed app for new requests, lost-link asks and holds about to expire. Each push opens the right screen.
