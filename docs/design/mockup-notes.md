@@ -36,7 +36,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 
 **S01 Sign in**
 - Add the locked state: Unlock with Face ID (§3.2).
-- **Ask Jen:** "Need help signing in? ⓘ" and the "or" divider.
+- Drop "Need help signing in? ⓘ" and the "or" divider (Jen, Dec 21 2026). The screen ends at the three buttons.
 
 **S02 Today**
 - Group appointments by location.

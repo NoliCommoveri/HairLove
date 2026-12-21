@@ -25,3 +25,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 21. **No more mockups** (Jen, Dec 21 2026): client, owner and prototype-only screens follow the same design guide as the stylist side. The ChatGPT brief is retired. Changed in §18.1 and the design notes.
 22. **Reschedule and cancel from the Appointment screen** (Jen, Dec 21 2026): Reschedule opens the appointment form filled in; Cancel is a sheet with the reason and the cancellation policy applied. No separate screens. Changed in §18.3 and the design notes.
 23. **No count tiles on the week calendar** (Jen, Dec 21 2026): the counts stay on Today; the grid takes the room. Changed in the design notes.
+24. **Sign in ends at its three buttons** (Jen, Dec 21 2026): no "Need help signing in? ⓘ" and no "or" divider. Changed in the design notes.

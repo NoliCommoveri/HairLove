@@ -1,6 +1,6 @@
-# S02: Prototype build
+# S03: Prototype build
 
-**Goal:** the clickable prototype, built screen by screen to match the mockups, with sample data, published as the review artifact.
+**Goal:** the clickable prototype, built screen by screen in the design guide's look (`docs/design/mockup-notes.md`), starting with the shared stylesheet, with sample data, published as the review artifact.
 
 **Blocker:** none. The open items in `docs/design/questions.md` are asked before their screen is built. The stylist-side guide images are in `docs/design/mockups/`.
 
