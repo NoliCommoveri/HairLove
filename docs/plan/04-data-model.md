@@ -7,7 +7,7 @@
 
 **Business setup**
 - **Stylist:** `name`, `business_name`, `time_zone`, `bio`, `policies`, `deposit_rules`, `payment_handles` (Cash App, Zelle, Venmo…), `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
-- **Location:** `name`, `kind` (`salon` / `home` / `mobile`), `address` (private), `public_area`, `arrival_notes`, `address_release` (`public` / `on_confirm` / `on_deposit` / `hours_before`), `release_hours_before`, `facilities` (e.g. `sink`, `dryer`), `open_hours`, `setup_minutes`, `cleanup_minutes`.
+- **Location:** each stylist has **1 to 3**, in any mix of types (Jen, Dec 21 2026). `name`, `kind` (`public` / `home`), `address` (private), `public_area`, `arrival_notes`, `address_release` (`public` / `on_confirm` / `on_deposit` / `hours_before`), `release_hours_before`, `facilities` (e.g. `sink`, `dryer`), `open_hours`, `setup_minutes`, `cleanup_minutes`.
 - **AvailabilityRule:** weekday, start and end, location, effective dates.
 - **Block:** one-off or recurring (meals, breaks, personal commitments, vacation, salon closed).
 

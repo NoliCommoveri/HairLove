@@ -42,7 +42,8 @@
 **Address disclosure**
 - An unreleased home address is absent from page source, API responses, `.ics` files, calendar feeds, message templates and downloadable summaries.
 - Rescheduling, cancelling or changing location re-runs the rule.
-- Salon and home locations each follow their own setting.
+- Public and home locations each follow their own setting.
+- A stylist has 1 to 3 locations; a fourth is refused, and only her own locations appear on any screen, form or page.
 
 **Booking and routing**
 - A booking request stays attached to the stylist from its slug.

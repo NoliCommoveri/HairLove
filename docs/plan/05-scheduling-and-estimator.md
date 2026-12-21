@@ -31,4 +31,4 @@ The same checks apply to online requests, manual entries, drag-and-drop and offl
 - holds;
 - no slot that runs past the end of the working day (offered as "starts by X" instead).
 
-For her own manual entries and walk-ins she may **override** a warning, with the reason recorded in ChangeLog. Clients never can. Long services can be split into two linked appointments. Travel time and fees exist only if she works mobile.
+For her own manual entries and walk-ins she may **override** a warning, with the reason recorded in ChangeLog. Clients never can. Long services can be split into two linked appointments. Travel time and fees exist only if a mobile type is added (§22 #40).

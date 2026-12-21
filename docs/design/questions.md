@@ -1,3 +1,3 @@
 # Design questions for Jen
 
-None yet.
+None open. Build notes are in `mockup-notes.md`.
