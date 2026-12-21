@@ -45,7 +45,7 @@ const ONLY = process.argv.slice(3);
       go(r, p);
     }, [route, params]);
     // Fixed bars would land mid-page in a full-page shot: put them at the end of the page instead.
-    await page.addStyleTag({ content: '.nav{position:static!important;transform:none!important;margin:0 auto}.proto-btn,.cm-btn{display:none!important}.fab{position:absolute!important}main.page{padding-bottom:12px!important}' });
+    await page.addStyleTag({ content: '.nav{position:relative!important;left:0!important;transform:none!important;margin:0 auto}.proto-btn,.cm-btn{display:none!important}.fab{position:absolute!important}main.page{padding-bottom:12px!important}' });
     await page.waitForTimeout(400);
     const shot = await page.screenshot({ fullPage: true });
     const guide = fs.readFileSync(path.join(GUIDE, `${id}.jpg`)).toString('base64');

@@ -558,3 +558,22 @@ test('room to tap never moves a control: Edit stays in the corner of the client 
   assert.ok(edit.top - card.top < 20 && card.right - edit.right < 20);
   await page.close();
 });
+
+test('the look: ribbons on every stylist screen, and a client’s name never sits under Change Client', async () => {
+  for (const width of [320, 390]) {
+    const { page } = await newPage(width);
+    for (const [route, params] of [['you-are'], ['today'], ['requests'], ['clients'], ['client', { id: 'c1' }], ['locations']]) {
+      await open(page, route, params);
+      assert.equal(await page.locator('.hdr .hdr-art').count(), 1, `header ribbons on ${route}`);
+      if (route !== 'you-are') assert.equal(await page.locator('.nav .nav-art').count(), 1, `navigation ribbons on ${route}`);
+    }
+    await open(page, 'edit-appointment', { id: 'a2', from: 'today' });
+    const hit = await page.evaluate(() => {
+      const r = document.createRange(); r.selectNodeContents(document.querySelector('.who h2'));
+      const a = r.getBoundingClientRect(), b = document.querySelector('.sec-btn').getBoundingClientRect();
+      return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+    });
+    assert.equal(hit, false, `name under the button at ${width}px`);
+    await page.close();
+  }
+});

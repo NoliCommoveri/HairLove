@@ -2,8 +2,8 @@
 
 /* Controls drawn a little smaller than 44px take taps from just past their edge. */
 /* :where() so a control placed elsewhere (Edit on the client profile) keeps its place. */
-:where(.btn.sm, .btn.l, .appt-contact .btn, .seg button, .tabs button, .filters button, .check, .info-btn, .ph-btn, .hdr-btn, .ph-chip, .stepper button, .qa-more, .toast-undo, .tbl .del) { position: relative; }
-.btn.sm::after, .btn.l::after, .appt-contact .btn::after, .seg button::after, .tabs button::after, .filters button::after, .check::after, .info-btn::after, .ph-btn::after, .hdr-btn::after, .ph-chip::after, .stepper button::after, .qa-more::after, .toast-undo::after, .tbl .del::after { content: ""; position: absolute; inset: -4px 0; }
+:where(.btn, .choice, .link-btn, .round-back, .x, .appt-contact .btn, .seg button, .tabs button, .filters button, .check, .info-btn, .ph-btn, .hdr-btn, .ph-chip, .stepper button, .qa-more, .toast-undo, .tbl .del) { position: relative; }
+.btn::after, .choice::after, .link-btn::after, .round-back::after, .appt-contact .btn::after, .seg button::after, .tabs button::after, .filters button::after, .check::after, .info-btn::after, .ph-btn::after, .hdr-btn::after, .ph-chip::after, .stepper button::after, .qa-more::after, .toast-undo::after, .tbl .del::after { content: ""; position: absolute; inset: -5px 0; }
 :where(.check > *) { position: relative; z-index: 1; }
 .switch::before { content: ""; position: absolute; inset: -7px 0; }
 

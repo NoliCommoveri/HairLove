@@ -29,7 +29,7 @@ function row(a, now) {
   const [t1, t2] = range(a.start, a.minutes).split(' – ');
   return `<button class="appt-row" data-go="appointment" data-params='{"id":"${a.id}","from":"today"}' data-fb="today.appt.${a.id}">
     <span class="appt-time"><b>${t1} –</b><b>${t2}</b><span class="chip">${icon(L.kind === 'home' ? 'home' : 'pin')}${esc(L.name)}</span></span>
-    ${photo(a.hairPhoto || c.photo, '', 'ph-sq appt-ph', 76)}
+    ${photo(a.hairPhoto || c.photo, '', 'ph-sq appt-ph', 66)}
     <span class="appt-info">
       <span class="row-top"><b class="appt-name">${esc(c.name)}</b>${statusPill(a, late)}</span>
       <span>${esc(s.name)} • ${length(a.minutes)}</span>

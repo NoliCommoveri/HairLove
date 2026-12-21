@@ -24,7 +24,7 @@ function matches(c, u) {
 function row(c) {
   const last = lastOf(c), next = nextOf(c);
   return `<button class="client-row card" data-go="client" data-params='{"id":"${c.id}","from":"clients"}' data-fb="clients.row.${c.id}">
-    ${face(c, 72, 'ph-sq')}
+    ${face(c, 62, 'ph-sq')}
     <span class="kv"><b class="client-name">${esc(c.name)}</b>
       <span>Last visit: ${last ? monDay(last.day) : 'Never'}</span>
       <span>Next: ${next ? `${monDay(next.day)}, ${time(next.start)}` : 'Not booked'}</span></span>
