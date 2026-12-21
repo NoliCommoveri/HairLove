@@ -10,7 +10,7 @@ Check current pricing at build time; these are expectations, not quotes.
 | Email (Resend free plan) | $0 within its daily and monthly limits | security only; needs SPF/DKIM records |
 | Web Push | free (VAPID) | iPhone: only once installed to the Home Screen |
 | Card payments (later) | processor % + fixed fee per charge | |
-| Prototype | Pages + small Worker + D1, free tier | |
+| Prototype | served by the app's Worker, plus D1, free tier | |
 
 - **Tiff pays hosting for every stylist she sells to.** Per-stylist usage and quotas show in the Owner section, so one heavy user can't run up her bill. Price access to cover it.
 - A usage page in the stylist app (photos stored, requests this month), with a warning near free-tier limits.

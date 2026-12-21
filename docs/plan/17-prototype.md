@@ -14,7 +14,7 @@ The prototype answers whether Tiff can comfortably:
 It also proves on a real iPhone: passkeys, photo upload, PDF download, share buttons and calendar files. It stays lightweight. Simulated payments, messages, email and security actions are **labeled as simulated** so nobody mistakes them for the real thing. Don't build production-grade infrastructure just to support prototype feedback, unless that infrastructure is itself what's being tested.
 
 ## 17.2 Hosting
-- After Jen approves it (§18.5), it's deployed at **`https://hairlove.immotus.app/prototype/`**, on the same Cloudflare Pages project and Worker as the real app, deployed from the repo on every push.
+- After Jen approves it (§18.5), it's deployed at **`https://hairlove.immotus.app/prototype/`**, served by the same Worker as the real app. Cloudflare builds and deploys it from `main` on every push, like the app.
 - `prototype` is a reserved slug (§2.2), so `/prototype/` can't clash with a stylist. Other casings (e.g. `/Prototype`) redirect to `/prototype/`.
 - **Kept apart from the real app on the same host:**
   - its service worker has **scope `/prototype/`**, and the app's service worker never caches `/prototype/`;
