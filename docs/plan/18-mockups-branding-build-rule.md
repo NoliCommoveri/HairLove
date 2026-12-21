@@ -90,7 +90,7 @@ Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, t
 - Interactions the images can't show (taps, sheets, transitions) follow this plan.
 
 ## 18.5 The review artifact
-- Publish the prototype as a **claude.ai artifact** titled **"HairLove Prototype (review)"**: a multi-file publish of the prototype folder, sample photos included. Read the artifact guide's pages topic before the first publish.
+- Publish the prototype as a **claude.ai artifact** titled **"HairLove Prototype"**: a multi-file publish of the prototype folder, sample photos included. Read the artifact guide's pages topic before the first publish.
 - Keep its URL in the repo's README and CLAUDE.md. Republish to the **same** artifact each round, never a new one.
 - In the artifact, the switcher and every screen work with sample data. Comment mode is shown, but its Send says "Review copy: use the artifact's comments", because there's no Worker yet. Jen leaves notes as artifact comments, which the session reads and answers.
 - Side-by-side images go with each round.

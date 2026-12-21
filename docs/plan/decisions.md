@@ -4,3 +4,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 
 1. **Who uses HairLove, and how the app addresses them** (Jen, Dec 21 2026): stylists (Tiff first) and their clients. Words in the app speak to them as "you". Recorded in `CLAUDE.md`.
 2. **Prototype address** (Jen, Dec 21 2026): `/prototype/`, lowercase, as in `CLAUDE.md`. Other casings redirect to it. Changed in §2.2, §17.2 and §18.
+3. **Prototype artifact name** (Jen, Dec 21 2026): "HairLove Prototype", as in `CLAUDE.md`. Changed in §18.5.
