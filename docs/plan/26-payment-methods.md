@@ -2,9 +2,9 @@
 
 How a client pays her: the methods she takes, each with her details filled in, shown wherever a client is asked to pay. HairLove never touches the money (§11.1). A **Pay** button only opens her Cash App, Venmo or PayPal page; she still records the payment when it arrives.
 
-Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24). Open questions are in §26.7.
+Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24).
 
-## 26.1 Her list (Settings → Payment methods)
+## 26.1 Her list (Settings → Payment methods, S55)
 - One row per method she takes, in the order clients see them, each with an on/off switch. Turning one off hides it everywhere at once; past payments recorded with it keep their method.
 - Each row has two ticks, **Deposits** and **At the visit**, both on by default (Jen, Dec 21 2026). A deposit's invoice, message or client-page box shows only methods ticked for deposits; a balance's shows only those ticked for the visit.
 - Each row has her details for that method and an optional short line of instructions she writes (blank by default). Nothing is filled in for her: no sample handles outside sample data (`CLAUDE.md` §9).
@@ -50,7 +50,5 @@ Seven kinds (Jen, Dec 21 2026):
 - No client name, service or note goes into a pay link.
 - Tenancy: another stylist's methods never appear.
 
-## 26.7 Open questions for Jen
-Asked one at a time; each answer goes here and in `decisions.md`.
-
-1. Which release: her list in R1 with Checkout, or later?
+## 26.7 Release
+R2, with booking (Jen, Dec 21 2026). In R1, Checkout's method is a fixed list of the kinds in §26.2 (Other as "Other"), with no handles and no Pay buttons. When she adds her list in R2, payments recorded in R1 are linked to her method of the same kind. The payment box on invoices and the client page comes in R3 (§25).

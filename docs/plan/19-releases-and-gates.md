@@ -31,6 +31,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - Holds under §6.4, with its abuse and concurrency tests passing.
 - The request inbox (confirm / adjust / consult / decline) with web push.
 - The address release rule across every channel (§7).
+- Her payment methods (§26): the Settings list, Pay buttons in confirmation and deposit texts, deposit methods on booking's last step, and Checkout using her list.
 - Share-button messages, Outbox and templates (§9), except the link and lost-link texts, which start in R3. No calendar files until R3: every client gets the 48-hour reminder text.
 - The QR and print studio (§15) for her own use.
 - The early parts of the Owner section (§14.1): account help, usage, diagnostics, email panel. Security email (§10) for stylist recovery and alerts.

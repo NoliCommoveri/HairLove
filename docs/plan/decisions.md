@@ -34,9 +34,10 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 30. **Her note on receipts and invoices** (Jen, Dec 21 2026): one optional note in Settings, printed at the bottom of every receipt and invoice, blank by default. Changed in §25.1, S25 and S54.
 31. **A voided payment on a receipt** (Jen, Dec 21 2026): the receipt keeps the line, marked Voided, with totals updated; the corrected payment gets a new receipt. Changed in §25.1.
 32. **No "Sent it?" after Share PDF** (Jen, Dec 21 2026): nothing tracks whether a receipt or invoice was sent, and none goes in To send. Changed in §25.3.
-33. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its open questions are in §26.7.
+33. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its questions are answered in 34–39.
 34. **Payment method kinds** (Jen, Dec 21 2026): Cash, Cash App, Venmo, Zelle, Apple Cash, PayPal, and Other (a name and instructions she writes). Changed in §26.2 and §26.5.
 35. **Deposits and At the visit ticks** (Jen, Dec 21 2026): each payment method has both ticks, on by default; a deposit shows only deposit methods, a balance only visit methods. Changed in §26.1 and §26.5.
 36. **Payment methods at booking** (Jen, Dec 21 2026): booking's last step shows her deposit methods and the deposit amount; the public page doesn't show them. Changed in §26.3 and S30.
 37. **No Pay buttons before she confirms** (Jen, Dec 21 2026): booking's last step shows her deposit methods as details only; Pay buttons come once she confirms. Changed in §26.3.
 38. **No built-in Card method** (Jen, Dec 21 2026): Checkout offers only her own payment methods (and gift card); a stylist who takes cards adds an Other for it. Changed in §11.1 and §26.4.
+39. **Payment methods arrive in R2** (Jen, Dec 21 2026): with booking. R1 Checkout uses a fixed list of kinds; R1 payments are linked to her methods when she adds them. New screen S55 in the R2 round. Changed in §19, §26.7 and the screen list.
