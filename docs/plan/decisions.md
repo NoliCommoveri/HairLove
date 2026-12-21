@@ -27,3 +27,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 23. **No count tiles on the week calendar** (Jen, Dec 21 2026): the counts stay on Today; the grid takes the room. Changed in the design notes.
 24. **Sign in ends at its three buttons** (Jen, Dec 21 2026): no "Need help signing in? ⓘ" and no "or" divider. Changed in the design notes.
 25. **Receipts and invoices** (Jen, Dec 21 2026): the plan has both. Each is made as a PDF on the phone and printed or sent from the iPhone share sheet (**Share PDF**), attached to a text or email there, because Print doesn't open reliably from the home-screen app. Clients also get their receipts on the client page. New plan file `25-receipts-and-invoices.md`, with its open questions in §25.9.
+26. **What invoices are for** (Jen, Dec 21 2026): both a deposit before a visit and a balance still owed after one. Changed in §25.1.
