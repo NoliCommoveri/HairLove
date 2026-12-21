@@ -13,6 +13,6 @@
 | `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address |
 | `tests/prototype.test.mjs` | Every screen at six phone widths, height rule, data-fb ids, flows, escaping (`node --test`) |
 | `tests/helpers/` | Local server for the prototype and the Playwright loader |
-| `tools/side-by-side.cjs` | Guide image next to the prototype screen, into `docs/design/mockups/compare/` (not committed) |
+| `tools/side-by-side.cjs` | Guide image next to the prototype screen, into `docs/design/mockups/compare/` (not committed); `node tools/side-by-side.cjs light|dark [ids…]` |
 
 Planned: `public/` (the app), `worker/src/` (the Worker; migrations in `worker/src/migrations/`).
