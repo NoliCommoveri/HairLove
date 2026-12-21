@@ -56,7 +56,7 @@ function render(p) {
     <div class="card title-card" data-fb="checkout.title"><h1>Checkout</h1><p class="muted">${esc(c.name)}</p></div>
     ${chargesP}${tipP}${payP}${sumP}
     <button class="btn p block" data-act="finish" data-fb="checkout.finish">${icon('check')}Finish</button>
-  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today', { requests: state.data.counts.requests })}`;
+  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today')}`;
 }
 
 function summary(a, t) {

@@ -2,9 +2,11 @@
 // taps on anything marked data-go. Re-drawing a screen keeps its scroll position and focus (CLAUDE.md §5).
 // Plan: §17.2, §17.3.
 import { state, save } from './state.js';
-import { icon } from './ui.js';
+import { icon, setBadges } from './ui.js';
+import { counts } from './model.js';
 import { PAGES } from './pages/index.js';
 
+setBadges(counts);
 const app = document.getElementById('app');
 let current = null;
 

@@ -30,7 +30,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 
 ## Across the images
 - **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
-- **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send and Settings; To send is also reached from Today's count. The tabs in the images are replaced.
+- **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send, Message templates, Print studio and Settings, in that order (Jen, Dec 21 2026); To send is also reached from Today's count, and Time vs. menu from a button on Menu. Screens also have doors where the work happens (Jen, Dec 21 2026): To send → Message templates; Menu and Service editor → Time vs. menu; Settings → Print studio and Payment methods; Message templates → Payment methods. The tabs in the images are replaced.
 - **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰). The ⋮ appears only on screens with extra actions (e.g. the Client profile's More menu).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
 
@@ -89,3 +89,4 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - One card per location she has (1 to 3), each with its type (Public or Home) shown and editable; **+ Location** while she has fewer than 3. The image's fixed Salon and Home Studio pair is just two of them.
 - Address Release Rule options are **Public / After confirmation / After deposit / Hours before** with the number of hours (§7.1). The image is missing Public and the hours.
 - Drop "Area will be shown to clients until release." (put it behind ⓘ).
+- Each card shows a summary (type, address, area, hours by day, setup, cleanup, release rule); **Edit** opens that location's full editor (hours with switches and times, steppers, the release rule) in place (Jen, Dec 21 2026).

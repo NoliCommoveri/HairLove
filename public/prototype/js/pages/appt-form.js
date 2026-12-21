@@ -2,14 +2,13 @@
 // estimated length (end time follows, still editable), location (only hers), preset, service, size and
 // length, add-ons, hair source, the deposit as recorded, notes, and the calendar checks with Override.
 // Plan: §18.3 S08, §5.1, §5.4, §11.2, docs/design/mockup-notes.md (S08).
-import { header, nav, icon, esc, photo, sheet, toast, SAMPLE } from '../ui.js';
+import { header, nav, icon, esc, photo, face, sheet, toast, SAMPLE } from '../ui.js';
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { time, length, money } from '../fmt.js';
-import { client, service, appt, estimate, checks, depositRow, HAIR_SOURCE } from '../model.js';
+import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, HAIR_SOURCE } from '../model.js';
 import { paymentSheet } from './payment-sheet.js';
 
-const PACK_PRICE = 12; // Sample
 const STEP = 15;
 
 function blank(p) {
@@ -44,7 +43,7 @@ function render(p) {
   const end = endOf(v);
   const minutes = end - v.start;
 
-  const who = c ? `<div class="who">${photo(c.photo, c.name, 'ph-sq', 64)}<div><h3>${esc(c.name)}</h3><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
+  const who = c ? `<div class="who">${face(c, 64, 'ph-sq')}<div><h3>${esc(c.name)}</h3><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
     : `<button class="btn o block" data-act="pick" data-fb="form.choose-client">${icon('search')}Choose Client</button>`;
 
   const locs = D.locations.length === 1
@@ -99,12 +98,12 @@ function render(p) {
     <div class="btn-row">
       <button class="btn o" data-go="${back[1]}" data-params='${editing ? `{"id":"${editing.id}","from":"${esc(p.from || 'today')}"}` : '{}'}' data-fb="form.cancel">${icon('x')}Cancel</button>
       <button class="btn p" data-act="save" data-fb="form.save">${icon('calendarPlus')}${editing ? 'Save Changes' : 'Save Appointment'}</button></div>
-  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today', { requests: D.counts.requests })}`;
+  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today')}`;
 }
 
 function pickClient(v) {
   const list = (q) => state.data.clients.filter((c) => c.name.toLowerCase().includes(q.toLowerCase()))
-    .map((c) => `<button class="pick-row" data-cid="${c.id}" data-fb="picker.client.${c.id}">${photo(c.photo, '', 'ph-round', 44)}<span>${esc(c.name)}${c.minor ? ' <span class="muted small">(child)</span>' : ''}</span>${icon('next')}</button>`).join('') || '<p class="empty">No clients match</p>';
+    .map((c) => `<button class="pick-row" data-cid="${c.id}" data-fb="picker.client.${c.id}">${face(c, 44)}<span>${esc(c.name)}${c.minor ? ' <span class="muted small">(child)</span>' : ''}</span>${icon('next')}</button>`).join('') || '<p class="empty">No clients match</p>';
   const { el, close } = sheet('Choose Client', `<label class="field"><span class="vh">Search clients</span><input id="pick-q" type="search" placeholder="Search clients" data-fb="picker.search"></label><div class="pick-list">${list('')}</div>`, { fb: 'picker' });
   const box = el.querySelector('.pick-list');
   const bind = () => box.querySelectorAll('[data-cid]').forEach((b) => b.addEventListener('click', () => { v.client = b.dataset.cid; v.errs.client = ''; close(); redraw(); }));
@@ -162,9 +161,9 @@ function save(p) {
     toast(v.errs.client || v.errs.service || (v.errs.reason ? v.errs.reason : 'Check the calendar warning, or tick Override with a reason.'));
     return;
   }
-  const sz = s.sizes.find((o) => o[0] === v.size), ln = s.lengths.find((o) => o[0] === v.len);
+  const optPrice = cell(s, v.size, v.len)[1];
   const items = [[s.name, s.price]];
-  if (v.size || v.len) items.push([[v.size && `Size: ${v.size}`, v.len && `Length: ${v.len}`].filter(Boolean).join(' • '), (sz?.[2] || 0) + (ln?.[2] || 0)]);
+  if (v.size || v.len) items.push([[v.size && `Size: ${v.size}`, v.len && `Length: ${v.len}`].filter(Boolean).join(' • '), optPrice]);
   s.addons.filter((o) => v.addons.includes(o[0])).forEach((o) => items.push([o[1], o[3]]));
   if (v.hair === 'stylist') items.push([`Hair (${v.packs} pack${v.packs > 1 ? 's' : ''})`, v.packs * PACK_PRICE]);
   const fields = { client: v.client, loc: v.loc, day: v.day, start: v.start, minutes, service: v.service, items, size: v.size, length: v.len, addons: v.addons,

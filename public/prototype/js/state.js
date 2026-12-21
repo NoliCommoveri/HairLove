@@ -3,7 +3,7 @@
 // Plan: §17.2 (proto: storage keys), §17.3 (the "You are…" switcher).
 import { makeData } from './data.js';
 
-const KEY = 'proto:state:v1';
+const KEY = 'proto:state:v2';
 export const VERSION = '0.1';
 
 function load() {
@@ -21,8 +21,6 @@ export const state = fresh
   ? { hat: saved?.hat || 'stylist', signedIn: false, data: makeData(), params: {} }
   : saved;
 state.params ||= {};
-// A browser saved before payment methods were added gets the sample list.
-state.data.payMethods ||= makeData().payMethods;
 
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }

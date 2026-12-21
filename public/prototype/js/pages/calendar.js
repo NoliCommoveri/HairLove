@@ -109,7 +109,7 @@ function render() {
     ${C.view === 'week' ? weekView(C) : dayView(C)}
   </main>
   <button class="fab" data-go="new-appointment" data-params='{"day":"${C.day}","from":"calendar"}' data-fb="calendar.add" aria-label="New appointment">${icon('plus')}</button>
-  ${nav('calendar', { requests: state.data.counts.requests })}`;
+  ${nav('calendar')}`;
 }
 
 function holdSheet(h) {
@@ -119,7 +119,7 @@ function holdSheet(h) {
       <span>${esc(shortDate(h.day))}, ${range(h.start, h.minutes)}</span>
       <span>${icon(L.kind === 'home' ? 'home' : 'pin')} ${esc(L.name)}</span>
       <span class="muted">Expires ${esc(shortDate(h.expiresDay))}, ${time(h.expiresAt)}</span></div>
-    <button class="btn p block" data-go="requests" data-fb="hold.open-request">Open request</button>
+    <button class="btn p block" data-go="request" data-params='{"id":"${esc(h.request)}","from":"calendar"}' data-fb="hold.open-request">Open request</button>
     <div class="btn-row">
       <button class="btn o" data-act="release" data-fb="hold.release">Release hold</button>
       <button class="btn danger" data-act="block" data-fb="hold.block-number">${icon('ban')}Block this number</button></div>`, { fb: 'hold' });

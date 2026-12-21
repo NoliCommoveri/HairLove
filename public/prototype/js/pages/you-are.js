@@ -11,6 +11,8 @@ const STARTS = [
   ['locked', 'Locked', 'lock', false],
   ['first-setup', 'First sign-in', 'key', false],
   ['recover-reset', 'Owner reset link opened', 'key', false],
+  ['updating', 'Updating HairLove…', 'refresh', false],
+  ['needs-update', 'Needs update', 'refresh', true],
 ];
 const LATER = [
   ['A new client', 'Finds Tiff’s page and asks for a booking'],
@@ -23,7 +25,7 @@ function render() {
   <main class="page no-nav">
     <div class="title-card card" data-fb="youare.title"><h1>You are…</h1><p class="muted">Prototype ${VERSION}</p></div>
     <section class="panel" data-fb="youare.stylist"><h2 class="ph">${icon('scissors')}<span class="grow">Tiff the stylist</span></h2>
-      <div class="pb"><p>Runs her day: appointments, calendar, checkout.</p>
+      <div class="pb"><p>Runs her day and her business: appointments, requests, clients, menu, messages, print.</p>
       <div class="start-list">${STARTS.map(([r, label, ic, signed]) => `<button class="btn ${r === 'today' ? 'p' : 'o'} block" data-start="${r}" data-signed="${signed}" data-fb="youare.start.${r}">${icon(ic)}${esc(label)}</button>`).join('')}</div></div></section>
     ${LATER.map(([who, line], i) => `<section class="card later" data-fb="youare.later.${i}"><h3>${esc(who)}</h3><p class="muted">${esc(line)}</p><span class="pill">Next part</span></section>`).join('')}
     <button class="btn o block" data-act="reset" data-fb="youare.reset">${icon('refresh')}Reset sample data</button>
