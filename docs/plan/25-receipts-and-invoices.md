@@ -7,7 +7,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 ## 25.1 What each one shows
 - **Receipt:** one or more recorded payments (deposit, payment, tip, refund, gift-card redemption), each with its date, method and amount, and what it paid toward (the visit's service, hair, add-ons, discount). Totals: paid, and the balance still owed on the visit if any. Who paid (`paid_by_client_id`) and who the visit was for (`client_id`) both show when they differ, as with a guardian paying for a child (§3.9).
 - **Invoice** (Jen, Dec 21 2026): for both a deposit before a visit (§11.2) and a balance still owed after one (§11.1). Each line with its amount and when it's due. Then the payment box: her payment handles (§11.2).
-- **Header on both:** her business details from Settings (S25), the document's number and date, and the client's name.
+- **Header on both** (Jen, Dec 21 2026): her business name, logo, phone, email and website from Settings' business details (S25; email and website optional, left off when blank), the document's number and date, and the client's name.
 - **Address:** a location's address appears only as the address-release rule allows (§7); otherwise its area only, as on the client page.
 - **Never on either:** hair history, consultation answers, notes, photos, or anything the client link can't show at link level (§3.5).
 - Amounts are what she recorded. Nothing on a receipt says a payment was verified (§11.1).
@@ -42,7 +42,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 - **Receipt / invoice (new screen):** the drawn document, with Share PDF (or Download PDF) and Back. Before it's drawn she can untick payments or lines to leave off.
 
 ## 25.7 Release
-Not settled: §25.9 #2.
+Not settled: §25.9 #1.
 
 ## 25.8 Tests
 - The document model: receipt totals match the ledger, a guardian-paid visit names both people, a voided payment and its correction, a refund, a deposit applied once (§11.1's example).
@@ -55,9 +55,8 @@ Not settled: §25.9 #2.
 ## 25.9 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Which business details head the documents (name, logo, phone, email, website)?
-2. Which release: receipts from Checkout in R1, or with the client page in R3?
-3. Does the client page show invoices (what they owe) too, or only receipts?
-4. Does she want her own note on the documents (a policy line, a thank-you), blank unless she writes one?
-5. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
-6. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
+1. Which release: receipts from Checkout in R1, or with the client page in R3?
+2. Does the client page show invoices (what they owe) too, or only receipts?
+3. Does she want her own note on the documents (a policy line, a thank-you), blank unless she writes one?
+4. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
+5. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
