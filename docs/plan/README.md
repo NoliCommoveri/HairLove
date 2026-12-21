@@ -31,5 +31,6 @@ A reference like **§11.3** means section 11.3, in the file numbered `11`. Open 
 | `21-tests.md` | Tests required, by area |
 | `22-open-decisions.md` | Open questions for Tiff and Jen, with working defaults |
 | `24-reference-code.md` | Lifehack and KennelOS files to borrow patterns from |
+| `25-receipts-and-invoices.md` | Receipts and invoices: what they show, the PDF, Share PDF to print or send, on the client page |
 
 The original plan's §23 (first steps) is now the session list in `docs/sessions/README.md`.

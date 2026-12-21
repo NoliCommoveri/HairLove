@@ -46,6 +46,7 @@
 - **Charge:** what's owed. `appointment_id?` / `sale_id?`, `kind` (service, add-on, hair, product, discount [negative], fee), `amount`, `label`.
 - **Transaction:** the ledger (§11.1).
 - **Expense:** date, amount, `category`, `suggested_tax_line` (editable, a suggestion only), `location_id`, `vendor`, receipt photo, `recurring_rule` (chair rent), `purchase_id?`.
+- **Document** (receipt or invoice, §25.5): `kind`, `number`, `client_id`, `appointment_id?`, `transaction_ids`, `issued_at`. Amounts come from the ledger each time.
 - **MileageTrip** (optional).
 
 **Inventory** (§12): **Product**, **Variant**, **StockLot**, **StockMove**, **Purchase**, **Usage**, and **Sale** (only if retail is on).
