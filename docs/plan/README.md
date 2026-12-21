@@ -24,7 +24,8 @@ A reference like **§11.3** means section 11.3, in the file numbered `11`. Open 
 | `15-qr-and-print-studio.md` | Print pieces, the PDF, short links |
 | `16-advertising-and-growth.md` | Growth features (R5) |
 | `17-prototype.md` | Prototype purpose, hosting, contents, phone check, comment mode, feedback rounds |
-| `18-mockups-branding-build-rule.md` | Order of work, style board, the 40-screen list, build rule, review artifact, accessibility |
+| `18-mockups-branding-build-rule.md` | Order of work, style board, build rule, review artifact, accessibility |
+| `18-screen-list.md` | The 54 screens to mock up, with the phase each belongs to (§18.3) |
 | `19-releases-and-gates.md` | P0, R1–R5, pilot review, platform release, and their gates |
 | `20-running-costs-and-operations.md` | Costs, backups, operations runbook, restore drill |
 | `21-tests.md` | Tests required, by area |

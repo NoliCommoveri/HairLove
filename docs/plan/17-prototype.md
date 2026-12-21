@@ -27,7 +27,7 @@ It also proves on a real iPhone: passkeys, photo upload, PDF download, share but
 
 ## 17.3 What's in it
 - A **"You are…" switcher:** Tiff the stylist, a new client, a returning client, a parent booking for her children. *Tiff the owner* and *a stylist being invited* are added in a later round, ahead of the platform release.
-- Every screen in §18.3, with sample data. The sample menu is labeled "Sample: tell me yours", so Tiff's corrections arrive as comments.
+- Every screen in §18.3 for the phases mocked up so far, with sample data. The sample menu is labeled "Sample: tell me yours", so Tiff's corrections arrive as comments.
 - **Questions for Tiff:** the Tiff items from §22, one per card, with her answers saved as feedback.
 
 ## 17.4 Phone check

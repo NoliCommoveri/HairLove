@@ -1,8 +1,8 @@
 # 18. Mockups, branding and the build rule
 
 ## 18.1 Order of work
-1. This plan sets the screen list (§18.3).
-2. Jen makes one mockup per screen in ChatGPT, starting from a style board (§18.2).
+1. This plan sets the screen list and the phase of each screen (§18.3).
+2. Before each phase, Jen makes one mockup per screen that phase needs, in ChatGPT, starting from a style board (§18.2). Screens for later phases wait until just before those phases.
 3. A session builds the prototype **to match the mockups** (§18.4).
 4. It's published as a **claude.ai artifact** for Jen to review (§18.5). Nothing goes to Cloudflare yet.
 5. **Jen approves.** Only then is it deployed to `/prototype/`, and Tiff gets the link.
@@ -26,60 +26,8 @@ Later changes follow the same path: new or changed mockup → build → artifact
   - popups and bottom sheets as their own image over a dimmed screen.
 - Images go in `docs/design/mockups/`.
 
-## 18.3 Screen list (40 mockups)
-Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, the screen shows the first items and **See more**. Where a screen has two states, they may be one image side by side or separate images (`S31a`, `S31b`).
-
-**Prototype shell**
-- `S00` **You are…**: the switcher, a line about each role, and the prototype version.
-
-**Stylist app**
-- `S01` **Sign in**: HairLove logo, Sign in with Face ID, Use my recovery sheet, Email me a code.
-- `S02` **Today**: date; today's appointments by location (time, client, service, hair source, deposit status); requests waiting (count); To send (count); low stock; Running late; bottom navigation.
-- `S03` **Requests**: pending request cards (client, new or returning, service + size/length, estimate, requested times, "came from", photo thumbnails, hold expiry or "Not held"). A family request shows each person. Reschedule and cancel requests from client links appear here too.
-- `S04` **Request detail**: client photos (current hair, hair to bring, inspiration); hair source and amount; form answers; the chemical-safety panel when relevant; estimate breakdown (base + options + add-ons + buffers); price range; her notes; Confirm / Adjust time / Adjust price / Needs consult / Decline.
-- `S05` **Adjust time** (sheet): minutes stepper, new end time, and the "doesn't fit anymore" state with the nearest 3 times that do.
-- `S06` **Calendar: week**: 7 days, colored by location, holds dashed, blocks shaded.
-- `S07` **Calendar: day**: hour grid with appointments, holds, blocks and buffers, a "now" line, and **+**.
-- `S08` **New appointment**: client picker, Preset picker, service/options/add-ons, location, start time, estimated length, hair source, and a conflict warning with Override (reason).
-- `S09` **Appointment**: client, services, the **chemical-safety panel** (§8.4) for chemical services, prep checklist, hair to bring (with photo), notes, Start / Done, actual times, Text: running late.
-- `S10` **Checkout**: charges (service, hair, add-ons, discount), tip, deposit already received, balance; split payment rows (method, amount, who paid), each labeled Recorded; expected vs. actual usage with steppers; Finish.
-- `S11` **Clients**: search; filters (All / Overdue for touch-up / New / Balance due); rows with last visit and next appointment.
-- `S12` **Client profile**: summary (visits, total spent, typical return, balance, next), family (guardians or children, with the family balance), history, and a "More ▾" menu with Text link / New link / View as client / Reset client sign-in.
-- `S13` **Client hair & forms**: hair profile, chemical history with dates, patch tests, allergies, dated form answers, before/after photo timeline with consent badges.
-- `S14` **To send** (Outbox): grouped items (links, confirmations, 48-hour reminders, aftercare, rebook nudges, renewals) with Text / Email / Share / Copy, and the "Sent it? Yes / Not yet" state.
-- `S15` **Message templates**: list of kinds; one template open with placeholder chips and a live sample.
-- `S16` **Menu**: services by category with time and "from" price; + Service.
-- `S17` **Service editor**: name, category, base minutes, price; size × length grid (+minutes, +price, +hair packs); add-ons; prep and aftercare; deposit; consult rule; chemical flag; allowed locations; expected usage.
-- `S18` **Locations & hours**: each location (salon / home), hours, setup and cleanup minutes, **address release rule** (§7), recurring blocks.
-- `S19` **Inventory**: stock by location (Home / Salon tabs), low-stock badges, product state, Shopping list with supplier links.
-- `S20` **Receive a purchase**: receipt photo, vendor, variant lines (color, length, pack) and quantities, total, "adds stock + one expense".
-- `S21` **Money**: month picker; **Cash** (received, paid, held deposits, outstanding) clearly separated from **Operational** (earned, profit by location with chair rent, by service with consumed product cost and $/hour, tips); tax set-aside labeled as an estimate; Check my payments; Export CSV. Every figure carries its basis and date range, with missing-data notes.
-- `S22` **Expenses**: list by category, recurring chair rent, + Expense with receipt photo.
-- `S23` **Print studio: pick**: template thumbnails (station sign, table tent, business card, print-at-home sheet) in her branding.
-- `S24` **Print studio: edit**: live preview with trim, bleed and safe-area lines; fields, colors, photo; short-link source; Check the QR; Download PDF; Share.
-- `S25` **Settings**: sign-in (passkey list, recovery sheet, Test it), Lock HairLove after, My HairLove access, Export my data, Add to Home Screen card, business details.
-- `S26` **Updating / Needs update**: the full-screen "Updating HairLove…" and the blocking Update now popup, side by side.
-
-**Client side**
-- `S27` **Public page** (`/janedoe`): hero photo, name, area, about, menu with "from" prices, portfolio grid, reviews, policies summary, Book, Lost your link?
-- `S28` **Book 1: what**: who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range.
-- `S29` **Book 2: hair**: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration.
-- `S30` **Book 3: when**: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you".
-- `S31` **Client page: upcoming**, in two states:
-  - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions; Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.
-  - **Minimal** (passkey enrolled, not unlocked): first name, next appointment date and time, Unlock with Face ID.
-- `S32` **Client page: past visits**, in two states: link level (date, service, receipt) and unlocked (after photos, products, aftercare, receipt, Book this again).
-- `S33` **Lost your link?**: phone or email, and the always-the-same reply.
-
-**Owner** (built in a later prototype round, ahead of the platform release)
-- `S34` **Owner: stylists**: renewals due, each stylist's status and access-until, and the shared email budget ("23 of 80 today", with the trend).
-- `S35` **Owner: a stylist**: grant months (amount, method, date, months), grant history with void, usage, diagnostics, one-time reset link, pause / suspend / close.
-- `S36` **Invite**: the owner's invite form, then the stylist's welcome → slug (`/janedoe`, with the "taken" suggestion) → Face ID setup → recovery sheet. One image with the steps side by side, or `S36a`–`S36d`.
-
-**Prototype only**
-- `S37` **Comment mode**: "tap anything" strip, an outlined element, the comment sheet, numbered dots, My comments with statuses.
-- `S38` **Phone check**: each check with pass/fail.
-- `S39` **Questions for Tiff**: one question per card, with answer choices or a text box.
+## 18.3 Screen list
+The screens, with the phase each belongs to, are in `18-screen-list.md`.
 
 ## 18.4 The build rule
 - **Once a mockup exists, it is not simplified.** Build every element, label, icon, color, font size, weight, spacing, radius, shadow, border, image crop and order in it, as closely as CSS and JS allow. No "cleaner version", no dropped sections, no merged cards, no swapped controls.
