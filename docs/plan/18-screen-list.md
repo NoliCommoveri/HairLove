@@ -69,9 +69,9 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration.
 - `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you".
 - `S31` **Client page: upcoming** · R3, in two states:
-  - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions; Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.
+  - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions, and the deposit's invoice while it's owed (§25.4); Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.
   - **Minimal** (passkey enrolled, not unlocked): first name, next appointment date and time, Unlock with Face ID.
-- `S32` **Client page: past visits** · R3, in two states: link level (date, service, receipt) and unlocked (after photos, products, aftercare, receipt, Book this again).
+- `S32` **Client page: past visits** · R3, in two states: link level (date, service, receipt, and the invoice for a balance still owed) and unlocked (after photos, products, aftercare, receipt, invoice, Book this again).
 - `S33` **Lost your link?** · R3: phone or email, and the always-the-same reply.
 - `S49` **Client page: photos & forms** · R3: Who is this for?; upload current-hair and hair-to-bring photos (upload only at link level); fill in a consultation form; earlier answers shown only when unlocked.
 - `S50` **Client page: my sign-in** · R3: my passkeys (unlocked; name, created, last used, remove), Verify my email with the code entry, Ask to delete my information.

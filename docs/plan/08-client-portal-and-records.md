@@ -4,7 +4,7 @@
 Shown at the access levels in §3.5. A guardian's page covers her and each linked dependent, labeled by person (§3.9):
 
 - upcoming appointments, Add to my calendar, Subscribe to my appointments, Ask to reschedule / Ask to cancel (§6.5), Lock with Face ID;
-- past visits and receipts; Book again (prefilled);
+- past visits, receipts and invoices for what's still owed (§25.4); Book again (prefilled);
 - add current-hair photos; requests and her messages;
 - dependents.
 

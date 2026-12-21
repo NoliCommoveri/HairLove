@@ -26,8 +26,11 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 - File name: her business name, the kind and the number, e.g. `Sample-Studio-receipt-R-0012.pdf`.
 
 ## 25.4 On the client page
-- **Past visits** (S32, R3) list each visit's receipts at both access levels (§3.5). A receipt opens the same document, with **Share PDF**, made on the client's own phone from what the page already shows.
-- A guardian's page lists receipts for each person, labeled by person (§3.9).
+Clients see both receipts and invoices (Jen, Dec 21 2026), at link level and unlocked (§3.5: "receipts and balances"); the minimal level shows neither until unlocked.
+- **Upcoming** (S31): a deposit still owed shows its invoice on that appointment.
+- **Past visits** (S32): each visit's receipts, and its invoice while a balance is still owed.
+- Each opens the same document as S54, with **Share PDF**, made on the client's own phone from what the page already shows.
+- A guardian's page lists them for each person, labeled by person (§3.9).
 - A blocked link still shows past receipts (§3.10).
 
 ## 25.5 Numbers and what's stored
@@ -55,7 +58,6 @@ R3, with the client page (Jen, Dec 21 2026). Nothing of this is in R1 or R2, or 
 ## 25.9 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Does the client page show invoices (what they owe) too, or only receipts?
-2. Does she want her own note on the documents (a policy line, a thank-you), blank unless she writes one?
-3. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
-4. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
+1. Does she want her own note on the documents (a policy line, a thank-you), blank unless she writes one?
+2. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
+3. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
