@@ -12,6 +12,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 - **Address:** a location's address appears only as the address-release rule allows (§7); otherwise its area only, as on the client page.
 - **Never on either:** hair history, consultation answers, notes, photos, or anything the client link can't show at link level (§3.5).
 - Amounts are what she recorded. Nothing on a receipt says a payment was verified (§11.1).
+- **A voided payment** (Jen, Dec 21 2026): a receipt it's on keeps the line, marked **Voided**, and its totals leave it out. The corrected payment goes on a new receipt.
 
 ## 25.2 One document, two renderers
 - One function builds the document as plain text: header, lines, totals, payment box. The on-screen page and the PDF both draw that one model, so they can't disagree. A test fails if the page draws a part the PDF doesn't.
@@ -59,5 +60,4 @@ R3, with the client page (Jen, Dec 21 2026). Nothing of this is in R1 or R2, or 
 ## 25.9 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
-2. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
+1. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
