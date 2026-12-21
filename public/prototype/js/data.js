@@ -1,6 +1,6 @@
 // Sample data for the prototype, built around today's date so the screens always look current.
 // Every menu item, time, price, deposit, hours and policy here is a sample, not Tiff's (CLAUDE.md §9).
-// Plan: §4 (data shapes), §17.3 (sample data), §11.1 (ledger).
+// Plan: §4 (data shapes), §17.3 (sample data), §11.1 (ledger), §26 (payment methods).
 import { addDays, todayKey } from './fmt.js';
 
 export function makeData(T = todayKey()) {
@@ -90,6 +90,16 @@ export function makeData(T = todayKey()) {
     { id: 't6', appt: 'a6', client: 'c7', paidBy: 'c7', type: 'deposit', amount: 30, method: 'Apple Cash', day: d(-1), status: 'recorded' },
   ];
 
+  // Her payment methods (§26), in the order clients see them. Handles are samples, not Tiff's.
+  const payMethods = [
+    { id: 'm1', kind: 'cash_app', label: 'Cash App', handle: '$SampleStudio', on: true, deposits: true, visit: true },
+    { id: 'm2', kind: 'zelle', label: 'Zelle', handle: '(555) 010-0100', on: true, deposits: true, visit: true },
+    { id: 'm3', kind: 'apple_cash', label: 'Apple Cash', handle: '(555) 010-0100', on: true, deposits: true, visit: true },
+    { id: 'm4', kind: 'venmo', label: 'Venmo', handle: 'Sample-Studio', on: true, deposits: true, visit: true },
+    { id: 'm5', kind: 'cash', label: 'Cash', handle: '', on: true, deposits: false, visit: true },
+    { id: 'm6', kind: 'paypal', label: 'PayPal', handle: 'SampleStudio', on: false, deposits: true, visit: true },
+  ];
+
   // Blocks: one recurring lunch, one personal block. Holds: one request waiting.
   const blocks = [
     { id: 'b1', label: 'Lunch break', start: 12 * 60, minutes: 60, every: true },
@@ -101,5 +111,5 @@ export function makeData(T = todayKey()) {
 
   const counts = { requests: 2, toSend: 1, notSent: 0 };
 
-  return { today: T, stylist, locations, services, presets, clients, appointments, payments, blocks, holds, counts, tips: {} };
+  return { today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds, counts, tips: {} };
 }

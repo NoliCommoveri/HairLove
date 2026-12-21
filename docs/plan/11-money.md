@@ -1,7 +1,7 @@
 # 11. Money
 
 ## 11.1 The transaction ledger
-**Transaction:** `id`, `client_id` (whose charges it applies to), `paid_by_client_id` (who paid, e.g. a guardian), `appointment_id?`, `sale_id?`, `type` (deposit, payment, tip, refund, deposit_forfeit, gift_card_redeem, adjustment, write_off), `amount`, `method` (cash, Cash App, Zelle, Venmo, Apple Cash, card, gift card), `at`, `status` (pending / recorded / voided), `source` (`recorded_by_stylist`; `imported` or `processor_confirmed` only if those are ever built), `reconciled_at`, `reference`, `reverses_id` (refunds and corrections), `idempotency_key`.
+**Transaction:** `id`, `client_id` (whose charges it applies to), `paid_by_client_id` (who paid, e.g. a guardian), `appointment_id?`, `sale_id?`, `type` (deposit, payment, tip, refund, deposit_forfeit, gift_card_redeem, adjustment, write_off), `amount`, `method` (one of her payment methods, §26, or gift card), `at`, `status` (pending / recorded / voided), `source` (`recorded_by_stylist`; `imported` or `processor_confirmed` only if those are ever built), `reconciled_at`, `reference`, `reverses_id` (refunds and corrections), `idempotency_key`.
 
 - Split and partial payments are separate rows.
 - A correction is a **void plus a new row**, never an edit, so the original history stays intact.
@@ -13,7 +13,7 @@
 
 ## 11.2 Deposits
 - Required per service (`deposit_amount`), optionally only for new clients.
-- The stylist's payment handles are shown, and she records the deposit when it arrives. Card links (Stripe, Square) may come later.
+- The stylist's payment methods (§26) are shown, and she records the deposit when it arrives. Card links (Stripe, Square) may come later.
 - A deposit for a future appointment is a **held deposit**: cash received but not yet earned. At completion it applies to the balance. After a no-show or late cancellation, a `deposit_forfeit` makes it earned.
 
 ## 11.3 Four separate concepts

@@ -227,3 +227,15 @@ test('dark mode draws every screen without errors', async () => {
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test("checkout offers her payment methods: on ones in order, off ones under Other methods, no Card", async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'checkout', { id: 'a1', from: 'today' });
+  const opts = await page.$$eval('#co-m-0 > option', (o) => o.map((x) => x.textContent));
+  assert.deepEqual(opts, ['Cash App', 'Zelle', 'Apple Cash', 'Venmo', 'Cash', 'Gift card']);
+  const other = await page.$$eval('#co-m-0 optgroup[label="Other methods"] option', (o) => o.map((x) => x.textContent));
+  assert.deepEqual(other, ['PayPal']);
+  assert.equal(await page.$('#co-m-0 option:text-is("Card")'), null);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

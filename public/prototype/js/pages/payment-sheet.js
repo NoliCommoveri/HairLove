@@ -1,13 +1,12 @@
 // S44 Record a payment (sheet): a deposit or payment outside checkout (method, amount, who paid), a refund,
 // a write-off, and void-and-re-enter for a row already recorded. Every row reads "Recorded", never verified.
-// Plan: §11.1, §11.2, §18.3 S44.
+// Methods are hers (§26.4). Plan: §11.1, §11.2, §18.3 S44, §26.
 import { sheet, toast, esc, icon, SIM } from '../ui.js';
 import { state } from '../state.js';
 import { redraw } from '../main.js';
 import { money, monDay } from '../fmt.js';
-import { appt, client, guardianOf, paymentsFor, balance } from '../model.js';
+import { appt, client, guardianOf, paymentsFor, balance, methodOptions, firstMethod } from '../model.js';
 
-export const METHODS = ['Cash', 'Cash App', 'Zelle', 'Venmo', 'Apple Cash', 'Card', 'Gift card'];
 const TYPES = [['deposit', 'Deposit'], ['payment', 'Payment'], ['refund', 'Refund'], ['write_off', 'Write-off']];
 export const TYPE_WORD = { deposit: 'Deposit', payment: 'Payment', refund: 'Refund', write_off: 'Write-off', deposit_forfeit: 'Deposit kept', tip: 'Tip' };
 
@@ -30,7 +29,7 @@ export function paymentSheet(opts) {
   const a = opts.apptId ? appt(opts.apptId) : null;
   const c = client(a ? a.client : opts.clientId);
   const payers = payerOptions(c);
-  const v = { type: opts.type || (a && balance(a) > 0 ? 'payment' : 'deposit'), method: 'Cash App', amount: a && balance(a) > 0 ? String(balance(a)) : '', paidBy: payers[payers.length - 1].id, err: '' };
+  const v = { type: opts.type || (a && balance(a) > 0 ? 'payment' : 'deposit'), method: firstMethod(), amount: a && balance(a) > 0 ? String(balance(a)) : '', paidBy: payers[payers.length - 1].id, err: '' };
 
   const body = () => {
     const rows = a ? state.data.payments.filter((t) => t.appt === a.id) : [];
@@ -38,7 +37,7 @@ export function paymentSheet(opts) {
     <div class="seg wrap4" role="group" aria-label="Kind" data-fb="pay.type">${TYPES.map(([k, w]) => `<button aria-pressed="${v.type === k}" data-type="${k}" data-fb="pay.type.${k}">${w}</button>`).join('')}</div>
     <div class="grid2">
       <label class="field"><span>Amount</span><input id="pay-amount" inputmode="decimal" value="${esc(v.amount)}" data-fb="pay.amount"></label>
-      ${v.type === 'write_off' ? '' : `<label class="field"><span>Method</span><select id="pay-method" data-fb="pay.method">${METHODS.map((m) => `<option ${m === v.method ? 'selected' : ''}>${m}</option>`).join('')}</select></label>`}
+      ${v.type === 'write_off' ? '' : `<label class="field"><span>Method</span><select id="pay-method" data-fb="pay.method">${methodOptions(v.method, v.method)}</select></label>`}
     </div>
     ${v.type === 'write_off' ? '' : `<label class="field"><span>${v.type === 'refund' ? 'Refunded to' : 'Who paid'}</span><select id="pay-by" data-fb="pay.who">${payers.map((p) => `<option value="${p.id}" ${p.id === v.paidBy ? 'selected' : ''}>${esc(p.name)}${p.id === c.id ? '' : ' (guardian)'}</option>`).join('')}</select></label>`}
     ${v.err ? `<p class="bad-t" role="alert">${esc(v.err)}</p>` : ''}

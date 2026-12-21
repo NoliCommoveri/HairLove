@@ -31,3 +31,18 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 27. **Readable text size** (Jen, Dec 21 2026): the prototype keeps 15–19 px text rather than the guide images' ~11 px, so screens can run longer than the images. Changed in the design notes.
 28. **Icons in the appointment form's fields** (Jen, Dec 21 2026): the date, time, Service and Hair Source fields carry their icon on the left, as in the S08 guide image. Changed in the design notes.
 29. **Artifact link in CLAUDE.md** (Jen, Dec 21 2026): the "HairLove Prototype" artifact's address is in CLAUDE.md §4 as well as README.
+30. **Receipts and invoices** (Jen, Dec 21 2026): the plan has both. Each is made as a PDF on the phone and printed or sent from the iPhone share sheet (**Share PDF**), attached to a text or email there, because Print doesn't open reliably from the home-screen app. Clients also get their receipts on the client page. New plan file `25-receipts-and-invoices.md`; its questions are answered in 31–37.
+31. **What invoices are for** (Jen, Dec 21 2026): both a deposit before a visit and a balance still owed after one. Changed in §25.1.
+32. **Receipt and invoice header** (Jen, Dec 21 2026): business name, logo, phone, email and website. Email and website are optional fields in Settings' business details and are left off when blank. Changed in §25.1 and S25.
+33. **Receipts and invoices arrive in R3** (Jen, Dec 21 2026): with the client page, not R1. Their screens join the round of prototype screens before R3. Changed in §19 and §25.7.
+34. **Invoices on the client page** (Jen, Dec 21 2026): clients see their invoices as well as receipts: a deposit's on the upcoming appointment, a balance's on the past visit. Changed in §8.1, §25.4, S31 and S32.
+35. **Her note on receipts and invoices** (Jen, Dec 21 2026): one optional note in Settings, printed at the bottom of every receipt and invoice, blank by default. Changed in §25.1, S25 and S54.
+36. **A voided payment on a receipt** (Jen, Dec 21 2026): the receipt keeps the line, marked Voided, with totals updated; the corrected payment gets a new receipt. Changed in §25.1.
+37. **No "Sent it?" after Share PDF** (Jen, Dec 21 2026): nothing tracks whether a receipt or invoice was sent, and none goes in To send. Changed in §25.3.
+38. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its questions are answered in 39–44.
+39. **Payment method kinds** (Jen, Dec 21 2026): Cash, Cash App, Venmo, Zelle, Apple Cash, PayPal, and Other (a name and instructions she writes). Changed in §26.2 and §26.5.
+40. **Deposits and At the visit ticks** (Jen, Dec 21 2026): each payment method has both ticks, on by default; a deposit shows only deposit methods, a balance only visit methods. Changed in §26.1 and §26.5.
+41. **Payment methods at booking** (Jen, Dec 21 2026): booking's last step shows her deposit methods and the deposit amount; the public page doesn't show them. Changed in §26.3 and S30.
+42. **No Pay buttons before she confirms** (Jen, Dec 21 2026): booking's last step shows her deposit methods as details only; Pay buttons come once she confirms. Changed in §26.3.
+43. **No built-in Card method** (Jen, Dec 21 2026): Checkout offers only her own payment methods (and gift card); a stylist who takes cards adds an Other for it. Changed in §11.1 and §26.4.
+44. **Payment methods arrive in R2** (Jen, Dec 21 2026): with booking. R1 Checkout uses a fixed list of kinds; R1 payments are linked to her methods when she adds them. New screen S55 in the R2 round. Changed in §19, §26.7 and the screen list.

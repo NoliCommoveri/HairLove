@@ -6,7 +6,7 @@
 | `public/prototype/css/` | `base.css` fonts and colors (light and dark), `ui.css` shared components, `screens.css` per-screen layout |
 | `public/prototype/fonts/`, `img/` | Vendored fonts (Crimson Pro, Lato); sample pictures cut from the guide images |
 | `public/prototype/js/main.js` | Router (`#name`), redraw that keeps scroll and focus, the You are… button |
-| `public/prototype/js/state.js`, `data.js`, `model.js` | Saved state (`proto:` keys), sample data built around today, balances, estimate and calendar checks |
+| `public/prototype/js/state.js`, `data.js`, `model.js` | Saved state (`proto:` keys), sample data built around today (payment methods included), balances, estimate, calendar checks and Checkout's method choices |
 | `public/prototype/js/ui.js`, `icons.js`, `brand.js`, `fmt.js` | Helpers (esc, header, nav, panels, sheets, toasts), Lucide icons, the SVG wordmark, date and money formats |
 | `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address |
 | `tests/prototype.test.mjs` | Every screen at six phone widths, height rule, data-fb ids, flows, escaping (`node --test`) |
