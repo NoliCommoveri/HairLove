@@ -31,3 +31,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 27. **Receipt and invoice header** (Jen, Dec 21 2026): business name, logo, phone, email and website. Email and website are optional fields in Settings' business details and are left off when blank. Changed in §25.1 and S25.
 28. **Receipts and invoices arrive in R3** (Jen, Dec 21 2026): with the client page, not R1. Their screens join the round of prototype screens before R3. Changed in §19 and §25.7.
 29. **Invoices on the client page** (Jen, Dec 21 2026): clients see their invoices as well as receipts: a deposit's on the upcoming appointment, a balance's on the past visit. Changed in §8.1, §25.4, S31 and S32.
+30. **Her note on receipts and invoices** (Jen, Dec 21 2026): one optional note in Settings, printed at the bottom of every receipt and invoice, blank by default. Changed in §25.1, S25 and S54.

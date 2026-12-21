@@ -8,6 +8,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 - **Receipt:** one or more recorded payments (deposit, payment, tip, refund, gift-card redemption), each with its date, method and amount, and what it paid toward (the visit's service, hair, add-ons, discount). Totals: paid, and the balance still owed on the visit if any. Who paid (`paid_by_client_id`) and who the visit was for (`client_id`) both show when they differ, as with a guardian paying for a child (§3.9).
 - **Invoice** (Jen, Dec 21 2026): for both a deposit before a visit (§11.2) and a balance still owed after one (§11.1). Each line with its amount and when it's due. Then the payment box: her payment handles (§11.2).
 - **Header on both** (Jen, Dec 21 2026): her business name, logo, phone, email and website from Settings' business details (S25; email and website optional, left off when blank), the document's number and date, and the client's name.
+- **Her note** (Jen, Dec 21 2026): one optional note in Settings' business details, printed at the bottom of every receipt and invoice. Blank by default; nothing prints until she writes it.
 - **Address:** a location's address appears only as the address-release rule allows (§7); otherwise its area only, as on the client page.
 - **Never on either:** hair history, consultation answers, notes, photos, or anything the client link can't show at link level (§3.5).
 - Amounts are what she recorded. Nothing on a receipt says a payment was verified (§11.1).
@@ -58,6 +59,5 @@ R3, with the client page (Jen, Dec 21 2026). Nothing of this is in R1 or R2, or 
 ## 25.9 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Does she want her own note on the documents (a policy line, a thank-you), blank unless she writes one?
-2. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
-3. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
+1. When a payment on a receipt already sent is voided, does the receipt show it as voided, or stay as it was sent?
+2. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?

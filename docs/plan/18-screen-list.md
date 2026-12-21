@@ -47,7 +47,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S22` **Expenses** · R4: list by category, recurring chair rent, + Expense with receipt photo, mileage trips (optional).
 - `S23` **Print studio: pick** · R2: template thumbnails (station sign, table tent, business card, print-at-home sheet) in her branding.
 - `S24` **Print studio: edit** · R2: live preview with trim, bleed and safe-area lines; fields, colors, photo; short-link source; Check the QR; Download PDF; Share.
-- `S25` **Settings** · R1: sign-in (passkey list, recovery sheet, Test it), Lock HairLove after, Export my data, Add to Home Screen card, business details (name, logo, phone, email, website; email and website optional). **Later:** My HairLove access and My usage (photos stored, requests this month, warning near limits) (Platform).
+- `S25` **Settings** · R1: sign-in (passkey list, recovery sheet, Test it), Lock HairLove after, Export my data, Add to Home Screen card, business details (name, logo, phone, email, website; email and website optional). **Later:** the note on receipts and invoices, blank by default (R3, §25.1). **Later:** My HairLove access and My usage (photos stored, requests this month, warning near limits) (Platform).
 - `S26` **Updating / Needs update** · R1: the full-screen "Updating HairLove…" and the blocking Update now popup, side by side.
 - `S40` **First sign-in setup** · R1: add a passkey with Face ID → recovery sheet (code written out and as a QR, Print, Save) → Test my recovery sheet (§3.3).
 - `S41` **Recover access** · R1: Use my recovery sheet (type or scan the code; the wait after wrong codes), then add a new passkey and get a fresh sheet; an owner reset link opened (§3.3). **Later:** Email me a code with the 6-digit code entry, and the over-budget message (R2).
@@ -61,7 +61,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S51` **Portfolio & consent** · R3: which photos and services are public, portfolio order, each image's consent status; record consent (store / public use, method, guardian for minors); withdrawn consent with the promo copies to take down (§13).
 - `S52` **Check my payments** · R4: recorded payments by method and date range, mark each or a whole period as checked (§11.6).
 - `S53` **Figure detail** · R4: the records behind any report figure, with its basis and date range (§11.4).
-- `S54` **Receipt / invoice** · R3: the document (header with her business details, number, date, client; lines; totals; payment box on an invoice), lines to leave off, Share PDF (Download PDF on a computer), Back (§25).
+- `S54` **Receipt / invoice** · R3: the document (header with her business details, number, date, client; lines; totals; payment box on an invoice; her note if she wrote one), lines to leave off, Share PDF (Download PDF on a computer), Back (§25).
 
 ## Client side
 - `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3); reviews (R5).
