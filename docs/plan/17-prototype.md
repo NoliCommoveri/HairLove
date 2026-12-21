@@ -14,13 +14,13 @@ The prototype answers whether Tiff can comfortably:
 It also proves on a real iPhone: passkeys, photo upload, PDF download, share buttons and calendar files. It stays lightweight. Simulated payments, messages, email and security actions are **labeled as simulated** so nobody mistakes them for the real thing. Don't build production-grade infrastructure just to support prototype feedback, unless that infrastructure is itself what's being tested.
 
 ## 17.2 Hosting
-- After Jen approves it (§18.5), it's deployed at **`https://hairlove.immotus.app/Prototype/`**, on the same Cloudflare Pages project and Worker as the real app, deployed from the repo on every push.
-- Paths are case-sensitive and slugs are lowercase, so `/Prototype` can't clash with a stylist. `/prototype` and other casings redirect to `/Prototype/`.
+- After Jen approves it (§18.5), it's deployed at **`https://hairlove.immotus.app/prototype/`**, on the same Cloudflare Pages project and Worker as the real app, deployed from the repo on every push.
+- `prototype` is a reserved slug (§2.2), so `/prototype/` can't clash with a stylist. Other casings (e.g. `/Prototype`) redirect to `/prototype/`.
 - **Kept apart from the real app on the same host:**
-  - its service worker has **scope `/Prototype/`**, and the app's service worker never caches `/Prototype/`;
+  - its service worker has **scope `/prototype/`**, and the app's service worker never caches `/prototype/`;
   - its storage keys are prefixed `proto:`, and its sample data lives in its own IndexedDB database;
   - its endpoints are under **`/api/proto/`** only, and the real API never answers prototype requests (or the reverse);
-  - its own manifest (`/Prototype/manifest.webmanifest`, name "HairLove Prototype", `start_url` and `scope` `/Prototype/`), so a Home Screen copy is a separate icon from the real app.
+  - its own manifest (`/prototype/manifest.webmanifest`, name "HairLove Prototype", `start_url` and `scope` `/prototype/`), so a Home Screen copy is a separate icon from the real app.
 - Built for Tiff's iPhone: safe areas, inputs of 16 px or larger so Safari doesn't zoom, no `100vh` traps. On a computer it shows as a phone-width column.
 - It uses the same forced update as the app (§2.5), so a Home Screen copy is never stale.
 - The only back end is two small Worker endpoints: the feedback store (§17.5) and the passkey test (§17.4).

@@ -23,7 +23,7 @@ The app lives at **`hairlove.immotus.app`**.
 | `/q/<code>` | Short-link redirect, used by QR codes (§15.3) |
 | `/app/` | Stylist app, including the Owner section |
 | `/api/` | API. Owner routes are under `/api/owner/*`, prototype routes under `/api/proto/*` |
-| `/Prototype/` | The clickable prototype (§17) |
+| `/prototype/` | The clickable prototype (§17) |
 
 **Slugs**
 - A slug is the stylist's first and last name: lowercase letters and digits only, 3–40 characters (e.g. `janedoe`).

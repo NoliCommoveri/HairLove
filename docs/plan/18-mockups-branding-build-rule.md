@@ -5,7 +5,7 @@
 2. Jen makes one mockup per screen in ChatGPT, starting from a style board (§18.2).
 3. A session builds the prototype **to match the mockups** (§18.4).
 4. It's published as a **claude.ai artifact** for Jen to review (§18.5). Nothing goes to Cloudflare yet.
-5. **Jen approves.** Only then is it deployed to `/Prototype/`, and Tiff gets the link.
+5. **Jen approves.** Only then is it deployed to `/prototype/`, and Tiff gets the link.
 
 Later changes follow the same path: new or changed mockup → build → artifact review → approval → deploy.
 
@@ -94,7 +94,7 @@ Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, t
 - Keep its URL in the repo's README and CLAUDE.md. Republish to the **same** artifact each round, never a new one.
 - In the artifact, the switcher and every screen work with sample data. Comment mode is shown, but its Send says "Review copy: use the artifact's comments", because there's no Worker yet. Jen leaves notes as artifact comments, which the session reads and answers.
 - Side-by-side images go with each round.
-- When Jen says **approved**, the same build is deployed to `/Prototype/`, with comment mode posting for real.
+- When Jen says **approved**, the same build is deployed to `/prototype/`, with comment mode posting for real.
 
 ## 18.6 Accessibility and real devices
 Every screen is checked for:
