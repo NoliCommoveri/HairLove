@@ -550,3 +550,11 @@ test('text at 200%: nothing is past the edge or cut off, and every icon button h
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('room to tap never moves a control: Edit stays in the corner of the client profile', async () => {
+  const { page } = await newPage(390);
+  await open(page, 'client', { id: 'c1' });
+  const [card, edit] = await page.evaluate(() => ['.prof', '.prof-edit'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
+  assert.ok(edit.top - card.top < 20 && card.right - edit.right < 20);
+  await page.close();
+});

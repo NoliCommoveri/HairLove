@@ -19,13 +19,14 @@ From then on, every merge deploys by itself.
 ## 4. The address
 **Workers & Pages** → **hairlove** → **Settings** → **Domains & Routes** → **Add** → **Custom Domain** → type `hairlove.immotus.app` → **Add domain**. It can take a few minutes to work.
 
-## 5. The /ops password
+## 5. The OPS_TOKEN secret
+The same secret as in Lifehack, but with its own value. It's what you type to sign in to `/ops`.
 1. Make a long random password in your password manager (30 characters or more) and save it as "HairLove ops".
 2. **Workers & Pages** → **hairlove** → **Settings** → **Variables and Secrets** → **Add**.
 3. Type: **Secret**. Name: `OPS_TOKEN`. Value: the password. Then **Deploy**.
 
 ## 6. Tiff's link
-1. Open **hairlove.immotus.app/ops** and sign in with that password. It should say **Database is up to date**.
+1. Open **hairlove.immotus.app/ops** and sign in with the `OPS_TOKEN` value. It should say **Database is up to date**.
 2. Under **Tiff's link**, press and hold the address and copy it. Open it yourself first.
 3. Text it to Tiff. Only that link can send comments, so send the whole thing.
 4. On her iPhone she opens it in Safari, then taps **Share** → **Add to Home Screen**.
