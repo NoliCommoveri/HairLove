@@ -45,7 +45,7 @@ The clickable prototype (`public/prototype/`, online at `/prototype/` and on cla
 - **Match exactly**: same words, buttons, tabs, order, icons, colors, numbers, formats, empty states, toasts and printed pages. Only line spacing may differ. Check the screens the session touched side by side in a browser (`tools/side-by-side.cjs`, same sample data on both) and say in the pull request that it found nothing left.
 - **Every phone width**: check touched screens at 320, 360, 375, 390, 412 and 430px. Nothing past the edge, no sideways scrolling, no cut-off text.
 - **Send Jen screenshots** of every screen added or changed, at phone width, in light and dark where the look changes. Send them in the session; don't commit them.
-- **Republish** the claude.ai prototype to its existing address after a change. Never publish it as a new artifact.
+- **Republish** the claude.ai prototype to its existing address after a change: https://claude.ai/artifact/N3vm3AC7QtFT6gBFiNCWoQ (slug `aa78879b-e1e1-4482-bc0e-ffcbda9421bf`). Never publish it as a new artifact.
 - Nothing in the prototype is dropped by accident. Keep everything a screen shows unless Jen asked for it to go.
 
 ## 5. How the app reads

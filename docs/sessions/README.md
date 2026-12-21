@@ -6,7 +6,9 @@ One line per session, in order. Each has a file here with its goal and the plan 
 |---|---|---|
 | S01 | Repo layout, docs and the plan split into topic files ([S01](S01-repo-setup.md)) | — |
 | S02 | The design guide: twelve images that set the look of every screen, with build notes ([S02 log](../log/S02.md)) | — |
-| S03 | The MVP (R1 + R2) prototype built in the design guide's look, with its stylesheet, published as the review artifact ([S03](S03-prototype-build.md)) | — |
+| S03a | Prototype part 1: stylesheet, frame, You are… switcher, sample data; Sign in, First sign-in setup, Recover access, Today, Calendar (week and day), New appointment, Appointment, Checkout, Record a payment; first publish of the artifact ([S03](S03-prototype-build.md)) | — |
+| S03b | Prototype part 2: Clients, Client profile with Hair & forms, Client editor, Consultation form, Menu, Service editor, Locations & hours, Settings, Updating, Not sent, Time vs. menu, Requests, Request detail, Adjust time, To send, Message templates, Print studio ([S03](S03-prototype-build.md)) | — |
+| S03c | Prototype part 3: public page and booking, owner screens, comment mode, phone check, Questions for Tiff; the §18.6 checks ([S03](S03-prototype-build.md)) | — |
 | S04+ | Review rounds on the artifact until Jen approves | Comments on the artifact |
 | Later | After approval: feedback Worker + D1, comment mode posting for real, phone check, deploy to the prototype address; then the link goes to Tiff | Cloudflare setup, including connecting the repo so Cloudflare builds from `main` (steps go in `docs/setup.md`) |
 | Later | Feedback loop: a session pulls Tiff's open comments | The read key saved as a network secret on the session environment |

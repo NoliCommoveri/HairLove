@@ -1,0 +1,9 @@
+{
+  "name": "HairLove Prototype",
+  "short_name": "HairLove Proto",
+  "start_url": "/prototype/",
+  "scope": "/prototype/",
+  "display": "standalone",
+  "background_color": "#fbf6f2",
+  "theme_color": "#3a0f5c"
+}
