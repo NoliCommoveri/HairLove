@@ -22,6 +22,7 @@ The app lives at **`hairlove.immotus.app`**.
 | `/c/<token>` | A client's private link (§3.4) |
 | `/q/<code>` | Short-link redirect, used by QR codes (§15.3) |
 | `/app/` | Stylist app, including the Owner section |
+| `/ops` | Operations page for Jen, signed in with the `OPS_TOKEN` secret: migrations and health (see `CLAUDE.md`) |
 | `/api/` | API. Owner routes are under `/api/owner/*`, prototype routes under `/api/proto/*` |
 | `/prototype/` | The clickable prototype (§17) |
 
@@ -30,7 +31,7 @@ The app lives at **`hairlove.immotus.app`**.
   - Accents are folded (`é` → `e`). Spaces, hyphens and apostrophes are dropped (`Mary-Kate O'Neal` → `marykateoneal`).
   - If the slug is taken, suggest one with the middle initial, then one with a number (`janedoe2`).
 - The slug is suggested from the name on the invite. The stylist can edit it once during setup; after that, only the owner can change it.
-- **Reserved slugs** are checked at setup and in a test, in any letter case: `app`, `api`, `c`, `q`, `book`, `owner`, `admin`, `proto`, `prototype`, `help`, `login`, `signin`, `privacy`, `terms`, `about`, `pricing`, `assets`, `static`, `sw.js`, `manifest`, `icons`, `well-known`. Any new top-level path is added to this list in the same change.
+- **Reserved slugs** are checked at setup and in a test, in any letter case: `app`, `api`, `c`, `q`, `book`, `owner`, `admin`, `proto`, `prototype`, `help`, `login`, `signin`, `privacy`, `terms`, `about`, `pricing`, `assets`, `static`, `sw.js`, `manifest`, `icons`, `well-known`, `ops`. Any new top-level path is added to this list in the same change.
 - When a slug changes, the old one **redirects** (including `/<old>/book`) for one year, and nobody else can take it during that time. QR codes are unaffected because they point to `/q/<code>`. Client link tokens don't depend on the slug in any way.
 - **A slug is never a credential.**
 
