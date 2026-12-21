@@ -30,7 +30,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S05` **Adjust time** (sheet) · R2: minutes stepper, new end time, and the "doesn't fit anymore" state with the nearest 3 times that do.
 - `S06` **Calendar: week** · R1: 7 days, colored by location, blocks shaded. **Later:** holds dashed (R2).
 - `S07` **Calendar: day** · R1: hour grid with appointments, blocks and buffers, a "now" line, and **+**. **Later:** holds dashed with expiry, Release hold, Block this number (R2).
-- `S08` **New appointment** · R1: client picker, Preset picker, service/options/add-ons, location, start time, estimated length, hair source, and a conflict warning with Override (reason).
+- `S08` **New appointment** · R1: client picker, Preset picker, service/options/add-ons, location (only hers; no choice shown when she has one), start time, estimated length, hair source, and a conflict warning with Override (reason).
 - `S09` **Appointment** · R1: client, services, the **chemical-safety panel** (§8.4) for chemical services, prep checklist, hair to bring (with photo), notes, Start / Done, actual times, money panel sentence (§11.1). **Later:** Text: running late (R2).
 - `S10` **Checkout** · R1: charges (service, hair, add-ons, discount), tip, deposit already received, balance; split payment rows (method, amount, who paid), each labeled Recorded; Finish. **Later:** expected vs. actual usage with steppers (R4).
 - `S11` **Clients** · R1: search; filters (All / Overdue for touch-up / New / Balance due); rows with last visit and next appointment.
@@ -40,8 +40,8 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S15` **Message templates** · R2: list of kinds; one template open with placeholder chips and a live sample.
 - `S16` **Menu** · R1: services by category with time and "from" price; + Service.
 - `S17` **Service editor** · R1: name, category, base minutes, price; size × length grid (+minutes, +price, +hair packs); add-ons; prep and aftercare; deposit; consult rule; chemical flag; allowed locations. **Later:** expected usage (R4).
-- `S18` **Locations & hours** · R1: each location (salon / home), hours, setup and cleanup minutes, recurring blocks. **Later:** **address release rule** (§7) (R2).
-- `S19` **Inventory** · R4: stock by location (Home / Salon tabs), low-stock badges, product state, Shopping list with supplier links.
+- `S18` **Locations & hours** · R1: her 1 to 3 locations, each **Public** or **Home** type (any mix), + Location while she has fewer than 3; for each: name, type, hours, setup and cleanup minutes, recurring blocks. **Later:** **address release rule** (§7) (R2).
+- `S19` **Inventory** · R4: stock by location (a tab per location), low-stock badges, product state, Shopping list with supplier links.
 - `S20` **Receive a purchase** · R4: receipt photo, vendor, variant lines (color, length, pack) and quantities, total, "adds stock + one expense".
 - `S21` **Money** · R4: month picker; **Cash** (received, paid, held deposits, outstanding) clearly separated from **Operational** (earned, profit by location with chair rent, by service with consumed product cost and $/hour, tips); tax set-aside labeled as an estimate; Check my payments; Export CSV. Every figure carries its basis and date range, with missing-data notes.
 - `S22` **Expenses** · R4: list by category, recurring chair rent, + Expense with receipt photo, mileage trips (optional).

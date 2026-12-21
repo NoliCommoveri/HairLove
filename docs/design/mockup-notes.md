@@ -47,11 +47,12 @@ The images in `mockups/` are the **design direction** for the stylist side (Jen,
 - Drop "Requested times are not confirmed until approved."
 
 **S06 Calendar: week**
-- Use all 7 day columns; color appointments by location, with a key.
+- Use all 7 day columns; color appointments by location (one color per location she has), with a key.
 - Blocks are shaded, not dashed. Holds are dashed (show one).
 - **Ask Jen:** the count tiles under the grid.
 
 **S08 New appointment**
+- Location cards show only her locations (1 to 3); with one, it's shown as text, not a choice.
 - Add: client picker (search), Preset picker, size × length options and add-ons, estimated length from the estimator (end time follows, still editable), conflict warning with Override (reason).
 - The Deposit choice shows what was recorded. Recording one opens Record a payment (S44), labeled Recorded; it isn't a toggle that marks money received.
 - The same screen, filled in, is used to edit an appointment.
@@ -80,5 +81,6 @@ The images in `mockups/` are the **design direction** for the stylist side (Jen,
 - Prices in the tables are labeled "Sample".
 
 **S18 Locations & hours**
+- One card per location she has (1 to 3), each with its type (Public or Home) shown and editable; **+ Location** while she has fewer than 3. The image's fixed Salon and Home Studio pair is just two of them.
 - Address Release Rule options are **Public / After confirmation / After deposit / Hours before** with the number of hours (§7.1). The image is missing Public and the hours.
 - Drop "Area will be shown to clients until release." (put it behind ⓘ).

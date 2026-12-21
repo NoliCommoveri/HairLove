@@ -2,7 +2,7 @@
 
 ## 7.1 One rule, enforced on the server
 - Each location has one `address_release` setting: `public`, `on_confirm`, `on_deposit`, or `hours_before` (N hours before a confirmed appointment).
-- A salon is normally `public`. The working default for a home studio is `hours_before` 48 (open decision, §22).
+- A `public` location (salon, suite, shop) starts as `public`. A `home` location starts as `hours_before` 48 (open decision, §22).
 - **Before release, only `public_area` shows.** That holds in every state: requested, adjusted, awaiting client, expired, declined, withdrawn, and confirmed but not yet eligible.
 
 ## 7.2 Every channel follows the same rule
