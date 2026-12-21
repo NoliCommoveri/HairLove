@@ -67,3 +67,5 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 63. **Consultation forms in booking are optional for everyone** (Jen, Dec 21 2026): on the hair step, behind an Add answers button; nobody has to fill them in. Changed in §6.2 and S29.
 64. **No photo consent step in the prototype's booking yet** (Jen, Dec 21 2026): it's left out until photo consent is built in R3. Changed in §6.2.
 65. **A blocked number is told no** (Jen, Dec 21 2026): on Send request they see "[business name] can't take this request online." and nothing reaches the stylist. Changed in §6.2.
+66. **I provide hair is a setting** (Jen, Dec 21 2026): each stylist chooses in Settings whether she buys and provides hair. Off, booking and her appointment form don't offer it, and clients bring theirs. It's off for Tiff, who only takes hair the client brings. Visits already booked with it keep it. Changed in §4, §6.2, S08, S25 and S29.
+67. **Booking shows a progress bar** (Jen, Dec 21 2026): a purple bar in three sections, with no What / Hair / When labels. Changed in §6.2.

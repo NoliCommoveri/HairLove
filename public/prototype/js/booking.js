@@ -1,10 +1,10 @@
 // Booking's rules, apart from its screens: the draft a client fills in, what she can choose at each
 // location, the running estimate, the times that fit, and Send, which turns the draft into a request
 // with its hold in the stylist's Requests.
-// Plan: §6.2 (steps), §6.4 (holds), §5.1 (estimate), §5.4 (checks), §3.9 (families), decisions 60–65.
+// Plan: §6.2 (steps), §6.4 (holds), §5.1 (estimate), §5.4 (checks), §3.9 (families), decisions 60–66.
 import { state } from './state.js';
 import { addDays, fromKey, nowMinutes } from './fmt.js';
-import { service, client, estimate, checks, requestEstimate, FORMS, PACK_PRICE } from './model.js';
+import { service, client, estimate, checks, requestEstimate, providesHair, FORMS, PACK_PRICE } from './model.js';
 
 export const AGES = ['Under 5', '5–12', '13–17', '18 or over'];
 export const ADULT = AGES[3];
@@ -42,7 +42,8 @@ export function draft() {
     if (p.len && !lengthsFor(s, p.size).some((x) => x[0] === p.len)) p.len = '';
     p.addons = p.addons.filter((id) => s.addons.some((a) => a[0] === id));
     if (s.hair === 'none') p.hair = 'own';
-    else if (s.hair === 'required' && p.hair === 'own') p.hair = '';
+    else if (s.hair === 'required' && !providesHair()) p.hair = 'client'; // nothing to choose
+    else if ((s.hair === 'required' && p.hair === 'own') || (p.hair === 'stylist' && !providesHair())) p.hair = '';
   }
   v.at = Math.min(v.at, Math.max(0, v.people.length - 1));
   if (!v.sent && v.start != null && !slotsOn(v, v.day).includes(v.start)) v.start = null;

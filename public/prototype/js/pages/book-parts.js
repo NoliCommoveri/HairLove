@@ -1,4 +1,4 @@
-// What booking's three steps share: the small branded top with Back, the step row, the person chips
+// What booking's three steps share: the small branded top with Back, the three-part progress bar, the person chips
 // for several people, the bar with the running time and price range, and errors beside their field.
 // Plan: §6.2, §5.1 (ranges), §18.3 S28–S30.
 import { icon, esc, SAMPLE } from '../ui.js';
@@ -8,14 +8,14 @@ import { state } from '../state.js';
 import { total, personName } from '../booking.js';
 import { heroTop } from './public.js';
 
-const STEPS = [['book', 'What'], ['book-hair', 'Hair'], ['book-when', 'When']];
+const STEPS = ['book', 'book-hair', 'book-when'];
 
 export function frame(v, n, body, next) {
-  const [back, label] = n === 1 ? ['public', esc(state.data.stylist.business)] : [STEPS[n - 2][0], STEPS[n - 2][1]];
+  const [back, label] = n === 1 ? ['public', esc(state.data.stylist.business)] : [STEPS[n - 2], 'Back'];
   const t = total(v);
   return `${heroTop({ small: true, back: `<button class="back pub-back" data-go="${back}" data-fb="book.back">${icon('back')}${label}</button>` })}
-  <main class="page pub"><h1 class="vh">Book: ${STEPS[n - 1][1]}</h1>
-    <ol class="book-steps" data-fb="book.steps">${STEPS.map(([r, w], i) => `<li><button ${i + 1 === n ? 'aria-current="step"' : ''} ${i + 1 > n ? 'disabled' : ''} data-go="${r}" data-fb="book.step.${i + 1}"><span class="n">${i + 1 < n ? icon('check') : i + 1}</span>${w}</button></li>`).join('')}</ol>
+  <main class="page pub"><h1 class="vh">Book, step ${n} of 3</h1>
+    <div class="book-steps" role="progressbar" aria-label="Booking" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}" aria-valuetext="Step ${n} of 3" data-fb="book.steps">${STEPS.map((_, i) => `<span class="${i < n ? 'on' : ''}"></span>`).join('')}</div>
     ${body}</main>
   <div class="book-bar"><p class="book-est" role="status" data-fb="book.estimate">${t.minutes ? `<b>${length(t.minutes)} – ${length(t.most)}</b><span>${money(t.price)} – ${money(t.high)} ${SAMPLE}</span>` : ''}</p>${next}</div>`;
 }

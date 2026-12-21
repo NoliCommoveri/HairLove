@@ -1,5 +1,5 @@
-/* The public page and booking: Sign in's branded top with her photo and name, the menu list, the step
-   row, choice stacks, photo tiles, times, and the bar with the running estimate. Plan: §18.3 S27–S30. */
+/* The public page and booking: Sign in's branded top with her photo and name, the menu list, the progress
+   bar, choice stacks, photo tiles, times, and the bar with the running estimate. Plan: §18.3 S27–S30. */
 .pub-hero { position: relative; }
 /* The sample photo's last rows hold the top of a wordmark: leave them out. */
 .pub-hero .brand-hero { aspect-ratio: 780 / 494; object-position: center top; }
@@ -31,12 +31,9 @@ main.page.pub { padding-top: 12px; padding-bottom: 20px; }
 .book-est { display: grid; line-height: 1.2; }
 .book-est b { color: var(--accent); font-size: 18px; }
 
-.book-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.book-steps button { width: 100%; background: none; border: 0; border-bottom: 3px solid var(--lav-2); color: var(--accent); min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 18px; cursor: pointer; }
-.book-steps button[aria-current] { border-color: light-dark(var(--plum), #c69ef0); font-weight: 700; }
-.book-steps button:disabled { color: var(--ink-2); cursor: default; }
-.book-steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--lav); font-size: 15px; }
-.book-steps [aria-current] .n { background: var(--plum); color: #fff; }
+.book-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 2px 0; }
+.book-steps span { height: 8px; border-radius: 999px; background: light-dark(var(--lav-2), var(--lav)); }
+.book-steps .on { background: light-dark(var(--plum), #a873dc); }
 
 .bk-loc { justify-content: flex-start; text-align: left; }
 .seg.bk-who { grid-auto-columns: auto; }

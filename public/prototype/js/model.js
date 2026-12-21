@@ -115,6 +115,9 @@ export function methodOptions(selected = '', keep = '') {
 export const firstMethod = () => (D().payMethods || []).find((m) => m.on)?.label || 'Gift card';
 
 export const HAIR_SOURCE = { own: "Client's own hair", client: 'Client bringing hair', stylist: 'I provide it', none: 'No hair needed' };
+// Hair sources she can choose: "I provide it" only while her setting is on, or on a visit that already has it.
+export const providesHair = () => !!D().settings.providesHair;
+export const hairSources = (keep = '') => Object.entries(HAIR_SOURCE).filter(([k]) => k !== 'stylist' || providesHair() || keep === 'stylist');
 export const HAIR_SHORT = { own: 'Natural', client: 'Bringing', stylist: 'Provided', none: 'None' };
 
 // ---- Counts on Today and the Requests tab (§2.4, §6, §9.3) ----

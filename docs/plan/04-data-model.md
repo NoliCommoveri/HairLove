@@ -6,7 +6,7 @@
 - Every mutable record has `version`, `created_at` and `updated_at`, and every table has `stylist_id` (§2.3).
 
 **Business setup**
-- **Stylist:** `name`, `business_name`, `time_zone`, `hero_photo`, `bio`, `policies`, `deposit_rules`, `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
+- **Stylist:** `name`, `business_name`, `time_zone`, `hero_photo`, `bio`, `policies`, `provides_hair` (bool, off by default), `deposit_rules`, `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
 - **Location:** each stylist has **1 to 3**, in any mix of types (Jen, Dec 21 2026). `name`, `kind` (`public` / `home`), `address` (private), `public_area`, `arrival_notes`, `address_release` (`public` / `on_confirm` / `on_deposit` / `hours_before`), `release_hours_before`, `facilities` (e.g. `sink`, `dryer`), `open_hours`, `setup_minutes`, `cleanup_minutes`.
 - **AvailabilityRule:** weekday, start and end, location, effective dates.
 - **Block:** one-off or recurring (meals, breaks, personal commitments, vacation, salon closed).

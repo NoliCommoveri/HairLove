@@ -6,7 +6,7 @@ import { header, nav, icon, esc, photo, face, sheet, toast, SAMPLE } from '../ui
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { time, length, money } from '../fmt.js';
-import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, HAIR_SOURCE } from '../model.js';
+import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, hairSources } from '../model.js';
 import { paymentSheet } from './payment-sheet.js';
 
 const STEP = 15;
@@ -60,7 +60,7 @@ function render(p) {
       ${s.addons.length ? `<div class="field" data-fb="form.addons"><span>Add-ons</span><div class="addon-chips">${s.addons.map(([id, n, m, pr]) => `<button class="choice sm" aria-pressed="${v.addons.includes(id)}" data-addon="${id}" data-fb="form.addon.${id}">${v.addons.includes(id) ? icon('check') : icon('plus')}${esc(n)} <span class="small">+${m}m +${money(pr)}</span></button>`).join('')}</div></div>` : ''}
       <p class="est">${icon('dollar')}Price: ${money(e.price)} ${SAMPLE}</p>` : ''}`;
 
-  const hairBody = `<div class="hair-row"><label class="field box ic">${icon('box', 'fi')}<span>Hair Source</span><select id="f-hair" data-fb="form.hair">${Object.entries(HAIR_SOURCE).map(([k, w]) => `<option value="${k}" ${k === v.hair ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
+  const hairBody = `<div class="hair-row"><label class="field box ic">${icon('box', 'fi')}<span>Hair Source</span><select id="f-hair" data-fb="form.hair">${hairSources(v.hair).map(([k, w]) => `<option value="${k}" ${k === v.hair ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
     ${v.hair === 'client' || v.hair === 'stylist' ? `<label class="field packs"><span class="vh">Packs</span><input id="f-packs" type="number" inputmode="numeric" min="1" max="12" value="${v.packs}" aria-label="Packs" data-fb="form.packs"><span class="small muted">packs</span></label>` : ''}</div>`;
 
   const dep = v.deposit || (editing && depositRow(editing));
@@ -122,7 +122,7 @@ function mount(root, p) {
   on('f-preset', 'change', (e) => {
     v.preset = e.target.value;
     const x = state.data.presets.find((q) => q.id === v.preset);
-    if (x) Object.assign(v, { service: x.service, size: x.size, len: x.length, addons: [...x.addons], hair: x.hairSource, endEdited: null });
+    if (x) Object.assign(v, { service: x.service, size: x.size, len: x.length, addons: [...x.addons], hair: hairSources().some(([k]) => k === x.hairSource) ? x.hairSource : 'client', endEdited: null });
     redraw();
   });
   on('f-service', 'change', (e) => { Object.assign(v, { service: e.target.value, size: '', len: '', addons: [], preset: '', endEdited: null }); v.errs.service = ''; redraw(); });

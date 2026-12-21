@@ -454,3 +454,6 @@ input[type=color] { width: 100%; height: 44px; border-radius: 10px; border: 1.5p
 .loc-top .seg { align-self: end; }
 .loc-edit .bad-t:empty { display: none; }
 @media (min-width: 380px) { .loc-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+#st-err:empty { display: none; }
+.logo-row .logo { width: 44px; height: 44px; }
+.list-row:has(.switch) { min-height: 52px; grid-template-columns: 24px minmax(0, 1fr) auto; }

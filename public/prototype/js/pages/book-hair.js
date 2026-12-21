@@ -1,12 +1,12 @@
 // S29 Book 2, hair: for each person, bringing hair or the stylist provides it (when the service uses
-// any), how much to buy, a photo of the packs or a link, current-hair photos (front, back, sides,
+// any, and only while she has I provide hair on in Settings; decision 66), how much to buy, a photo of the packs or a link, current-hair photos (front, back, sides,
 // edges), inspiration, and consultation forms anyone may answer (decision 63).
 // Plan: §18.3 S29, §6.2, §4 (Photo kinds, FormTemplate), decision 64 (no photo consent step yet).
 import { icon, esc, photo, sheet, toast, SAMPLE } from '../ui.js';
 import { go, redraw } from '../main.js';
 import { state } from '../state.js';
 import { money } from '../fmt.js';
-import { service, FORMS } from '../model.js';
+import { service, providesHair, FORMS } from '../model.js';
 import { draft, personEst, personName, formsFor, missing1, missing2, SLOTS } from '../booking.js';
 import { pickPhoto } from '../pick-photo.js';
 import { frame, sec, err, people, wirePeople, again, advance } from './book-parts.js';
@@ -26,8 +26,8 @@ function render() {
   if (!v.people.length) return frame(v, 2, '', '');
   const i = v.at, p = v.people[i], s = service(p.service), e = personEst(v, p), who = esc(state.data.stylist.name);
   const packs = `${e.packs} pack${e.packs === 1 ? '' : 's'}`;
-  const choices = [['client', 'I’m bringing my hair'], ['stylist', `${state.data.stylist.name} provides it`], ...(s?.hair === 'optional' ? [['own', 'No added hair']] : [])];
-  const hair = s && s.hair !== 'none' ? sec(0, 'Hair', `<div class="bk-stack">${choices.map(([k, w]) => `<button class="choice" aria-pressed="${p.hair === k}" data-hair="${k}" data-fb="book.hair.${k}">${p.hair === k ? icon('checkCircle') : ''}${esc(w)}</button>`).join('')}</div>${err(v, `hair:${i}`)}
+  const choices = [['client', 'I’m bringing my hair'], ...(providesHair() ? [['stylist', `${state.data.stylist.name} provides it`]] : []), ...(s?.hair === 'optional' ? [['own', 'No added hair']] : [])];
+  const hair = s && s.hair !== 'none' ? sec(0, choices.length > 1 ? 'Hair' : 'Hair to bring', `${choices.length > 1 ? `<div class="bk-stack">${choices.map(([k, w]) => `<button class="choice" aria-pressed="${p.hair === k}" data-hair="${k}" data-fb="book.hair.${k}">${p.hair === k ? icon('checkCircle') : ''}${esc(w)}</button>`).join('')}</div>` : ''}${err(v, `hair:${i}`)}
     ${p.hair === 'client' ? `<p class="est">${icon('box')}How much to buy: ${packs} ${SAMPLE}</p><div class="bk-bring"><div>${tile('bring', 'Your packs', p.bring)}</div><label class="field"><span>Or a link</span><input id="bk-link" type="url" inputmode="url" maxlength="300" value="${esc(p.link)}" data-fb="book.hair.link"></label></div>` : ''}
     ${p.hair === 'stylist' ? `<p class="est">${icon('box')}${packs}: ${money(e.hair)} ${SAMPLE}</p>` : ''}`, 'hair') : '';
   const inspo = [...p.inspo.map((src, k) => tile(`inspo-${k}`, `Photo ${k + 1}`, src)), ...(p.inspo.length < MAX_INSPO ? [tile('inspo', 'Add photo', '')] : [])];

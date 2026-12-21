@@ -74,7 +74,7 @@ for (const width of [320, 360, 375, 390, 412, 430]) {
     // Next goes to the person who's missing something.
     await page.click('[data-act=next]');
     assert.equal(await page.getAttribute('[data-at="2"]', 'aria-pressed'), 'true');
-    await page.click('[data-hair=stylist]');
+    await page.click('[data-hair=own]');
     await page.click('[data-act=next]');
     await page.click('[data-act=send]');
     await fits(page, `when, errors @${width}`);
@@ -225,6 +225,39 @@ test('My page: her words and photo show on the public page, escaped; hidden serv
   assert.equal(await page.locator('[data-svc=s5]').count(), 0);
   await page.click('[data-fb="public.back"]');
   assert.equal(await page.inputValue('#mp-policies'), 'One policy');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('I provide hair: off, clients only bring it; on in Settings, booking and her form offer it', async () => {
+  const { page, errors } = await start('new');
+  const toHair = async () => {
+    await what(page);
+    await page.click('[data-svc=s2]');
+    await page.click('[data-len="18 in"]');
+    await page.click('[data-act=next]');
+    await page.waitForSelector('[data-fb="book.hair"]');
+  };
+  const formHas = async () => { await open(page, 'new-appointment'); return (await page.textContent('#f-hair')).includes('I provide it'); };
+  await toHair();
+  assert.equal(await page.getAttribute('[data-fb="book.steps"]', 'aria-valuenow'), '2');
+  assert.equal(await page.locator('.book-steps .on').count(), 2);
+  assert.match(await page.textContent('[data-fb="book.hair"]'), /Hair to bring.*How much to buy: 2 packs/s);
+  assert.equal(await page.locator('[data-hair]').count(), 0);
+  assert.equal(await formHas(), false);
+  await open(page, 'settings');
+  await page.click('#st-hair');
+  assert.equal(await formHas(), true);
+  await open(page, 'you-are');
+  await page.click('[data-client=new]');
+  await toHair();
+  await page.click('[data-hair=stylist]');
+  assert.match(await page.textContent('[data-fb="book.hair"]'), /2 packs: \$24/);
+  // Turned off partway through a booking, the choice goes and she's bringing it.
+  await data(page, '(D) => { D.settings.providesHair = false; }');
+  await open(page, 'book-hair');
+  assert.equal(await page.locator('[data-hair=stylist]').count(), 0);
+  assert.match(await page.textContent('[data-fb="book.hair"]'), /How much to buy/);
   assert.deepEqual(errors, []);
   await page.close();
 });

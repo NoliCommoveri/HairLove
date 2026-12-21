@@ -1,8 +1,8 @@
-// S25 Settings: sign-in (passkey list, recovery sheet with Test it), Lock HairLove after, business
+// S25 Settings: sign-in (passkey list, recovery sheet with Test it), Lock HairLove after, I provide hair (decision 66), business
 // details (name, logo, phone, email, website; email and website optional), doors to Payment methods and
 // Print studio (decision 46), Export my data, and the Add to Home Screen card.
 // Plan: §18.3 S25, §3.1–§3.3, §2.5 (install card), §14.6 (export), §25.1 (header details), §26.
-import { header, nav, icon, esc, panel, info, wireInfo, wireSim, sheet, toast, SIM } from '../ui.js';
+import { header, nav, icon, esc, toggle, panel, info, wireInfo, wireSim, sheet, toast, SIM } from '../ui.js';
 import { state } from '../state.js';
 import { redraw } from '../main.js';
 import { monDayYear } from '../fmt.js';
@@ -38,6 +38,7 @@ function render(p) {
       <label class="field"><span>Website <span class="muted small">(Optional)</span></span><input id="st-web" type="url" inputmode="url" value="${esc(B.website)}" data-fb="settings.website"></label>
       <p class="bad-t" id="st-err" role="alert"></p></div>`, { fb: 'settings.business' })}
     <section class="panel" data-fb="settings.links"><div class="list">
+      <label class="list-row" data-fb="settings.provides-hair">${icon('box')}<span>I provide hair</span>${toggle('st-hair', S.providesHair, 'settings.provides-hair.switch')}</label>
       <button class="list-row" data-go="pay-methods" data-params='{"from":"settings"}' data-fb="settings.pay-methods">${icon('wallet')}<span>Payment methods</span>${icon('next', 'chev')}</button>
       <button class="list-row" data-go="print" data-params='{"from":"settings"}' data-fb="settings.print">${icon('printer')}<span>Print studio</span>${icon('next', 'chev')}</button>
       <button class="list-row" data-sim="downloads every record as a file" data-fb="settings.export">${icon('download')}<span>Export my data ${SIM}</span>${icon('next', 'chev')}</button></div></section>
@@ -48,6 +49,7 @@ function mount(root) {
   const D = state.data, S = D.settings, B = D.stylist;
   wireInfo(root, HELP);
   wireSim(root);
+  root.querySelector('#st-hair').addEventListener('change', (e) => { S.providesHair = e.target.checked; redraw(); toast('Saved'); });
   root.querySelectorAll('[data-lock]').forEach((b) => b.addEventListener('click', () => { S.lockAfter = b.dataset.lock; redraw(); toast(`Locks after ${S.lockAfter === 'End of day' ? 'the end of the day' : S.lockAfter}`); }));
   root.querySelectorAll('[data-rmkey]').forEach((b) => b.addEventListener('click', () => {
     const i = S.passkeys.findIndex((k) => k.id === b.dataset.rmkey), was = S.passkeys[i];
