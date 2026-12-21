@@ -10,6 +10,8 @@ Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24). O
 - **Tiff takes Apple Cash, not card payments; there's no card reader** (Jen, Dec 21 2026). Card links (Stripe, Square) stay out of the plan (§11.2).
 
 ## 26.2 What each kind holds, and what the client gets
+Seven kinds (Jen, Dec 21 2026):
+
 | Kind | She enters | The client sees |
 |---|---|---|
 | Cash | nothing | "Cash" and her instructions |
@@ -17,9 +19,11 @@ Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24). O
 | Venmo | username | **Pay with Venmo** opening her Venmo with the amount filled in |
 | Zelle | the phone or email her Zelle uses | that phone or email, with **Copy** (Zelle has no pay link) |
 | Apple Cash | the phone or email her Apple Cash uses | that phone or email, with **Copy**; the client sends it from Messages |
+| PayPal | her PayPal.Me name | **Pay with PayPal** opening `paypal.me/<name>/<amount>` |
+| Other | a name she gives it (up to 30 characters) | that name and her instructions |
 
 - The amount filled in is what's owed for that payment (the deposit, or the balance). Where a link can't carry an amount, the amount is the heading and the button only names the method.
-- **No note goes with a Venmo or Cash App payment.** Venmo notes are public by default, so nothing about the client or the service is sent; the client can add their own.
+- **No note goes with a Venmo, Cash App or PayPal payment.** Venmo notes are public by default, so nothing about the client or the service is sent; the client can add their own.
 - Every handle is checked when she saves it (a cashtag starts with `$`, a username has no spaces or `@`), and escaped wherever it's shown.
 - Links open the app on a phone that has it and the website otherwise. Each kind is checked on Tiff's iPhone in the phone check (§17.4).
 
@@ -27,14 +31,14 @@ Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24). O
 - **Invoice** payment box (§25.1): the methods that are on, each with its button or details.
 - **Client page** (R3): with the deposit's invoice on an upcoming appointment, and the balance's on a past visit (§25.4).
 - **Messages:** a placeholder that writes her methods out as text, for the confirmation and deposit templates (§9.2).
-- Booking and the public page: §26.7 #3.
+- Booking and the public page: §26.7 #2.
 
 ## 26.4 Recording a payment
 - Checkout's payment rows (S10) and Record a deposit offer her methods that are on, in her order, then any she has turned off under **Other methods**, so an old way of paying can still be recorded.
 - A Transaction's `method` is the method row it was paid with (§11.1); Check my payments (§11.6) groups by it.
 
 ## 26.5 Data
-- **PaymentMethod:** `id`, `stylist_id`, `kind` (cash, cash_app, venmo, zelle, apple_cash), `handle`, `instructions`, `on`, `position`. It replaces `Stylist.payment_handles` (§4).
+- **PaymentMethod:** `id`, `stylist_id`, `kind` (cash, cash_app, venmo, zelle, apple_cash, paypal, other), `label` (Other only), `handle`, `instructions`, `on`, `position`. It replaces `Stylist.payment_handles` (§4).
 - Tenancy as everywhere (§2.3): one stylist's methods never reach another's pages.
 
 ## 26.6 Tests
@@ -46,8 +50,7 @@ Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24). O
 ## 26.7 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Which kinds does HairLove offer: the five above only, or also PayPal and an **Other** she names herself?
-2. Can she mark a method for deposits only or the visit only (e.g. no cash for deposits)?
-3. Do booking and the public page show her methods, or only messages, invoices and the client page?
-4. Does **Card** stay a method she can record at Checkout (§11.1 lists it), now that she has no card reader?
-5. Which release: her list in R1 with Checkout, or later?
+1. Can she mark a method for deposits only or the visit only (e.g. no cash for deposits)?
+2. Do booking and the public page show her methods, or only messages, invoices and the client page?
+3. Does **Card** stay a method she can record at Checkout (§11.1 lists it), now that she has no card reader?
+4. Which release: her list in R1 with Checkout, or later?
