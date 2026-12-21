@@ -36,3 +36,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 32. **No "Sent it?" after Share PDF** (Jen, Dec 21 2026): nothing tracks whether a receipt or invoice was sent, and none goes in To send. Changed in §25.3.
 33. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its open questions are in §26.7.
 34. **Payment method kinds** (Jen, Dec 21 2026): Cash, Cash App, Venmo, Zelle, Apple Cash, PayPal, and Other (a name and instructions she writes). Changed in §26.2 and §26.5.
+35. **Deposits and At the visit ticks** (Jen, Dec 21 2026): each payment method has both ticks, on by default; a deposit shows only deposit methods, a balance only visit methods. Changed in §26.1 and §26.5.
