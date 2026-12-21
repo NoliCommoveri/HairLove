@@ -2,15 +2,17 @@
 Each release is usable on its own. Tiff's own use comes first. Selling to other stylists comes only after the pilot review (§1.5).
 
 **P0: Prototype** (§17, §18), before any real code.
-- Rounds focus on the flows that are expensive to change later:
+- The MVP is **R1 and R2**. The first rounds cover their screens (§18.3), focusing on the flows that are expensive to change later:
   - Today → appointment → client record;
   - request → review → accept, adjust or decline;
   - appointment → checkout → split payment and balance;
-  - client profile → hair history and consultation information;
-  - product usage → stock;
-  - client link → what a link holder can and can't do, families included.
-- Owner and invite screens come in a later round, ahead of the platform release.
-- *Gate before finalizing mockups:* HairLove branding confirmed; route structure confirmed; both client access levels and the family view shown; the address hidden or revealed according to §7; simulated actions visibly labeled; §18.6 checks passing.
+  - client profile → hair history and consultation information.
+- Later rounds, each just before its phase, add the next phase's screens:
+  - before R3: client link → what a link holder can and can't do, families included;
+  - before R4: product usage → stock;
+  - before the platform release: owner and invite screens.
+- *Gate before finalizing the MVP mockups:* HairLove branding confirmed; route structure confirmed; the family view in booking and in the client profile shown; the address hidden or revealed according to §7; simulated actions visibly labeled; §18.6 checks passing.
+- *Gate before finalizing the R3 mockups:* both client access levels and the family view on the client page shown.
 
 **Before R1 coding:** Tiff's answers to the R1 items in §22, her real menu, and the ledger, tenancy and address-release rules written as tests first.
 

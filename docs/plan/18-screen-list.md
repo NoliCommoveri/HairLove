@@ -6,6 +6,8 @@ Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, t
 
 ## Mockups per phase
 
+The MVP is R1 and R2 (§19): its mockups are the Every round, R1 and R2 rows.
+
 | Phase | Screens |
 |---|---|
 | Every round | S00, S37, S38, S39 |
