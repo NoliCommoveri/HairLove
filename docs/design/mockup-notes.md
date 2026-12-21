@@ -4,7 +4,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 
 - A screen with its own image keeps that image's layout and components, plus what the plan lists that the image misses (notes below).
 - A screen without one is built from the components in these images. Pick the closest pattern; don't invent new ones.
-- The public page and the booking steps (S27–S30) use the short header too; the public page's hero photo sits under it. You are… (S00) uses the branded top from Sign in.
+- The public page and the booking steps (S27–S30) use the branded top from Sign in (S01).
 - The images show **where and how** things are displayed. Their names, dates and amounts aren't the prototype's data. Business values are labeled "Sample".
 - Explanatory sentences in an image are left out (CLAUDE.md §5).
 - Items marked **Ask Jen** are in `questions.md` and wait for her answer.
