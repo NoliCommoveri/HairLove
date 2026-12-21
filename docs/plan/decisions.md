@@ -6,3 +6,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 2. **Prototype address** (Jen, Dec 21 2026): `/prototype/`, lowercase, as in `CLAUDE.md`. Other casings redirect to it. Changed in §2.2, §17.2 and §18.
 3. **Prototype artifact name** (Jen, Dec 21 2026): "HairLove Prototype", as in `CLAUDE.md`. Changed in §18.5.
 4. **Deploys** (Jen, Dec 21 2026): Cloudflare builds and deploys from `main` on every push, as in `CLAUDE.md`. One Worker serves the app, the prototype and the API; no GitHub Action or Cloudflare API token. Changed in §17.2 and §20.
+5. **Coding habits in `CLAUDE.md` §6** (Jen, Dec 21 2026): no CDN (vendor libraries); escape every typed value before `innerHTML`; never log tokens, codes or message bodies; run the service-worker build and its test before every commit.

@@ -63,6 +63,10 @@ The clickable prototype (`public/prototype/`, online at `/prototype/` and on cla
 - Cloudflare Workers + D1 (+ R2 if needed), **free tier only** unless Jen approves a cost, in numbers.
 - Plain JavaScript, no build step in the browser app. Many small files (`public/js/pages/`), not a few big ones.
 - Each source file starts with a comment: what it does and which plan file covers it.
+- **No CDN.** Outside libraries are copied into the repo (vendored). (Jen, Dec 21 2026)
+- **Escape every value a person typed** (`esc()`) before it goes into `innerHTML`. (Jen, Dec 21 2026)
+- **Never log tokens, codes or message bodies.** (Jen, Dec 21 2026)
+- **Run `tools/build-sw.mjs` and its test before every commit.** (Jen, Dec 21 2026)
 - Code copied from another of Jen's repos keeps a test that fails when the copies drift. A fix in one copy goes into both.
 - Tests: `node --test` from the repo root (Node 22 or later). Claude runs them.
 
