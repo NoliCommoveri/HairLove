@@ -1,9 +1,9 @@
 # Design
 
-- `mockups/`: the style board (`00-style.png`) and one image per screen, named by screen id (e.g. `S04-request-detail.png`). Image brief: §18.2. Screen list, by phase: `docs/plan/18-screen-list.md`.
-- `mockups/compare/`: side-by-side images of prototype vs. mockup (§18.4).
-- `chatgpt-brief.md`: the short brief Jen pastes into ChatGPT for the style board and the 39 MVP mockups.
-- `mockup-notes.md`: what the build adds to or changes from each mockup.
-- `questions.md`: unreadable mockups, mockups that disagree, and mockups that conflict with the plan, for Jen (§18.4).
+- `mockups/`: the stylist-side design guide, one image per screen it comes from, named by screen id (e.g. `S09-appointment.jpg`). Not every screen has one.
+- `mockup-notes.md`: how the guide is used, which components each image shows, and what the build adds or changes.
+- `chatgpt-brief.md`: the brief for ChatGPT images, for any screens Jen still wants mocked.
+- `mockups/compare/`: side-by-side images of prototype vs. guide image (§18.4).
+- `questions.md`: open design questions for Jen.
 
-The prototype lives in `public/prototype/`. The build rule (§18.4): once a mockup exists, it isn't simplified.
+The prototype lives in `public/prototype/`. Screen list, by phase: `docs/plan/18-screen-list.md`.

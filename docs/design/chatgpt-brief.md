@@ -1,6 +1,6 @@
 # HairLove: brief for ChatGPT (style board + 39 MVP mockups)
 
-Paste this whole page into ChatGPT. It is the short form of §18 and `docs/plan/18-screen-list.md`, limited to the MVP (Every round, R1, R2).
+Paste this whole page into ChatGPT. Stylist screens aren't mocked any more: they follow the design guide (`mockup-notes.md`, decision 16). Use this only for screens Jen still wants mocked.
 
 ## The product
 **HairLove** is a phone web app. A hair stylist (**Tiff**, first) runs her business in it: calendar, booking requests, clients, checkout and messages. Her clients book through it. Copy speaks to the person reading it as "you".

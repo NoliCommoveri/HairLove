@@ -1,11 +1,11 @@
 # Design questions for Jen
 
-From the first 11 mockups (Dec 21 2026). Notes on what the build changes are in `mockup-notes.md`.
+From the stylist design guide (Dec 21 2026). Build notes are in `mockup-notes.md`.
 
-1. The tagline "Look good. Feel confident. Come back for more." in every header: drop it, keep it on sign-in and the public page only, or keep it everywhere?
-2. Bottom navigation tabs: the mockups show Home / Calendar / Clients / Checkout / Settings. Which tabs, and does "Home" read "Today"?
-3. The bell with a count and the profile photo in the stylist header: keep, and what does the bell open?
-4. S00 heading: "Welcome back!" breaks the plain-copy rule. What should it say?
-5. S01: keep "Need help signing in? ⓘ" and the "or" divider?
-6. S06: keep the count tiles under the week grid?
-7. Stylist-side Reschedule and Cancel screens: add them to the screen list, or do it from the Appointment screen?
+1. Header: the tall one with the portrait and tagline, or the short one with a back label? (Tagline "Look good. Feel confident. Come back for more." goes with the tall one.)
+2. Bottom navigation: Home / Calendar / Clients / Checkout / Settings, or Home / Calendar / Clients / Book Now / More? Does "Home" read "Today"?
+3. The bell, the menu (☰) and the ⋮ in the stylist header: keep, and what does each open?
+4. S01: keep "Need help signing in? ⓘ" and the "or" divider?
+5. S06: keep the count tiles under the week grid?
+6. Stylist-side Reschedule and Cancel: their own screens, or done from the Appointment screen?
+7. Client, owner and prototype-only screens (S00, S27–S30, S34, S35, S37–S39): build them from the same guide, or make mockups for them?
