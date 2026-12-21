@@ -7,6 +7,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - The public page and the booking steps (S27–S30) use the branded top from Sign in (S01).
 - The images show **where and how** things are displayed. Their names, dates and amounts aren't the prototype's data. Business values are labeled "Sample".
 - Explanatory sentences in an image are left out (CLAUDE.md §5).
+- Pictures in the prototype (portraits, hair, hair packs, service photos, the Sign in portrait) are crops of these images (Jen, Dec 21 2026).
 - Items marked **Ask Jen** are in `questions.md` and wait for her answer.
 
 ## Which image shows which components
