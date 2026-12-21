@@ -13,7 +13,7 @@
 
 ## 11.2 Deposits
 - Required per service (`deposit_amount`), optionally only for new clients.
-- The stylist's payment handles are shown, and she records the deposit when it arrives. Card links (Stripe, Square) may come later.
+- The stylist's payment methods (§26) are shown, and she records the deposit when it arrives. Card links (Stripe, Square) may come later.
 - A deposit for a future appointment is a **held deposit**: cash received but not yet earned. At completion it applies to the balance. After a no-show or late cancellation, a `deposit_forfeit` makes it earned.
 
 ## 11.3 Four separate concepts

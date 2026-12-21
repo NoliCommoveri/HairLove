@@ -34,3 +34,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 30. **Her note on receipts and invoices** (Jen, Dec 21 2026): one optional note in Settings, printed at the bottom of every receipt and invoice, blank by default. Changed in §25.1, S25 and S54.
 31. **A voided payment on a receipt** (Jen, Dec 21 2026): the receipt keeps the line, marked Voided, with totals updated; the corrected payment gets a new receipt. Changed in §25.1.
 32. **No "Sent it?" after Share PDF** (Jen, Dec 21 2026): nothing tracks whether a receipt or invoice was sent, and none goes in To send. Changed in §25.3.
+33. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its open questions are in §26.7.

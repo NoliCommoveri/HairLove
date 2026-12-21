@@ -11,4 +11,5 @@ Read-only references. Borrow patterns, not wholesale code.
 
 **KennelOS** (attach `nolicommoveri/kennelos` read-only)
 - **Invoice and receipt** (§25): `shared/assets/invoiceDoc.js` (one model), `invoicePdf.js` (jsPDF drawing, `pdfText`), `invoice.js` (the page), `pdfShare.js` (Share PDF, else Download PDF), `invoiceGenerator.js` (picking lines); its guide's §24.
+- **Payment methods** (§26): `shared/data/payMethods.js` (methods per kind of payment, link checks, labels).
 - **Client link pattern** (its waitlist family pages): `cloud/src/familyPages.js`, `cloud/src/familyActions.js`, `cloud/src/waitlist.js` (`previewStatusPage`), `cloud/src/ratelimit.js`, `cloud/public/family/`.

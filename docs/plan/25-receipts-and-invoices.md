@@ -6,7 +6,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 
 ## 25.1 What each one shows
 - **Receipt:** one or more recorded payments (deposit, payment, tip, refund, gift-card redemption), each with its date, method and amount, and what it paid toward (the visit's service, hair, add-ons, discount). Totals: paid, and the balance still owed on the visit if any. Who paid (`paid_by_client_id`) and who the visit was for (`client_id`) both show when they differ, as with a guardian paying for a child (§3.9).
-- **Invoice** (Jen, Dec 21 2026): for both a deposit before a visit (§11.2) and a balance still owed after one (§11.1). Each line with its amount and when it's due. Then the payment box: her payment handles (§11.2).
+- **Invoice** (Jen, Dec 21 2026): for both a deposit before a visit (§11.2) and a balance still owed after one (§11.1). Each line with its amount and when it's due. Then the payment box: her payment methods that are on, each with its Pay button or details (§26).
 - **Header on both** (Jen, Dec 21 2026): her business name, logo, phone, email and website from Settings' business details (S25; email and website optional, left off when blank), the document's number and date, and the client's name.
 - **Her note** (Jen, Dec 21 2026): one optional note in Settings' business details, printed at the bottom of every receipt and invoice. Blank by default; nothing prints until she writes it.
 - **Address:** a location's address appears only as the address-release rule allows (§7); otherwise its area only, as on the client page.

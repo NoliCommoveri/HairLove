@@ -6,7 +6,7 @@
 - Every mutable record has `version`, `created_at` and `updated_at`, and every table has `stylist_id` (§2.3).
 
 **Business setup**
-- **Stylist:** `name`, `business_name`, `time_zone`, `bio`, `policies`, `deposit_rules`, `payment_handles` (Cash App, Zelle, Venmo…), `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
+- **Stylist:** `name`, `business_name`, `time_zone`, `bio`, `policies`, `deposit_rules`, `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
 - **Location:** each stylist has **1 to 3**, in any mix of types (Jen, Dec 21 2026). `name`, `kind` (`public` / `home`), `address` (private), `public_area`, `arrival_notes`, `address_release` (`public` / `on_confirm` / `on_deposit` / `hours_before`), `release_hours_before`, `facilities` (e.g. `sink`, `dryer`), `open_hours`, `setup_minutes`, `cleanup_minutes`.
 - **AvailabilityRule:** weekday, start and end, location, effective dates.
 - **Block:** one-off or recurring (meals, breaks, personal commitments, vacation, salon closed).
@@ -46,6 +46,7 @@
 - **Charge:** what's owed. `appointment_id?` / `sale_id?`, `kind` (service, add-on, hair, product, discount [negative], fee), `amount`, `label`.
 - **Transaction:** the ledger (§11.1).
 - **Expense:** date, amount, `category`, `suggested_tax_line` (editable, a suggestion only), `location_id`, `vendor`, receipt photo, `recurring_rule` (chair rent), `purchase_id?`.
+- **PaymentMethod** (§26.5): `kind`, `handle`, `instructions`, `on`, `position`; a Transaction's `method` points to one.
 - **Document** (receipt or invoice, §25.5): `kind`, `number`, `client_id`, `appointment_id?`, `transaction_ids`, `issued_at`. Amounts come from the ledger each time.
 - **MileageTrip** (optional).
 
