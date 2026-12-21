@@ -60,6 +60,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 
 **S09 Appointment**
 - Add: options and add-ons beside the service, the money sentence under the amount rows (§11.1), the deposit amount in it.
+- Add **Reschedule** (opens S08 filled in) and **Cancel** (a bottom sheet with the reason and the cancellation policy applied). No separate Reschedule or Cancel screens.
 - Keep Call / Message, the status bar, Chemical Safety, Prep Checklist, Hair to Bring, Stylist Notes, Appointment Time with Start / Done / Text: Running Late.
 
 **S11 Clients**
