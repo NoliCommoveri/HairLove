@@ -37,3 +37,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 33. **Payment methods with her details** (Jen, Dec 21 2026): the plan gets a payment methods list with her details and Pay buttons. Tiff takes Apple Cash, not card payments, and has no card reader. New plan file `26-payment-methods.md`; its open questions are in §26.7.
 34. **Payment method kinds** (Jen, Dec 21 2026): Cash, Cash App, Venmo, Zelle, Apple Cash, PayPal, and Other (a name and instructions she writes). Changed in §26.2 and §26.5.
 35. **Deposits and At the visit ticks** (Jen, Dec 21 2026): each payment method has both ticks, on by default; a deposit shows only deposit methods, a balance only visit methods. Changed in §26.1 and §26.5.
+36. **Payment methods at booking** (Jen, Dec 21 2026): booking's last step shows her deposit methods and the deposit amount; the public page doesn't show them. Changed in §26.3 and S30.

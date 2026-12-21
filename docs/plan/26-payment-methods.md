@@ -32,7 +32,7 @@ Seven kinds (Jen, Dec 21 2026):
 - **Invoice** payment box (§25.1): the methods that are on, each with its button or details.
 - **Client page** (R3): with the deposit's invoice on an upcoming appointment, and the balance's on a past visit (§25.4).
 - **Messages:** a placeholder that writes her methods out as text, for the confirmation and deposit templates (§9.2).
-- Booking and the public page: §26.7 #1.
+- **Booking's last step** (S30, after Send request; Jen, Dec 21 2026): her methods ticked for deposits, and the deposit amount when the service has one. Not on the public page (S27). Pay buttons there: §26.7 #1.
 
 ## 26.4 Recording a payment
 - Checkout's payment rows (S10) and Record a deposit offer her methods that are on, in her order, then any she has turned off under **Other methods**, so an old way of paying can still be recorded.
@@ -52,6 +52,6 @@ Seven kinds (Jen, Dec 21 2026):
 ## 26.7 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Do booking and the public page show her methods, or only messages, invoices and the client page?
+1. On booking's last step, are the methods Pay buttons (the client can pay before she confirms), or details only until she confirms?
 2. Does **Card** stay a method she can record at Checkout (§11.1 lists it), now that she has no card reader?
 3. Which release: her list in R1 with Checkout, or later?

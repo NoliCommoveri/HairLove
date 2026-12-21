@@ -67,7 +67,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3); reviews (R5).
 - `S28` **Book 1: what** · R2: who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range.
 - `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration.
-- `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you".
+- `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you" with her deposit methods and the deposit amount (§26.3).
 - `S31` **Client page: upcoming** · R3, in two states:
   - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions, and the deposit's invoice while it's owed (§25.4); Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.
   - **Minimal** (passkey enrolled, not unlocked): first name, next appointment date and time, Unlock with Face ID.
