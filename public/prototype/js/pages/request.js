@@ -55,9 +55,9 @@ function render(p) {
       <span>${esc(personLine(x))}</span><span class="small">${icon('hair')}${esc(HAIR_SOURCE[x.hair] || 'No hair needed')}${x.packs && x.hair !== 'own' ? `, ${x.packs} pack${x.packs > 1 ? 's' : ''}` : ''}</span></div></div>`;
   }).join('');
 
-  return `${header({ back: p.from === 'calendar' ? 'Calendar' : 'Requests', backTo: p.from === 'calendar' ? 'calendar' : 'requests' })}<main class="page">
+  return `${header({ back: { calendar: 'Calendar', locations: 'Locations' }[p.from] || 'Requests', backTo: p.from === 'calendar' || p.from === 'locations' ? p.from : 'requests' })}<main class="page">
     <section class="card rq-top" data-fb="request.client">${face(c, 72, 'ph-sq')}
-      <div class="kv"><h1>${esc(c.name)}</h1><span><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span> ${esc(c.phone)}</span>
+      <div class="kv"><h1>${esc(c.name)}</h1><span><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span>${c.archived ? ' <span class="badge-tag returning">Archived</span>' : ''} ${esc(c.phone)}</span>
         <span class="small">Sent ${esc(shortDate(r.sent[0]))}, ${time(r.sent[1])} · Came from: ${esc(r.cameFrom)}</span>
         <span class="small">${holdLine(r)}</span></div>
       <button class="btn l sm rq-prof" data-go="client" data-params='{"id":"${c.id}","from":"request","backParams":{"id":"${r.id}"}}' data-fb="request.profile">Profile${icon('next')}</button>
@@ -112,6 +112,7 @@ function confirm(r) {
   });
   D.holds = D.holds.filter((h) => h.request !== r.id);
   r.status = 'confirmed';
+  [r.from, ...r.people.map((x) => x.client)].forEach((id) => { const c = client(id); if (c) c.archived = false; });
   r.note = v(r).note;
   toast(`Confirmed: ${shortDate(day)}, ${time(start)}. Confirmation is in To send.`, { undo: () => restore(before) });
   go('requests');

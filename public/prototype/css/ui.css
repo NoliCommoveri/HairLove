@@ -74,7 +74,7 @@ main.page.no-nav { padding-bottom: calc(24px + var(--safe-bottom)); }
 }
 .ph svg.i { width: 24px; height: 24px; }
 .ph .grow { flex: 1; }
-.ph .count { background: var(--lav); color: var(--plum); border-radius: 999px; min-width: 32px; height: 32px; display: grid; place-items: center; font-weight: 700; }
+.ph .count { background: var(--lav); color: var(--accent); border-radius: 999px; min-width: 32px; height: 32px; display: grid; place-items: center; font-weight: 700; }
 .pb { padding: 10px 12px; display: grid; gap: 8px; }
 .pb.tight { gap: 4px; }
 .pb hr, .card hr { border: 0; border-top: 1px solid var(--line); margin: 2px 0; width: 100%; }
@@ -235,7 +235,7 @@ main.page.no-nav { padding-bottom: calc(24px + var(--safe-bottom)); }
 .ph .info-btn { color: #fff; min-height: 32px; }
 
 /* Panel header button (S12 Edit, S18 Edit) */
-.ph-btn { background: var(--lav); color: var(--plum); border: 0; border-radius: 999px; min-height: 36px; padding: 2px 12px; font-size: 16px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ph-btn { background: light-dark(var(--lav), rgba(255, 255, 255, .16)); color: light-dark(var(--plum), var(--on-plum)); border: 0; border-radius: 999px; min-height: 36px; padding: 2px 12px; font-size: 16px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 .ph-btn svg.i { width: 18px; height: 18px; }
 
 /* Search box (S03, S11) */

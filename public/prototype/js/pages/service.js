@@ -2,11 +2,13 @@
 // flag; the size × length grid (+minutes, +price, +hair packs); add-ons; prep checklist; aftercare;
 // deposit; consult rule; allowed locations. Prices are samples. Also used for + Service.
 // Plan: §18.3 S17, §4 (Service, OptionGroup, AddOn), docs/design/mockup-notes.md (S17).
+import { toggleHidden, archiveService, restoreService } from './service-retire.js';
 import { header, nav, icon, esc, toggle, info, wireInfo, sheet, toast, SAMPLE } from '../ui.js';
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { money } from '../fmt.js';
-import { service } from '../model.js';
+import { service, notesNow, newlyAffected } from '../model.js';
+import { affectedSheet } from './affected.js';
 
 const CONSULT = [['never', 'Never'], ['new_client', 'New clients'], ['always', 'Always']];
 const HELP = {
@@ -91,6 +93,9 @@ function render(p) {
     </div>
     <section class="card" data-fb="service.consult"><p><b>Consult first</b> ${info('service.consult-info', 'Consult first')}</p>
       <div class="seg" role="group" aria-label="Consult first" data-fb="service.consult.choice">${CONSULT.map(([k, w]) => `<button aria-pressed="${v.consult === k}" data-consult="${k}" data-fb="service.consult.${k}">${w}</button>`).join('')}</div></section>
+    ${p.id && service(p.id) ? (() => { const s = service(p.id); return `<div class="btn-row" data-fb="service.retire">
+      <button class="btn o" data-act="hide" data-fb="service.hide">${icon(s.active ? 'ban' : 'eye')}${s.active ? 'Hide' : 'Show'}</button>
+      <button class="btn o" data-act="archive" data-fb="service.archive">${icon(s.archived ? 'undo' : 'box')}${s.archived ? 'Restore' : 'Archive'}</button></div>`; })() : ''}
     <div class="btn-row">
       <button class="btn o" data-go="menu" data-params='{"from":"more"}' data-fb="service.cancel">${icon('x')}Cancel</button>
       <button class="btn p" data-act="save" data-fb="service.save">${icon('check')}Save Service</button></div>
@@ -121,6 +126,8 @@ function mount(root, p) {
   const v = p.form;
   wireInfo(root, HELP);
   root.querySelector('#sv-after').addEventListener('input', (e) => { root.querySelector('#sv-after-n').textContent = `${e.target.value.length} / 500`; });
+  root.querySelector('[data-act=hide]')?.addEventListener('click', () => toggleHidden(service(p.id)));
+  root.querySelector('[data-act=archive]')?.addEventListener('click', () => { const s = service(p.id); if (s.archived) restoreService(s); else archiveService(s); });
   root.querySelector('#sv-chem').addEventListener('change', (e) => { v.chemical = e.target.checked; });
   root.querySelector('#sv-dep-on').addEventListener('change', (e) => { keep(root, v); v.depOn = e.target.checked; if (!e.target.checked) v.deposit = 0; redraw(); });
   root.querySelectorAll('[data-loc]').forEach((c) => c.addEventListener('change', () => { v.locs = [...root.querySelectorAll('[data-loc]:checked')].map((x) => x.dataset.loc); }));
@@ -184,10 +191,15 @@ function save(root, p) {
     addons: v.addons.map(([id, n, m, pr]) => [id, n, num(m), +String(pr).replace(/[^\d.]/g, '') || 0]) };
   delete out.errs; delete out.depOn;
   const s = p.id && service(p.id);
-  if (s) Object.assign(s, out);
-  else D.services.push({ ...out, id: `s${Date.now()}` });
-  toast(`${out.name} saved: from ${money(out.price)}`);
-  go('menu', { from: 'more' });
+  const done = () => { toast(`${out.name} saved: from ${money(out.price)}`); go('menu', { from: 'more' }); };
+  if (!s) { D.services.push({ ...out, id: `s${Date.now()}` }); done(); return; }
+  // A change that no longer fits booked visits or waiting requests asks first (decision 57).
+  const before = notesNow(), was = JSON.parse(JSON.stringify(s));
+  Object.assign(s, out);
+  const { appts, reqs } = newlyAffected(before);
+  if (!appts.length && !reqs.length) { done(); return; }
+  affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Cancel', onKeep: done,
+    onBack: () => { Object.keys(s).forEach((k) => delete s[k]); Object.assign(s, was); } });
 }
 
 export const serviceEditor = { title: 'Service editor', render, mount };

@@ -123,7 +123,7 @@ function mount(root, p) {
   };
   root.querySelector('[data-act=add-child]')?.addEventListener('click', () => {
     keep(root, v);
-    pickPerson('Add a child', D.clients.filter((x) => x.minor && !(c.children || []).includes(x.id)), 'addchild', (kid, name) => {
+    pickPerson('Add a child', D.clients.filter((x) => !x.archived && x.minor && !(c.children || []).includes(x.id)), 'addchild', (kid, name) => {
       kid ||= newClient(name, true);
       link(kid, c);
       redraw();
@@ -132,7 +132,7 @@ function mount(root, p) {
   });
   root.querySelector('[data-act=add-guardian]')?.addEventListener('click', () => {
     keep(root, v);
-    pickPerson('Add a guardian', D.clients.filter((x) => !x.minor && !(c.guardians || []).includes(x.id)), 'addguardian', (g, name) => {
+    pickPerson('Add a guardian', D.clients.filter((x) => !x.archived && !x.minor && !(c.guardians || []).includes(x.id)), 'addguardian', (g, name) => {
       g ||= newClient(name, false);
       link(c, g);
       redraw();

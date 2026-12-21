@@ -10,9 +10,9 @@
 | `public/prototype/js/ui.js`, `icons.js`, `brand.js`, `fmt.js` | Helpers (esc, header, nav, panels, sheets, toasts), Lucide icons, the SVG wordmark, date and money formats |
 | `public/prototype/js/print-kit.js` | Print studio: sizes, layouts, the QR as paths, SVG preview, PDF, Check the QR |
 | `public/prototype/vendor/` | Vendored pdf-lib, fontkit, qrcode-generator, jsQR (see its README) |
-| `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address |
+| `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address; `affected.js` is the "These are booked" sheet; `client-archive.js` and `service-retire.js` are Archive / Restore for a client and Hide / Archive for a service |
 | `tests/prototype.test.mjs` | Every screen at six phone widths, height rule, data-fb ids, flows, escaping (`node --test`) |
 | `tests/helpers/` | Local server for the prototype and the Playwright loader |
-| `tools/side-by-side.cjs` | Guide image next to the prototype screen, into `docs/design/mockups/compare/` (not committed) |
+| `tools/side-by-side.cjs` | Guide image next to the prototype screen, into `docs/design/mockups/compare/` (not committed); `node tools/side-by-side.cjs light|dark [ids…]` |
 
 Planned: `public/` (the app), `worker/src/` (the Worker; migrations in `worker/src/migrations/`).

@@ -41,7 +41,7 @@ function card(r) {
   const fam = r.people.length > 1 || r.people[0].client !== r.from;
   const dep = r.people.reduce((t, p) => t + (service(p.service).deposit || 0), 0);
   return `<section class="card req" data-fb="requests.card.${r.id}">
-    <div class="req-side"><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span>
+    <div class="req-side"><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span>${client(r.from)?.archived ? '<span class="badge-tag returning">Archived</span>' : ''}
       <div class="thumbs">${pics.map((src, i) => photo(src, ['Current hair', 'Hair to bring', 'Inspiration'][i] || '', 'ph-sq', 56)).join('')}</div></div>
     <div class="req-main">
       <h2>${esc(c.name)}${fam ? ' <span class="muted small">for</span>' : ''}</h2>
@@ -73,7 +73,7 @@ function render() {
   return `${header()}<main class="page">
     <div class="card req-title" data-fb="requests.title">${icon('calendar', 'big')}<h1>Booking Requests</h1><span class="pill">${pending} pending</span></div>
     <div class="req-tools"><label class="search" data-fb="requests.search">${icon('search')}<span class="vh">Search requests</span><input id="rq-q" type="search" placeholder="Search requests" value="${esc(u.q)}"></label>
-      <button class="btn o sm" data-act="filter" data-fb="requests.filter">${icon('grid')}${u.f === 'all' ? 'Filter' : esc(f)}${icon('down')}</button></div>
+      <button class="btn o sm" data-act="filter" data-fb="requests.filter">${icon('filter')}${u.f === 'all' ? 'Filter' : esc(f)}${icon('down')}</button></div>
     <div id="rq-list" class="req-list">${listHtml(u)}</div>
   </main>${nav('requests')}`;
 }

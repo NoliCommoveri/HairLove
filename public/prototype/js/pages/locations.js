@@ -6,7 +6,9 @@
 import { header, nav, icon, esc, toggle, stepper, info, wireInfo, sheet, toast } from '../ui.js';
 import { state } from '../state.js';
 import { redraw } from '../main.js';
-import { time } from '../fmt.js';
+import { time, shortDate } from '../fmt.js';
+import { client, service, notesNow, newlyAffected } from '../model.js';
+import { affectedSheet } from './affected.js';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -19,6 +21,17 @@ function timeSel(id, val, fb, label) {
   let o = '';
   for (let m = 6 * 60; m <= 22 * 60; m += 30) o += `<option value="${m}" ${m === val ? 'selected' : ''}>${time(m)}</option>`;
   return `<select id="${id}" class="tsel" aria-label="${esc(label)}" data-fb="${fb}">${o}</select>`;
+}
+
+// Picked days with runs of three or more joined: "Tue – Sat", "Mon, Wed – Fri".
+function dayRuns(days) {
+  const on = ORDER.filter((i) => days.includes(i));
+  const runs = [];
+  for (const i of on) {
+    const last = runs[runs.length - 1];
+    if (last && ORDER.indexOf(i) === ORDER.indexOf(last[last.length - 1]) + 1) last.push(i); else runs.push([i]);
+  }
+  return runs.map((r) => (r.length >= 3 ? `${DAYS[r[0]]} – ${DAYS[r[r.length - 1]]}` : r.map((i) => DAYS[i]).join(', '))).join(', ');
 }
 
 // Days with the same hours shown together: "Tue – Sat 9:00 AM – 7:00 PM".
@@ -37,7 +50,7 @@ const RELEASE_WORD = (L) => (L.release === 'hours_before' ? `${L.releaseHours} h
 
 function summaryCard(L) {
   const f = `loc.${L.id}`;
-  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name)}</span>
+  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name || 'New location')}</span>
       <button class="ph-btn" data-open="${L.id}" data-fb="${f}.edit">${icon('edit')}Edit</button></h2>
     <div class="pb loc-sum">
       <div class="kv2"><b>Type:</b><span>${L.kind === 'home' ? 'Home' : 'Public'}</span></div>
@@ -56,10 +69,11 @@ function locCard(L, D) {
     return `<div class="day-row" data-fb="${f}.day.${i}"><span>${DAYS[i]}</span>${toggle(`${L.id}-on-${i}`, !!h, `${f}.day.${i}.on`, `${DAYS[i]} open`)}
       ${h ? `${timeSel(`${L.id}-o-${i}`, h[0], `${f}.day.${i}.open`, `${DAYS[i]} opens`)}${timeSel(`${L.id}-c-${i}`, h[1], `${f}.day.${i}.close`, `${DAYS[i]} closes`)}` : '<span class="closed">Closed</span>'}</div>`;
   }).join('');
-  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name)}</span>
-      <button class="ph-btn" data-rename="${L.id}" data-fb="${f}.rename">${icon('edit')}Name</button><button class="ph-btn" data-done="${L.id}" data-fb="${f}.done">${icon('check')}Done</button></h2>
+  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow loc-title">${esc(L.name || 'New location')}</span>
+      ${D.locations.length > 1 ? `<button class="ph-btn" data-remove="${L.id}" aria-label="Delete location" data-fb="${f}.delete">${icon('trash')}</button>` : ''}<button class="ph-btn" data-done="${L.id}" data-fb="${f}.done">${icon('check')}Done</button></h2>
     <div class="pb loc-edit">
-      <div class="seg" role="group" aria-label="${esc(L.name)} type" data-fb="${f}.kind"><button aria-pressed="${L.kind === 'public'}" data-kind="public" data-lid="${L.id}" data-fb="${f}.kind.public">${icon('store')}Public</button><button aria-pressed="${L.kind === 'home'}" data-kind="home" data-lid="${L.id}" data-fb="${f}.kind.home">${icon('home')}Home</button></div>
+      <div class="loc-top"><label class="field"><span>Name <b class="req-mark">*</b></span><input id="${L.id}-name" value="${esc(L.name)}" autocomplete="off" data-fb="${f}.name"></label>
+      <div class="seg" role="group" aria-label="Type" data-fb="${f}.kind"><button aria-pressed="${L.kind === 'public'}" data-kind="public" data-lid="${L.id}" data-fb="${f}.kind.public">${icon('store')}Public</button><button aria-pressed="${L.kind === 'home'}" data-kind="home" data-lid="${L.id}" data-fb="${f}.kind.home">${icon('home')}Home</button></div></div><p class="bad-t" id="${L.id}-name-err" role="alert"></p>
       <label class="field box ic">${icon(L.kind === 'home' ? 'lock' : 'pin', 'fi')}<span>Address</span><input id="${L.id}-addr" value="${esc(L.address)}" data-fb="${f}.address"></label>
       <label class="field box ic">${icon('eye', 'fi')}<span>Area clients see</span><input id="${L.id}-area" value="${esc(L.area)}" data-fb="${f}.area"></label>
       <div class="loc-cols">
@@ -72,14 +86,13 @@ function locCard(L, D) {
           <div class="seg wrap4 rel" role="group" aria-label="${esc(L.name)} address release" data-fb="${f}.release">${RELEASE.map(([k, w]) => `<button aria-pressed="${L.release === k}" data-rel="${k}" data-lid="${L.id}" data-fb="${f}.release.${k}">${w}</button>`).join('')}</div>
           ${L.release === 'hours_before' ? `<div class="step-row"><span>Hours before</span>${stepper(`${L.id}-relh`, L.releaseHours, `${f}.release-hours`, 'Hours before')}</div>` : ''}
         </div></div>
-      ${D.locations.length > 1 && !D.appointments.some((a) => a.loc === L.id) ? `<button class="btn danger sm" data-remove="${L.id}" data-fb="${f}.remove">${icon('trash')}Remove location</button>` : ''}
     </div></section>`;
 }
 
 function render(p) {
   const D = state.data;
   const blocks = D.blocks.filter((b) => b.every);
-  const dayText = (b) => (b.days.length === 7 ? 'Every day' : b.days.join() === '1,2,3,4,5' ? 'Mon – Fri' : ORDER.filter((i) => b.days.includes(i)).map((i) => DAYS[i]).join(', '));
+  const dayText = (b) => (b.days.length === 7 ? 'Every day' : dayRuns(b.days));
   return `${header({ back: 'More', backTo: 'more' })}<main class="page">
     <div class="card title-card" data-fb="locations.title">${icon('pin', 'big')}<h1>Locations &amp; Hours</h1></div>
     ${D.locations.map((L) => (p.open === L.id ? locCard(L, D) : summaryCard(L))).join('')}
@@ -116,20 +129,37 @@ function blockSheet(b) {
     const e = !label ? 'Enter a name, like Lunch.' : !v.days.length ? 'Pick at least one day.' : to <= from ? 'The end time must be after the start time.' : '';
     if (e) { el.querySelector('#bk-err').textContent = e; return; }
     Object.assign(v, { label, start: from, minutes: to - from, loc: el.querySelector('#bk-loc').value });
+    const before = notesNow(), was = b ? { ...b, days: [...b.days] } : null;
     if (isNew) D.blocks.push(v); else Object.assign(b, v);
     close();
     redraw();
-    toast(isNew ? 'Block added' : 'Block saved');
+    const { appts, reqs } = newlyAffected(before);
+    if (!appts.length && !reqs.length) { toast(isNew ? 'Block added' : 'Block saved'); return; }
+    affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Cancel',
+      onKeep: () => toast(isNew ? 'Block added' : 'Block saved'),
+      onBack: () => { if (isNew) D.blocks.splice(D.blocks.indexOf(v), 1); else Object.assign(b, was); redraw(); } });
   });
 }
 
 function mount(root, p) {
   const D = state.data;
-  root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { p.open = b.dataset.open; redraw(); root.querySelector(`[data-done="${p.open}"]`)?.focus({ preventScroll: true }); }));
-  root.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => { const id = p.open; p.open = ''; redraw(); root.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true }); }));
+  root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { p.open = b.dataset.open; p.base = notesNow(); p.hoursWas = JSON.stringify(L(p.open).hours); redraw(); root.querySelector(`[data-done="${p.open}"]`)?.focus({ preventScroll: true }); }));
   const L = (id) => D.locations.find((l) => l.id === id);
+  root.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => {
+    const id = p.open;
+    if (!L(id).name) { root.querySelector(`#${id}-name-err`).textContent = 'Enter a name.'; root.querySelector(`#${id}-name`).focus({ preventScroll: true }); return; }
+    const finish = () => { p.open = ''; redraw(); document.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true }); };
+    // Hours that no longer fit booked visits or waiting requests ask first (decision 57).
+    const { appts, reqs } = p.base ? newlyAffected(p.base) : { appts: [], reqs: [] };
+    if (!appts.length && !reqs.length) { finish(); return; }
+    affectedSheet({ title: 'These are booked', appts, reqs, keepLabel: 'Save anyway', backLabel: 'Put hours back', onKeep: finish,
+      onBack: () => { if (p.hoursWas) L(id).hours = JSON.parse(p.hoursWas); redraw(); } });
+  }));
   wireInfo(root, HELP);
   for (const loc of D.locations.filter((l) => l.id === p.open)) {
+    const nm = root.querySelector(`#${loc.id}-name`);
+    nm.addEventListener('input', () => { loc.name = nm.value.trim(); root.querySelector(`[data-fb="loc.${loc.id}"] .loc-title`).textContent = loc.name || 'New location'; if (loc.name) root.querySelector(`#${loc.id}-name-err`).textContent = ''; });
+    nm.addEventListener('change', () => { if (loc.name) toast('Name saved'); });
     root.querySelector(`#${loc.id}-addr`).addEventListener('change', (e) => { loc.address = e.target.value.trim(); toast('Address saved'); });
     root.querySelector(`#${loc.id}-area`).addEventListener('change', (e) => { loc.area = e.target.value.trim(); toast('Area saved'); });
     for (let i = 0; i < 7; i++) {
@@ -145,30 +175,27 @@ function mount(root, p) {
     else loc[what] = Math.max(0, Math.min(60, loc[what] + by * 5));
     redraw();
   }));
+  // Switching Public / Home while visits are booked there lists them first (decision 58).
   root.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
-    const loc = L(b.dataset.lid);
-    loc.kind = b.dataset.kind;
-    redraw();
+    const loc = L(b.dataset.lid), to = b.dataset.kind;
+    if (loc.kind === to) return;
+    const appts = D.appointments.filter((a) => a.loc === loc.id && a.status === 'confirmed' && a.day >= D.today);
+    const reqs = D.requests.filter((r) => r.loc === loc.id && r.status === 'requested');
+    const sw = () => { loc.kind = to; redraw(); };
+    if (!appts.length && !reqs.length) { sw(); return; }
+    affectedSheet({ title: `Switch ${loc.name} to ${to === 'home' ? 'Home' : 'Public'}`, withNotes: false,
+      lead: to === 'public' ? 'These clients will see the full address.' : 'These clients will see only the area until your release rule allows. Messages already sent keep the address.',
+      appts, reqs, keepLabel: 'Switch', backLabel: 'Cancel', onKeep: sw, onBack: () => {} });
   }));
   root.querySelectorAll('[data-rel]').forEach((b) => b.addEventListener('click', () => { L(b.dataset.lid).release = b.dataset.rel; redraw(); }));
-  root.querySelectorAll('[data-rename]').forEach((b) => b.addEventListener('click', () => {
-    const loc = L(b.dataset.rename);
-    const { el, close } = sheet('Location name', `<label class="field"><span>Name</span><input id="ln" value="${esc(loc.name)}" data-fb="locname.name"></label><button class="btn p block" data-act="ok" data-fb="locname.save">${icon('check')}Save</button>`, { fb: 'locname' });
-    el.querySelector('#ln').focus();
-    el.querySelector('[data-act=ok]').addEventListener('click', () => { loc.name = el.querySelector('#ln').value.trim() || loc.name; close(); redraw(); });
-  }));
-  root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
-    const i = D.locations.findIndex((l) => l.id === b.dataset.remove), was = D.locations[i];
-    D.locations.splice(i, 1);
-    redraw();
-    toast(`${was.name} removed`, { undo: () => { D.locations.splice(i, 0, was); redraw(); } });
-  }));
+  root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => deleteLocation(L(b.dataset.remove), p)));
   root.querySelector('[data-act=add-loc]')?.addEventListener('click', () => {
     const used = D.locations.map((l) => l.color);
-    D.locations.push({ id: `L${Date.now() % 100000}`, name: 'New location', kind: 'public', color: [1, 2, 3].find((c) => !used.includes(c)), setup: 15, cleanup: 15,
+    D.locations.push({ id: `L${Date.now() % 100000}`, name: '', kind: 'public', color: [1, 2, 3].find((c) => !used.includes(c)), setup: 15, cleanup: 15,
       hours: [null, [540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1080], null], address: '', area: '', release: 'public', releaseHours: 48 });
     p.open = D.locations[D.locations.length - 1].id;
     redraw();
+    root.querySelector(`#${p.open}-name`)?.focus();
     toast('Location added');
   });
   root.querySelector('[data-act=add-block]').addEventListener('click', () => blockSheet(null));
@@ -179,6 +206,32 @@ function mount(root, p) {
     redraw();
     toast(`${was.label} removed`, { undo: () => { D.blocks.splice(i, 0, was); redraw(); } });
   }));
+}
+
+// Delete: blocked while upcoming appointments or waiting requests are there (they're listed, each opens);
+// otherwise the location leaves her list, freeing its slot, and stays only for past visits' names. Undo restores it,
+// with its blocks and its place on services (decision 53).
+function deleteLocation(Lc, p) {
+  const D = state.data;
+  const appts = D.appointments.filter((a) => a.loc === Lc.id && a.status === 'confirmed' && a.day >= D.today)
+    .sort((a, b) => (a.day + String(a.start).padStart(4, '0') > b.day + String(b.start).padStart(4, '0') ? 1 : -1));
+  const reqs = D.requests.filter((r) => r.loc === Lc.id && r.status === 'requested');
+  if (appts.length || reqs.length) {
+    const row = (go, params, fb, main, sub) => `<button class="list-row" data-go="${go}" data-params='${JSON.stringify(params)}' data-fb="${fb}">${icon(go === 'request' ? 'requests' : 'calendar')}<span class="kv"><b>${main}</b><span class="small">${sub}</span></span>${icon('next', 'chev')}</button>`;
+    const { el, close } = sheet(`Delete ${Lc.name}`, `<p class="bad-t" role="alert">Move or cancel these first.</p>
+      ${appts.length ? `<h3>Upcoming appointments</h3>${appts.map((a) => row('appointment', { id: a.id, from: 'locations' }, `locdel.appt.${a.id}`, `${shortDate(a.day)}, ${time(a.start)}`, `${esc(client(a.client)?.name || '')} · ${esc(service(a.service)?.name || '')}`)).join('')}` : ''}
+      ${reqs.length ? `<h3>Requests waiting</h3>${reqs.map((r) => row('request', { id: r.id, from: 'locations' }, `locdel.req.${r.id}`, esc(client(r.from)?.name || ''), r.times.map(([d, t]) => `${shortDate(d)}, ${time(t)}`).join(' · '))).join('')}` : ''}`, { fb: 'locdel' });
+    el.querySelectorAll('[data-go]').forEach((x) => x.addEventListener('click', close));
+    return;
+  }
+  const before = JSON.stringify({ locations: D.locations, oldLocations: D.oldLocations || [], blocks: D.blocks, services: D.services });
+  D.oldLocations = [...(D.oldLocations || []), Lc];
+  D.locations = D.locations.filter((l) => l.id !== Lc.id);
+  D.blocks = D.blocks.filter((x) => x.loc !== Lc.id);
+  D.services.forEach((s) => { if (s.locs) s.locs = s.locs.filter((id) => id !== Lc.id); });
+  p.open = '';
+  redraw();
+  toast(`${Lc.name} deleted`, { undo: () => { Object.assign(D, JSON.parse(before)); redraw(); } });
 }
 
 export const locations = { title: 'Locations & hours', render, mount };

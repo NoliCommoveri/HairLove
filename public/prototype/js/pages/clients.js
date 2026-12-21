@@ -1,5 +1,5 @@
 // S11 Clients: search, filters (All / Overdue for touch-up / New / Balance due), the count line, and a
-// row per client with last visit and next appointment; + Client opens the Client editor.
+// row per client with last visit and next appointment; Archived shows the archived ones (decision 54); + Client opens the Client editor.
 // Plan: §18.3 S11, §8.2, docs/design/mockup-notes.md (S11).
 import { header, nav, icon, esc, face } from '../ui.js';
 import { state } from '../state.js';
@@ -7,12 +7,14 @@ import { redraw } from '../main.js';
 import { monDay, time } from '../fmt.js';
 import { lastOf, nextOf, overdue, clientBalance } from '../model.js';
 
-const FILTERS = [['all', 'All'], ['overdue', 'Overdue for touch-up'], ['new', 'New'], ['balance', 'Balance due']];
+const FILTERS = [['all', 'All'], ['overdue', 'Overdue for touch-up'], ['new', 'New'], ['balance', 'Balance due'], ['archived', 'Archived']];
 
 function ui() { return (state.clientsUi ||= { q: '', f: 'all' }); }
 
 function matches(c, u) {
   if (u.q && !c.name.toLowerCase().includes(u.q.toLowerCase()) && !c.phone.replace(/\D/g, '').includes(u.q.replace(/\D/g, '') || '§')) return false;
+  if (u.f === 'archived') return !!c.archived;
+  if (c.archived) return false;
   if (u.f === 'overdue') return overdue(c);
   if (u.f === 'new') return c.status === 'new';
   if (u.f === 'balance') return clientBalance(c) > 0;

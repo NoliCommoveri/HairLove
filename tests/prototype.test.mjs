@@ -246,3 +246,279 @@ test("checkout offers her payment methods: on ones in order, off ones under Othe
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+// S03b flows
+test('confirm a request: it leaves Requests, its confirmation waits in To send, Yes marks it sent', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'request', { id: 'r1', from: 'requests' });
+  await page.click('[data-act=confirm]');
+  await page.waitForSelector('#rq-list');
+  assert.match(await page.textContent('.toast'), /Confirmed: .*To send/);
+  assert.equal(await page.locator('[data-fb="requests.card.r1"]').count(), 0);
+  const ob = await page.evaluate(async () => (await import('./js/state.js')).state.data.outbox.find((o) => o.kind === 'confirm' && o.about === 'c8' && o.status === 'waiting')?.id);
+  assert.ok(ob, 'confirmation waiting in To send');
+  await open(page, 'to-send');
+  await page.click(`[data-open="${ob}"]`);
+  await page.click(`[data-yes="${ob}"]`);
+  assert.equal(await page.locator(`[data-yes="${ob}"]`).count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('decline a request, then Undo brings it back', async () => {
+  const { page } = await newPage();
+  await open(page, 'request', { id: 'r3', from: 'requests' });
+  await page.click('[data-act=decline]');
+  await page.click('.sheet [data-act=ok]');
+  assert.match(await page.textContent('#dc-err'), /reason/);
+  await page.fill('#dc-reason', 'Fully booked that week');
+  await page.click('.sheet [data-act=ok]');
+  await page.waitForSelector('.toast-undo');
+  const st = () => page.evaluate(async () => (await import('./js/state.js')).state.data.requests.find((r) => r.id === 'r3').status);
+  assert.equal(await st(), 'declined');
+  await page.click('.toast-undo');
+  assert.equal(await st(), 'requested');
+  await page.close();
+});
+
+test('requests filter Returning shows only returning clients', async () => {
+  const { page } = await newPage();
+  await open(page, 'requests');
+  await page.click('[data-act=filter]');
+  await page.click('[data-f=returning]');
+  const tags = await page.$$eval('#rq-list .badge-tag', (els) => els.map((e) => e.textContent));
+  assert.ok(tags.length > 0);
+  assert.ok(tags.every((t) => t === 'Returning'));
+  await page.close();
+});
+
+test('message template: a placeholder goes in at the cursor and the sample follows', async () => {
+  const { page } = await newPage();
+  await open(page, 'templates', { kind: 'confirm' });
+  await page.fill('#tpl-text', 'Hi , see you soon');
+  await page.evaluate(() => document.querySelector('#tpl-text').setSelectionRange(3, 3));
+  await page.click('[data-ins="first_name"]');
+  assert.equal(await page.inputValue('#tpl-text'), 'Hi {first_name}, see you soon');
+  assert.doesNotMatch(await page.textContent('#tpl-sample'), /\{first_name\}/);
+  await page.close();
+});
+
+test('time vs. menu: Update menu time changes the service, Undo puts it back', async () => {
+  const { page } = await newPage();
+  await open(page, 'time-menu', { from: 'menu' });
+  const btn = page.locator('[data-upd]').first();
+  const i = await btn.getAttribute('data-upd');
+  const mins = () => page.evaluate(async (n) => {
+    const { state } = await import('./js/state.js');
+    const x = state.data.actuals[+n];
+    const s = state.data.services.find((y) => y.id === x.service);
+    return JSON.stringify([s.minutes, s.grid[`${x.size}|${x.len}`]]);
+  }, i);
+  const was = await mins();
+  await btn.click();
+  assert.notEqual(await mins(), was);
+  await page.click('.toast-undo');
+  assert.equal(await mins(), was);
+  await page.close();
+});
+
+test('recurring blocks show runs of days as a range', async () => {
+  const { page } = await newPage();
+  await open(page, 'locations', { from: 'more' });
+  const txt = await page.textContent('[data-fb="locations.blocks"]');
+  assert.match(txt, /Tue – Sat/);
+  assert.doesNotMatch(txt, /Tue, Wed/);
+  await page.close();
+});
+
+test('client editor: name and phone are required, then the new client opens', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'client-edit', { from: 'clients' });
+  await page.click('[data-act=save]');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ce-name');
+  await page.fill('#ce-name', 'Kendra Sample');
+  await page.fill('#ce-phone', '(555) 010-0199');
+  await page.click('[data-act=save]');
+  await page.waitForSelector('.prof-who h1');
+  assert.equal(await page.textContent('.prof-who h1'), 'Kendra Sample');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('service editor: a new price shows on Menu', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'service', { id: 's3', from: 'menu' });
+  await page.fill('#sv-price', '72');
+  await page.dispatchEvent('#sv-price', 'change');
+  await page.click('[data-act=save]');
+  await page.waitForSelector('[data-fb="menu.service.s3"]');
+  assert.match(await page.textContent('[data-fb="menu.service.s3"]'), /\$72/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a new location opens with Name first, and Done needs a name', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'locations', { from: 'more' });
+  await page.click('[data-act=add-loc]');
+  const id = await page.evaluate(() => document.activeElement.id);
+  assert.match(id, /-name$/);
+  await page.click('[data-done]');
+  assert.match(await page.textContent(`#${id}-err`), /Enter a name/);
+  await page.fill(`#${id}`, 'Crown & Co. <Suite 9>');
+  await page.click('[data-done]');
+  assert.equal(await page.locator('[data-done]').count(), 0);
+  assert.match(await page.textContent('[data-fb="locations"]').catch(() => page.textContent('main')), /Crown & Co\. <Suite 9>/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('delete a location: blocked while it has upcoming visits; otherwise it frees its slot, Undo restores it', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  await page.waitForSelector('[data-fb=locdel]');
+  assert.match(await page.textContent('[data-fb=locdel]'), /Move or cancel these first/);
+  const first = page.locator('[data-fb^="locdel.appt."]').first();
+  await first.click();
+  await page.waitForSelector('.status-bar');
+  assert.match(await page.textContent('header'), /Locations/);
+  // With nothing upcoming there, it goes, frees a slot, and leaves new appointments.
+  await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    D.appointments.forEach((a) => { if (a.loc === 'L2' && a.day >= D.today) a.status = 'cancelled'; });
+    D.requests.forEach((r) => { if (r.loc === 'L2') r.status = 'declined'; });
+  });
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  assert.match(await page.textContent('.toast'), /deleted/);
+  assert.equal(await page.locator('[data-fb="loc.L2"]').count(), 0);
+  assert.equal(await page.locator('[data-act=add-loc]').count(), 1);
+  await page.click('.toast-undo');
+  assert.equal(await page.locator('[data-fb="loc.L2"]').count(), 1);
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  await open(page, 'new-appointment', { from: 'today' });
+  assert.equal(await page.locator('[data-loc=L2]').count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('archive a client: blocked by upcoming visits; otherwise gone from Clients and pickers, back with Restore', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'client', { id: 'c1', from: 'clients' });
+  await page.click('[data-act=archive]');
+  await page.waitForSelector('[data-kid=c9]');
+  await page.click('[data-fb="clientarch.ok"]');
+  await page.waitForSelector('[data-fb="clientarch"] [role=alert]');
+  assert.match(await page.textContent('[data-fb="clientarch"]'), /Clear these first/);
+  await page.keyboard.press('Escape');
+  const free = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const { clientBalance } = await import('./js/model.js');
+    const D = state.data;
+    return D.clients.find((c) => !c.minor && !(c.children || []).length && clientBalance(c) <= 0
+      && !D.appointments.some((a) => a.client === c.id && a.status === 'confirmed' && a.day >= D.today)
+      && !D.requests.some((r) => r.status === 'requested' && (r.from === c.id || r.people.some((x) => x.client === c.id))))?.id;
+  });
+  assert.ok(free, 'a sample client with nothing to clear');
+  await open(page, 'client', { id: free, from: 'clients' });
+  await page.click('[data-act=archive]');
+  assert.match(await page.textContent('.toast'), /archived/);
+  await open(page, 'clients');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 0);
+  await page.click('[data-f=archived]');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 1);
+  await open(page, 'client', { id: free, from: 'clients' });
+  await page.click('[data-act=restore]');
+  await open(page, 'clients');
+  await page.click('[data-f=all]');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 1);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a service: Hide keeps it on Menu marked Hidden and out of new appointments; Archive moves it to Archived', async () => {
+  const { page, errors } = await newPage();
+  const free = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    D.services.push({ ...JSON.parse(JSON.stringify(D.services[2])), id: 'sx', name: 'Sample Trim' });
+    return D.services.find((s) => !D.appointments.some((a) => a.service === s.id && a.status === 'confirmed' && a.day >= D.today)
+      && !D.requests.some((r) => r.status === 'requested' && r.people.some((x) => x.service === s.id)))?.id;
+  });
+  assert.ok(free);
+  await open(page, 'service', { id: free, from: 'menu' });
+  await page.click('[data-act=hide]');
+  await open(page, 'menu', { from: 'more' });
+  assert.match(await page.textContent(`[data-fb="menu.service.${free}"]`), /Hidden/);
+  await open(page, 'new-appointment', { from: 'today' });
+  assert.equal(await page.locator(`#f-service option[value=${free}]`).count(), 0);
+  await open(page, 'service', { id: free, from: 'menu' });
+  await page.click('[data-act=archive]');
+  await open(page, 'menu', { from: 'more' });
+  assert.equal(await page.locator(`[data-fb="menu.service.${free}"]`).count(), 0);
+  await page.click('[data-act=arch]');
+  await page.click(`[data-fb="menu.archived.${free}"]`);
+  await page.click('[data-act=archive]');
+  await open(page, 'menu', { from: 'more' });
+  assert.equal(await page.locator(`[data-fb="menu.service.${free}"]`).count(), 1);
+  // One with an upcoming visit asks to clear it first.
+  await open(page, 'service', { id: 's3', from: 'menu' });
+  await page.click('[data-act=archive]');
+  assert.match(await page.textContent('[data-fb=svcarch]'), /Clear these first/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('delete a payment method: it leaves the list, past payments keep its name, Undo puts it back', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'pay-methods', {});
+  const id = await page.evaluate(async () => (await import('./js/state.js')).state.data.payMethods.find((m) => m.label === 'Zelle').id);
+  await page.click(`[data-edit="${id}"]`);
+  await page.click('[data-fb="pmedit.delete"]');
+  assert.match(await page.textContent('.toast'), /Zelle deleted/);
+  assert.equal(await page.locator(`[data-edit="${id}"]`).count(), 0);
+  await page.click('.toast-undo');
+  assert.equal(await page.locator(`[data-edit="${id}"]`).count(), 1);
+  await page.click(`[data-edit="${id}"]`);
+  await page.click('[data-fb="pmedit.delete"]');
+  await open(page, 'appointment', { id: 'a1', from: 'today' });
+  await page.click('[data-act=pay]');
+  assert.match(await page.textContent('.sheet'), /Zelle/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a change that no longer fits a booked visit asks first; Save anyway marks the visit, Cancel puts it back', async () => {
+  const { page, errors } = await newPage();
+  // Remove the size/length a booked visit uses.
+  const a = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    const x = D.appointments.find((y) => y.status === 'confirmed' && y.day >= D.today && y.size && y.length && D.services.find((s) => s.id === y.service).grid[`${y.size}|${y.length}`]);
+    return { id: x.id, service: x.service, key: `${x.size}|${x.length}` };
+  });
+  await open(page, 'service', { id: a.service, from: 'menu' });
+  await page.click(`[data-delg="${a.key}"]`);
+  await page.click('[data-act=save]');
+  await page.waitForSelector('[data-fb=affected]');
+  assert.equal(await page.locator(`[data-fb="affected.appt.${a.id}"]`).count(), 1);
+  await page.click('[data-fb="affected.back"]');
+  const still = await page.evaluate(async (x) => !!(await import('./js/state.js')).state.data.services.find((s) => s.id === x.service).grid[x.key], a);
+  assert.equal(still, true);
+  await page.click('[data-act=save]');
+  await page.click('[data-fb="affected.keep"]');
+  await open(page, 'appointment', { id: a.id, from: 'today' });
+  assert.match(await page.textContent('[data-fb="appt.no-longer-fits"]'), /no longer on your menu/);
+  // Switching a location with visits booked lists them first.
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-kind=public][data-lid=L2]');
+  await page.waitForSelector('[data-fb=affected]');
+  assert.match(await page.textContent('[data-fb=affected]'), /full address/);
+  await page.click('[data-fb="affected.back"]');
+  assert.equal(await page.evaluate(async () => (await import('./js/state.js')).state.data.locations.find((l) => l.id === 'L2').kind), 'home');
+  assert.deepEqual(errors, []);
+  await page.close();
+});

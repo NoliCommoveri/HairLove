@@ -20,7 +20,7 @@ The MVP is R1 and R2 (§19): its mockups are the Every round, R1 and R2 rows.
 A screen first built in one phase gets its **Later:** parts added to its mockup before that later phase.
 
 ## Prototype shell
-- `S00` **You are…** · Every round: the switcher, a line about each role, and the prototype version. Roles appear with their phase: Tiff the stylist (R1); a new client and a parent booking for her children (R2); a returning client (R3); Tiff the owner (R2); a stylist being invited (Platform).
+- `S00` **You are…** · Every round: the switcher, a line about each role, and the prototype version. Tiff the stylist's line: "Runs her day and her business: appointments, requests, clients, menu, messages, print." (Jen, Dec 21 2026) Roles appear with their phase: Tiff the stylist (R1); a new client and a parent booking for her children (R2); a returning client (R3); Tiff the owner (R2); a stylist being invited (Platform).
 
 ## Stylist app
 - `S01` **Sign in** · R1: HairLove logo, Sign in with Face ID, Use my recovery sheet; the locked state (Unlock with Face ID, §3.2). **Later:** Email me a code (R2).

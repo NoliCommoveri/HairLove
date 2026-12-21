@@ -6,6 +6,7 @@ import { header, nav, icon, esc, face, panel, pill, tabs, sheet, toast, SAMPLE }
 import { state } from '../state.js';
 import { redraw } from '../main.js';
 import { monDay, monDayYear, time, money, shortDate } from '../fmt.js';
+import { archiveClient, restoreClient } from './client-archive.js';
 import { client, service, visitsOf, nextOf, lastOf, spentBy, typicalReturn, clientBalance, family, familyBalance, familyOf,
   formsOf, FORMS, charges, STATUS_WORD } from '../model.js';
 
@@ -43,11 +44,13 @@ function summary(c) {
       ${stat('dollar', money(spentBy(c)), 'Total Spent', 'spent', SAMPLE)}
       ${stat('history', tr ? `${tr} weeks` : '—', 'Typical Return', 'return')}
       ${stat('scale', money(bal), 'Balance', 'balance', SAMPLE)}</div>
-    ${fam ? panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><b>${money(familyBalance(c))}</b></div></div>`, { fb: 'client.family' }) : ''}
+    ${fam ? panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><span><b>${money(familyBalance(c))}</b> ${SAMPLE}</span></div></div>`, { fb: 'client.family' }) : ''}
     ${panel('history', 'History', `<div class="hist">${historyRows(c, 3)}</div>${visitsOf(c).length > 3 ? `<button class="btn l block see-more" data-tab="history" data-fb="client.see-more">See More${icon('down')}</button>` : ''}`, { fb: 'client.history' })}
     <div class="btn-row">
       <button class="btn o" data-go="new-appointment" data-params='{"client":"${c.id}","from":"today"}' data-fb="client.new-appt">${icon('calendarPlus')}New appointment</button>
-      <button class="btn o" data-go="form" data-params='{"client":"${c.id}"}' data-fb="client.new-form">${icon('clipboard')}Fill in a form</button></div>`;
+      <button class="btn o" data-go="form" data-params='{"client":"${c.id}"}' data-fb="client.new-form">${icon('clipboard')}Fill in a form</button></div>
+    ${c.archived ? `<button class="btn o block" data-act="restore" data-fb="client.restore">${icon('undo')}Restore</button>`
+      : `<button class="btn o block" data-act="archive" data-fb="client.archive">${icon('box')}Archive</button>`}`;
 }
 
 function hairTab(c) {
@@ -75,7 +78,7 @@ function historyTab(c) {
 }
 
 function familyTab(c) {
-  return `${panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}${familyOf(c).length > 1 ? `<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><b>${money(familyBalance(c))}</b></div>` : ''}</div>`, { fb: 'client.family' })}
+  return `${panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}${familyOf(c).length > 1 ? `<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><span><b>${money(familyBalance(c))}</b> ${SAMPLE}</span></div>` : ''}</div>`, { fb: 'client.family' })}
     <button class="btn o block" data-go="client-edit" data-params='{"id":"${c.id}","from":"client"}' data-fb="client.family.edit">${icon('edit')}Edit family</button>`;
 }
 
@@ -90,7 +93,7 @@ function render(p) {
     <section class="card prof" data-fb="client.header">
       ${face(c, 104, 'ph-sq prof-ph')}
       <div class="prof-who"><h1>${esc(c.name)}</h1>
-        ${c.minor ? `<p class="prof-line">${esc(who(c))}</p>` : statusPill(c)}
+        ${c.minor ? `<p class="prof-line">${esc(who(c))}</p>` : statusPill(c)}${c.archived ? pill('', 'box', 'Archived') : ''}
         ${c.minor ? '' : `<p>Last visit: ${last ? monDay(last.day) : 'Never'}</p><p>Next: ${next ? `${monDay(next.day)}, ${time(next.start)}` : 'Not booked'}</p>`}</div>
       <button class="btn o sm prof-edit" data-go="client-edit" data-params='{"id":"${c.id}","from":"client"}' data-fb="client.edit">${icon('edit')}Edit</button>
       ${tabs(TABS, tab, 'client.tabs')}
@@ -118,6 +121,8 @@ function mount(root, p) {
     redraw();
     root.querySelector(`[data-tab=${p.tab}][role=tab]`)?.focus({ preventScroll: true });
   }));
+  root.querySelector('[data-act=archive]')?.addEventListener('click', () => archiveClient(c));
+  root.querySelector('[data-act=restore]')?.addEventListener('click', () => restoreClient(c));
   root.querySelector('[data-act=hair]')?.addEventListener('click', () => {
     const h = c.hair || {};
     editSheet('Hair Profile', [['hp-type', 'Hair Type', h.type], ['hp-density', 'Density', h.density], ['hp-length', 'Length', h.length], ['hp-source', 'Hair Source', h.source]], 'hairsheet',
