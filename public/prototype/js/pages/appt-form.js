@@ -6,23 +6,25 @@ import { header, nav, icon, esc, photo, face, sheet, toast, SAMPLE } from '../ui
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { time, length, money } from '../fmt.js';
-import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, hairSources } from '../model.js';
+import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, hairSources, hairLine } from '../model.js';
 import { paymentSheet } from './payment-sheet.js';
 
 const STEP = 15;
 
 function blank(p) {
   const D = state.data;
-  return { client: p.client || '', day: p.day || D.today, start: 10 * 60, endEdited: null, loc: D.locations[0].id, preset: '', service: '', size: '', len: '', addons: [], hair: 'own', packs: 3, notes: '', deposit: null, override: false, reason: '', errs: {} };
+  return { client: p.client || '', day: p.day || D.today, start: 10 * 60, endEdited: null, loc: D.locations[0].id, preset: '', service: '', size: '', len: '', addons: [], hair: 'own', packs: null, notes: '', deposit: null, override: false, reason: '', errs: {} };
 }
 function fromAppt(a) {
-  return { client: a.client, day: a.day, start: a.start, endEdited: a.start + a.minutes, loc: a.loc, preset: '', service: a.service, size: a.size || '', len: a.length || '', addons: a.addons || [], hair: a.hairSource, packs: a.hairPacks || 3, notes: a.notes, deposit: null, override: false, reason: '', errs: {} };
+  return { client: a.client, day: a.day, start: a.start, endEdited: a.start + a.minutes, loc: a.loc, preset: '', service: a.service, size: a.size || '', len: a.length || '', addons: a.addons || [], hair: a.hairSource, packs: a.hairPacks ?? '', notes: a.notes, deposit: null, override: false, reason: '', errs: {} };
 }
 
 function est(v) {
   const c = client(v.client);
   return estimate({ serviceId: v.service, size: v.size, len: v.len, addons: v.addons, isNew: c?.status === 'new' });
 }
+// The service's own number until she types one, like the end time.
+const packsOf = (v) => v.packs ?? est(v).packs;
 const endOf = (v) => v.endEdited ?? v.start + (est(v).minutes || 60);
 
 function timeOptions(sel, from, to) {
@@ -61,7 +63,7 @@ function render(p) {
       <p class="est">${icon('dollar')}Price: ${money(e.price)} ${SAMPLE}</p>` : ''}`;
 
   const hairBody = `<div class="hair-row"><label class="field box ic">${icon('box', 'fi')}<span>Hair Source</span><select id="f-hair" data-fb="form.hair">${hairSources(v.hair).map(([k, w]) => `<option value="${k}" ${k === v.hair ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
-    ${v.hair === 'client' || v.hair === 'stylist' ? `<label class="field packs"><span class="vh">Packs</span><input id="f-packs" type="number" inputmode="numeric" min="1" max="12" value="${v.packs}" aria-label="Packs" data-fb="form.packs"><span class="small muted">packs</span></label>` : ''}</div>`;
+    ${v.hair === 'client' || v.hair === 'stylist' ? `<label class="field packs"><span class="vh">Packs</span><input id="f-packs" type="number" inputmode="numeric" min="1" max="12" value="${packsOf(v)}" aria-label="Packs" data-fb="form.packs"><span class="small muted">packs</span></label>` : ''}</div>`;
 
   const dep = v.deposit || (editing && depositRow(editing));
   const depBody = dep
@@ -122,14 +124,14 @@ function mount(root, p) {
   on('f-preset', 'change', (e) => {
     v.preset = e.target.value;
     const x = state.data.presets.find((q) => q.id === v.preset);
-    if (x) Object.assign(v, { service: x.service, size: x.size, len: x.length, addons: [...x.addons], hair: hairSources().some(([k]) => k === x.hairSource) ? x.hairSource : 'client', endEdited: null });
+    if (x) Object.assign(v, { service: x.service, size: x.size, len: x.length, addons: [...x.addons], hair: hairSources().some(([k]) => k === x.hairSource) ? x.hairSource : 'client', endEdited: null, packs: null });
     redraw();
   });
-  on('f-service', 'change', (e) => { Object.assign(v, { service: e.target.value, size: '', len: '', addons: [], preset: '', endEdited: null }); v.errs.service = ''; redraw(); });
-  on('f-size', 'change', (e) => { v.size = e.target.value; v.endEdited = null; redraw(); });
-  on('f-len', 'change', (e) => { v.len = e.target.value; v.endEdited = null; redraw(); });
+  on('f-service', 'change', (e) => { Object.assign(v, { service: e.target.value, size: '', len: '', addons: [], preset: '', endEdited: null, packs: null }); v.errs.service = ''; redraw(); });
+  on('f-size', 'change', (e) => { v.size = e.target.value; v.endEdited = v.packs = null; redraw(); });
+  on('f-len', 'change', (e) => { v.len = e.target.value; v.endEdited = v.packs = null; redraw(); });
   on('f-hair', 'change', (e) => { v.hair = e.target.value; redraw(); });
-  on('f-packs', 'change', (e) => { v.packs = Math.max(1, +e.target.value || 1); });
+  on('f-packs', 'change', (e) => { v.packs = Math.max(0, Math.round(+e.target.value)) || ''; e.target.value = v.packs; });
   on('f-notes', 'input', (e) => { v.notes = e.target.value; });
   on('f-override', 'change', (e) => { v.override = e.target.checked; redraw(); });
   on('f-reason', 'input', (e) => { v.reason = e.target.value; });
@@ -165,9 +167,9 @@ function save(p) {
   const items = [[s.name, s.price]];
   if (v.size || v.len) items.push([[v.size && `Size: ${v.size}`, v.len && `Length: ${v.len}`].filter(Boolean).join(' • '), optPrice]);
   s.addons.filter((o) => v.addons.includes(o[0])).forEach((o) => items.push([o[1], o[3]]));
-  if (v.hair === 'stylist') items.push([`Hair (${v.packs} pack${v.packs > 1 ? 's' : ''})`, v.packs * PACK_PRICE]);
+  if (v.hair === 'stylist') items.push([hairLine(packsOf(v)), packsOf(v) * PACK_PRICE]);
   const fields = { client: v.client, loc: v.loc, day: v.day, start: v.start, minutes, service: v.service, items, size: v.size, length: v.len, addons: v.addons,
-    hairSource: v.hair, hairPacks: v.packs, notes: v.notes, override: warns.length ? v.reason : undefined };
+    hairSource: v.hair, hairPacks: packsOf(v), notes: v.notes, override: warns.length ? v.reason : undefined };
   let id = p.id;
   if (id) {
     Object.assign(appt(id), fields);

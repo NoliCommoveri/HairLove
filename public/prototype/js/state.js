@@ -6,10 +6,20 @@ import { makeData } from './data.js';
 const KEY = 'proto:state:v2';
 export const VERSION = '0.1';
 
+// Data saved while the grid held extra packs (1 to start, plus the cell) becomes the full number (decision 68).
+function fullPacks(D) {
+  if (D.fullPacks) return;
+  for (const s of D.services) {
+    for (const g of Object.values(s.grid || {})) g[2] = s.hair === 'none' ? '' : 1 + (+g[2] || 0);
+    s.packs = s.hair === 'none' || Object.keys(s.grid || {}).length ? '' : 1;
+  }
+  D.fullPacks = true;
+}
+
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (s && s.data && s.data.today) { s.data.stylist.page ||= makeData().stylist.page; return s; }
+    if (s && s.data && s.data.today) { s.data.stylist.page ||= makeData().stylist.page; fullPacks(s.data); return s; }
   } catch { /* storage may be unavailable */ }
   return null;
 }

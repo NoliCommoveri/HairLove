@@ -261,3 +261,40 @@ test('I provide hair: off, clients only bring it; on in Settings, booking and he
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('packs: her number per size and length is what clients see, and blank shows none', async () => {
+  const { page, errors } = await start('new');
+  const edit = async (id, sel, value) => {
+    await open(page, 'service', { id });
+    await page.fill(sel, value);
+    await page.click('[data-fb="service.save"]');
+    await page.waitForFunction(() => location.hash.includes('menu'));
+  };
+  const hair = async (svc, len) => {
+    await open(page, 'you-are');
+    await page.click('[data-client=new]');
+    await what(page);
+    await page.click(`[data-svc=${svc}]`);
+    if (len) await page.click(`[data-len="${len}"]`);
+    await page.click('[data-act=next]');
+    await page.waitForSelector('[data-fb="book.hair"]');
+    if (!len) await page.click('[data-hair=client]');
+    return page.textContent('[data-fb="book.hair"]');
+  };
+  const cell = '[data-g="|18 in"][data-i="2"]';
+  await edit('s2', cell, '6');
+  assert.match(await hair('s2', '18 in'), /How much to buy: 6 packs/);
+  await open(page, 'new-appointment');
+  await page.selectOption('#f-service', 's2');
+  await page.selectOption('#f-len', '18 in');
+  await page.selectOption('#f-hair', 'client');
+  assert.equal(await page.inputValue('#f-packs'), '6');
+  await edit('s2', cell, '');
+  assert.doesNotMatch(await hair('s2', '18 in'), /How much|undefined|NaN/);
+  await edit('s6', '#sv-packs', '3');
+  assert.match(await hair('s6'), /How much to buy: 3 packs/);
+  await edit('s6', '#sv-packs', '');
+  assert.doesNotMatch(await hair('s6'), /How much|undefined|NaN/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

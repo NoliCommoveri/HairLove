@@ -4,14 +4,15 @@
 // §26 (payment methods), §6 (requests and holds), §9 (To send and templates), §2.4 (not sent).
 import { addDays, todayKey } from './fmt.js';
 
-// Size × length grid (§17 S17): each combination's +minutes, +price, +hair packs. Built from the
-// per-size and per-length steps, then kept per combination so each cell can be edited.
-function gridOf(sizes, lengths) {
+// Size × length grid (§17 S17): each combination's +minutes, +price, and its full number of hair packs
+// ('' when the service uses no hair). Built from per-size and per-length steps, then kept per combination
+// so each cell can be edited.
+function gridOf(sizes, lengths, hair) {
   const g = {};
   const S = sizes.length ? sizes : [['', 0, 0, 0]];
   const L = lengths.length ? lengths : [['', 0, 0, 0]];
   if (!sizes.length && !lengths.length) return g;
-  for (const s of S) for (const l of L) g[`${s[0]}|${l[0]}`] = [s[1] + l[1], s[2] + l[2], s[3] + l[3]];
+  for (const s of S) for (const l of L) g[`${s[0]}|${l[0]}`] = [s[1] + l[1], s[2] + l[2], hair === 'none' ? '' : 1 + s[3] + l[3]];
   return g;
 }
 
@@ -35,7 +36,7 @@ export function makeData(T = todayKey()) {
       address: '200 Sample Ave', area: 'Midtown', release: 'hours_before', releaseHours: 48 },
   ];
 
-  const svc = (o) => ({ public: true, active: true, consult: 'never', locs: ['L1', 'L2'], aftercare: '', ...o, grid: gridOf(o.sizes, o.lengths) });
+  const svc = (o) => ({ public: true, active: true, consult: 'never', locs: ['L1', 'L2'], aftercare: '', packs: '', ...o, grid: gridOf(o.sizes, o.lengths, o.hair) });
   const services = [
     svc({ id: 's1', name: 'Knotless Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 300, price: 180, deposit: 50, chemical: false, hair: 'required', rebook: 56,
       sizes: [['Large', 0, 0, 0], ['Medium', 60, 30, 1], ['Small', 120, 60, 2]],
@@ -53,7 +54,7 @@ export function makeData(T = todayKey()) {
       sizes: [], lengths: [], addons: [], prep: ['Check patch test', 'Section hair'] }),
     svc({ id: 's5', name: 'Silk Press', category: 'Cut & Style', photo: 'hair-waves.jpg', minutes: 90, price: 85, deposit: 0, chemical: false, hair: 'none', rebook: 28,
       sizes: [], lengths: [['Short', 0, 0, 0], ['Long', 20, 15, 0]], addons: [['a4', 'Deep conditioning', 15, 20]], prep: ['Shampoo', 'Detangle'] }),
-    svc({ id: 's6', name: 'Kids Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 120, price: 75, deposit: 25, chemical: false, hair: 'optional', rebook: 42,
+    svc({ id: 's6', name: 'Kids Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 120, price: 75, deposit: 25, chemical: false, hair: 'optional', packs: 1, rebook: 42,
       sizes: [], lengths: [], addons: [['a2', 'Beads', 15, 10]], prep: ['Detangle', 'Section hair'] }),
     svc({ id: 's7', name: 'Relaxer', category: 'Color & Chemical', photo: 'hair-curls.jpg', minutes: 120, price: 110, deposit: 30, chemical: true, hair: 'none', rebook: 56, consult: 'always', locs: ['L1'],
       sizes: [], lengths: [], addons: [], prep: ['Base scalp', 'Section hair'] }),
@@ -249,6 +250,6 @@ export function makeData(T = todayKey()) {
     sheet: { template: 'sheet', style: 'photo', bg: '#4b1a72', ink: '#ffffff', photo: 'hair-braids.jpg', title: 'Hair by Tiff', line: 'Braids · Installs · Silk Press', handle: '@hairbytiff', phone: true, code: 'H9C5', source: 'Print-at-home cards', back: false },
   };
 
-  return { today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
+  return { fullPacks: true, today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
     requests, forms, outbox, templates, drafts, actuals, settings, prints, tips: {}, online: true };
 }

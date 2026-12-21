@@ -46,22 +46,25 @@ export function moneySentence(a) {
   return parts.join('; ') + '.';
 }
 
-// The size × length grid cell (+minutes, +price, +packs) for a combination; zeros when none is chosen.
+// The size × length grid cell (+minutes, +price, full number of packs) for a combination; no packs number ('')
+// when none is chosen or she left it blank (decision 68).
 export function cell(s, size = '', len = '') {
   const g = s.grid || {};
-  return g[`${size}|${len}`] || g[`${size}|`] || g[`|${len}`] || [0, 0, 0];
+  return g[`${size}|${len}`] || g[`${size}|`] || g[`|${len}`] || [0, 0, ''];
 }
+export const packText = (n) => (n ? `${n} pack${+n === 1 ? '' : 's'}` : '');
+export const hairLine = (n) => (n ? `Hair (${packText(n)})` : 'Hair');
 
 // §5.1, for one service with its options and add-ons. New clients add the consult buffer.
 export const CONSULT_BUFFER = 15;
 export function estimate({ serviceId, size, len, addons = [], isNew = false }) {
   const s = service(serviceId);
-  if (!s) return { minutes: 0, price: 0, packs: 0 };
+  if (!s) return { minutes: 0, price: 0, packs: '' };
   const [gm, gp, gh] = cell(s, size, len);
   const ad = s.addons.filter((o) => addons.includes(o[0]));
   const minutes = s.minutes + gm + ad.reduce((t, o) => t + o[2], 0) + (isNew ? CONSULT_BUFFER : 0);
   const price = s.price + gp + ad.reduce((t, o) => t + o[3], 0);
-  const packs = s.hair === 'none' ? 0 : 1 + gh;
+  const packs = s.hair === 'none' ? '' : (Object.keys(s.grid || {}).length ? gh : s.packs) || '';
   return { minutes, price, packs };
 }
 

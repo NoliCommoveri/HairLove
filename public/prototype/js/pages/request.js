@@ -8,7 +8,7 @@ import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { shortDate, time, length, money, range } from '../fmt.js';
 import { client, service, loc, request, holdOf, requestEstimate, estimate, checks, nearestTimes, cell, formsOf, FORMS,
-  CONSULT_BUFFER, PACK_PRICE, HAIR_SOURCE } from '../model.js';
+  CONSULT_BUFFER, PACK_PRICE, HAIR_SOURCE, packText, hairLine } from '../model.js';
 import { holdLine, personLine } from './requests.js';
 import { safetyPanel } from './appointment.js';
 
@@ -24,7 +24,7 @@ function breakdown(r) {
     if (p.size || p.len) out.push([[p.size, p.len].filter(Boolean).join(' • '), gm, gp]);
     s.addons.filter((a) => p.addons.includes(a[0])).forEach((a) => out.push([a[1], a[2], a[3]]));
     if (c.status === 'new') out.push(['New client consult', CONSULT_BUFFER, 0]);
-    if (p.hair === 'stylist') out.push([`Hair (${p.packs} pack${p.packs > 1 ? 's' : ''})`, 0, p.packs * PACK_PRICE]);
+    if (p.hair === 'stylist') out.push([hairLine(p.packs), 0, p.packs * PACK_PRICE]);
     return out.map((x) => [...x, i]);
   });
   if (r.addMinutes) rows.push(['Your adjustment', r.addMinutes, 0]);
@@ -61,7 +61,7 @@ function render(p) {
   const people = r.people.map((x, i) => {
     const pc = client(x.client);
     return `<div class="req-person-card" data-fb="request.person.${i}">${face(pc, 48)}<div class="kv"><b>${esc(pc.name)}${pc.minor ? ` <span class="muted small">Age ${esc(pc.age)}</span>` : ''}</b>
-      <span>${esc(personLine(x))}</span><span class="small">${icon('hair')}${esc(HAIR_SOURCE[x.hair] || 'No hair needed')}${x.packs && x.hair !== 'own' ? `, ${x.packs} pack${x.packs > 1 ? 's' : ''}` : ''}</span></div></div>`;
+      <span>${esc(personLine(x))}</span><span class="small">${icon('hair')}${esc(HAIR_SOURCE[x.hair] || 'No hair needed')}${x.packs && x.hair !== 'own' ? `, ${packText(x.packs)}` : ''}</span></div></div>`;
   }).join('');
 
   return `${header({ back: { calendar: 'Calendar', locations: 'Locations' }[p.from] || 'Requests', backTo: p.from === 'calendar' || p.from === 'locations' ? p.from : 'requests' })}<main class="page">
@@ -95,7 +95,7 @@ function itemsFor(x) {
   const items = [[s.name, s.price]];
   if (x.size || x.len) items.push([[x.size && `Size: ${x.size}`, x.len && `Length: ${x.len}`].filter(Boolean).join(' • '), cell(s, x.size, x.len)[1]]);
   s.addons.filter((a) => x.addons.includes(a[0])).forEach((a) => items.push([a[1], a[3]]));
-  if (x.hair === 'stylist') items.push([`Hair (${x.packs} pack${x.packs > 1 ? 's' : ''})`, x.packs * PACK_PRICE]);
+  if (x.hair === 'stylist') items.push([hairLine(x.packs), x.packs * PACK_PRICE]);
   return items;
 }
 

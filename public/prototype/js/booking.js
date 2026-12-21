@@ -171,7 +171,7 @@ export function send(v) {
     forms.push(f.id);
   }));
   const r = { id: `r${stamp}`, status: 'requested', from: me.id, kind: me.status === 'new' ? 'new' : 'returning', sent: [D.today, nowMinutes()], loc: v.loc, cameFrom: 'Her page', hold: '',
-    people: v.people.map((p, i) => ({ client: who[i].id, service: p.service, size: p.size, len: p.len, addons: [...p.addons], hair: p.hair, packs: p.hair === 'own' ? 0 : personEst(v, p).packs })),
+    people: v.people.map((p, i) => ({ client: who[i].id, service: p.service, size: p.size, len: p.len, addons: [...p.addons], hair: p.hair, packs: p.hair === 'own' ? '' : personEst(v, p).packs })),
     times: [[v.day, v.start]],
     photos: { current: v.people.flatMap((p) => SLOTS.map(([k]) => p.pics[k]).filter(Boolean)), bring: v.people.filter((p) => p.hair === 'client').map((p) => p.bring).filter(Boolean), inspo: v.people.flatMap((p) => p.inspo) },
     hairLink: v.people.filter((p) => p.hair === 'client').map((p) => p.link.trim()).filter(Boolean).join(' '),

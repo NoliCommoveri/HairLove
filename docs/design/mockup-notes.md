@@ -85,7 +85,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 **S17 Service editor**
 - Saving a change that no longer fits upcoming visits or waiting requests lists them with **Save anyway** / **Cancel**; a kept visit shows what no longer fits on its Appointment screen (Jen, Dec 21 2026).
 - **Hide** / **Show** and **Archive** / **Restore** for a saved service; Archive clears upcoming visits and waiting requests first (Jen, Dec 21 2026).
-- Size and length is a grid (each size × each length), with +minutes, +price and **+hair packs**.
+- Size and length is a grid (each size × each length), with +minutes, +price and the full number of hair **Packs** (Jen, Dec 21 2026).
 - Add the consult rule.
 - Prices in the tables are labeled "Sample".
 

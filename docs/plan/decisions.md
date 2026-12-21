@@ -69,3 +69,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 65. **A blocked number is told no** (Jen, Dec 21 2026): on Send request they see "[business name] can't take this request online." and nothing reaches the stylist. Changed in §6.2.
 66. **I provide hair is a setting** (Jen, Dec 21 2026): each stylist chooses in Settings whether she buys and provides hair. Off, booking and her appointment form don't offer it, and clients bring theirs. It's off for Tiff, who only takes hair the client brings. Visits already booked with it keep it. Changed in §4, §6.2, S08, S25 and S29.
 67. **Booking shows a progress bar** (Jen, Dec 21 2026): a purple bar in three sections, with no What / Hair / When labels. Changed in §6.2.
+68. **The stylist sets the full number of packs** (Jen, Dec 21 2026) for each size and length, and once for a service with neither. Nothing is added to it. Left blank, clients see no number. Changed in §4, §6.2, S17 and S29.

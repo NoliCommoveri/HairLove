@@ -1,5 +1,6 @@
 // S17 Service editor: name, category, base minutes (with a door to Time vs. menu), base price, chemical
-// flag; the size × length grid (+minutes, +price, +hair packs); add-ons; prep checklist; aftercare;
+// flag; the size × length grid (+minutes, +price, and the full number of
+// hair packs, blank for no number; decision 68); add-ons; prep checklist; aftercare;
 // deposit; consult rule; allowed locations. Prices are samples. Also used for + Service.
 // Plan: §18.3 S17, §4 (Service, OptionGroup, AddOn), docs/design/mockup-notes.md (S17).
 import { toggleHidden, archiveService, restoreService } from './service-retire.js';
@@ -17,7 +18,7 @@ const HELP = {
 };
 
 function blank() {
-  return { id: '', name: '', category: '', minutes: 60, price: '', chemical: false, sizes: [], lengths: [], grid: {}, addons: [], prep: [], aftercare: '',
+  return { id: '', name: '', category: '', minutes: 60, price: '', chemical: false, sizes: [], lengths: [], grid: {}, packs: '', addons: [], prep: [], aftercare: '',
     deposit: 0, consult: 'never', locs: state.data.locations.map((l) => l.id), hair: 'none', photo: 'hair-waves.jpg', rebook: 42, public: true, active: true, errs: {} };
 }
 function formOf(s) {
@@ -49,7 +50,7 @@ function render(p) {
     return `<tr data-fb="service.grid.${esc(k)}"><td>${esc(sz || '—')}</td><td>${esc(ln || '—')}</td>
       <td><input data-g="${esc(k)}" data-i="0" value="${g[0]}" inputmode="numeric" aria-label="${esc(sz)} ${esc(ln)} added minutes" data-fb="service.grid.${esc(k)}.min"></td>
       <td><input data-g="${esc(k)}" data-i="1" value="${g[1]}" inputmode="decimal" aria-label="${esc(sz)} ${esc(ln)} added price" data-fb="service.grid.${esc(k)}.price"></td>
-      <td><input data-g="${esc(k)}" data-i="2" value="${g[2]}" inputmode="numeric" aria-label="${esc(sz)} ${esc(ln)} added hair packs" data-fb="service.grid.${esc(k)}.packs"></td>
+      <td><input data-g="${esc(k)}" data-i="2" value="${g[2]}" inputmode="numeric" aria-label="${esc(sz)} ${esc(ln)} hair packs" data-fb="service.grid.${esc(k)}.packs"></td>
       <td><button class="del" data-delg="${esc(k)}" aria-label="Remove ${esc(sz)} ${esc(ln)}" data-fb="service.grid.${esc(k)}.delete">${icon('trash')}</button></td></tr>`;
   }).join('');
   const addonRows = v.addons.map(([id, n, m, pr], i) => `<tr data-fb="service.addon.${i}"><td><input data-a="${i}" data-j="1" value="${esc(n)}" aria-label="Add-on name" data-fb="service.addon.${i}.name"></td>
@@ -67,11 +68,12 @@ function render(p) {
           <label class="field"><span>Base Minutes <b class="req-mark">*</b></span><span class="unit-in">${icon('clock')}<input id="sv-min" value="${v.minutes}" inputmode="numeric" data-fb="service.minutes"><span>min</span></span></label>
           <label class="field"><span>Base Price <b class="req-mark">*</b> ${SAMPLE}</span><span class="unit-in"><b>$</b><input id="sv-price" value="${esc(v.price)}" inputmode="decimal" data-fb="service.price"></span></label></div>
         ${err('price')}
+        ${!gridRows && v.hair !== 'none' ? `<label class="field"><span>Packs ${SAMPLE}</span><input id="sv-packs" value="${esc(v.packs)}" inputmode="numeric" data-fb="service.packs"></label>` : ''}
         ${s ? `<button class="link-btn" data-go="time-menu" data-params='{"service":"${s.id}","from":"service"}' data-fb="service.time-vs-menu">${icon('hourglass')} Time vs. menu</button>` : ''}
         <label class="sw-row" data-fb="service.chemical"><span>Chemical Service ${info('service.chemical-info', 'Chemical service')}</span>${toggle('sv-chem', v.chemical, 'service.chemical.switch')}</label>
       </div></section>
     <section class="panel" data-fb="service.grid"><h2 class="ph">${icon('grid')}<span class="grow">Size &amp; Length Pricing</span></h2>
-      <div class="tbl-wrap">${gridRows ? `<table class="tbl grid-tbl"><thead><tr><th>Size</th><th>Length</th><th>+Min</th><th>+$ <span class="sample">Sample</span></th><th>+Packs</th><th><span class="vh">Remove</span></th></tr></thead><tbody>${gridRows}</tbody></table>` : '<p class="empty">No sizes or lengths</p>'}</div>
+      <div class="tbl-wrap">${gridRows ? `<table class="tbl grid-tbl"><thead><tr><th>Size</th><th>Length</th><th>+Min</th><th>+$ <span class="sample">Sample</span></th><th>Packs</th><th><span class="vh">Remove</span></th></tr></thead><tbody>${gridRows}</tbody></table>` : '<p class="empty">No sizes or lengths</p>'}</div>
       <div class="pb row-btns"><button class="btn l sm" data-act="add-size" data-fb="service.add-size">${icon('plus')}Add Size</button><button class="btn l sm" data-act="add-length" data-fb="service.add-length">${icon('plus')}Add Length</button></div></section>
     <section class="panel" data-fb="service.addons"><h2 class="ph">${icon('plus')}<span class="grow">Add-Ons</span></h2>
       ${addonRows ? `<table class="tbl"><thead><tr><th>Add-On</th><th>Min</th><th>Price <span class="sample">Sample</span></th><th><span class="vh">Remove</span></th></tr></thead><tbody>${addonRows}</tbody></table>` : '<p class="empty">No add-ons</p>'}
@@ -107,6 +109,7 @@ function keep(root, v) {
   v.name = val('sv-name'); v.category = val('sv-cat'); v.minutes = val('sv-min'); v.price = val('sv-price');
   v.aftercare = val('sv-after');
   if (root.querySelector('#sv-dep')) v.deposit = val('sv-dep');
+  if (root.querySelector('#sv-packs')) v.packs = val('sv-packs');
   root.querySelectorAll('[data-g]').forEach((i) => { v.grid[i.dataset.g][+i.dataset.i] = i.value; });
   root.querySelectorAll('[data-a]').forEach((i) => { v.addons[+i.dataset.a][+i.dataset.j] = i.value; });
 }
@@ -145,7 +148,7 @@ function mount(root, p) {
     v[kind].push(n);
     const S = v.sizes.length ? v.sizes : [''], L = v.lengths.length ? v.lengths : [''];
     const next = {};
-    for (const s of S) for (const l of L) next[`${s}|${l}`] = v.grid[`${s}|${l}`] || v.grid[`|${l}`] || v.grid[`${s}|`] || [0, 0, 0];
+    for (const s of S) for (const l of L) next[`${s}|${l}`] = v.grid[`${s}|${l}`] || v.grid[`|${l}`] || v.grid[`${s}|`] || [0, 0, v.packs];
     v.grid = next;
     redraw();
   });
@@ -183,10 +186,10 @@ function save(root, p) {
   if (!v.locs.length) v.errs.locs = 'Pick at least one location.';
   if (Object.keys(v.errs).length) { redraw(); toast(Object.values(v.errs)[0]); return; }
   const grid = {};
-  for (const [k, g] of Object.entries(v.grid)) grid[k] = [num(g[0]), +String(g[1]).replace(/[^\d.]/g, '') || 0, num(g[2])];
+  for (const [k, g] of Object.entries(v.grid)) grid[k] = [num(g[0]), +String(g[1]).replace(/[^\d.]/g, '') || 0, num(g[2]) || ''];
   // Per-size and per-length lists keep the names; the grid holds each combination's values.
   const out = { ...v, name: v.name.trim(), category: v.category.trim(), minutes: num(v.minutes) || 15, price: +String(v.price).replace(/[$,]/g, ''),
-    deposit: +String(v.deposit).replace(/[$,]/g, '') || 0, grid,
+    deposit: +String(v.deposit).replace(/[$,]/g, '') || 0, grid, packs: num(v.packs) || '',
     sizes: v.sizes.map((n) => [n, 0, 0, 0]), lengths: v.lengths.map((n) => [n, 0, 0, 0]),
     addons: v.addons.map(([id, n, m, pr]) => [id, n, num(m), +String(pr).replace(/[^\d.]/g, '') || 0]) };
   delete out.errs; delete out.depOn;

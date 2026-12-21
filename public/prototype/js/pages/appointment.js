@@ -6,7 +6,7 @@ import { header, nav, icon, esc, panel, photo, face, toast, SAMPLE, pill } from 
 import { state, save } from '../state.js';
 import { go, redraw } from '../main.js';
 import { shortDate, range, time, monDayYear, money, clockOf, fromKey, nowMinutes } from '../fmt.js';
-import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, runningLate, HAIR_SOURCE } from '../model.js';
+import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, runningLate, HAIR_SOURCE, packText } from '../model.js';
 import { cancelSheet } from './cancel-sheet.js';
 import { paymentSheet } from './payment-sheet.js';
 
@@ -79,8 +79,8 @@ function render(p) {
   const prepItems = [...new Set(services.flatMap((x) => x.prep))];
   const prep = panel('clipboard', 'Prep Checklist', `<div class="pb tight">${prepItems.map((it, i) => `<label class="check"><input type="checkbox" id="prep-${i}" data-prep="${esc(it)}" ${a.checklist.includes(it) ? 'checked' : ''} data-fb="appt.prep.${i}">${esc(it)}</label>`).join('')}</div>`, { fb: 'appt.prep' });
 
-  const bring = a.hairSource === 'client' ? `${photo('hair-packs.jpg', 'Hair packs', 'ph-sq', 72)}<span>Hair Packs (${a.hairPacks})</span>`
-    : a.hairSource === 'stylist' ? `${icon('box')}<span>I provide: ${a.hairPacks} pack${a.hairPacks > 1 ? 's' : ''}</span>` : '<span class="muted">Nothing to bring</span>';
+  const bring = a.hairSource === 'client' ? `${photo('hair-packs.jpg', 'Hair packs', 'ph-sq', 72)}<span>Hair Packs${a.hairPacks ? ` (${a.hairPacks})` : ''}</span>`
+    : a.hairSource === 'stylist' ? `${icon('box')}<span>I provide${a.hairPacks ? `: ${packText(a.hairPacks)}` : ' hair'}</span>` : '<span class="muted">Nothing to bring</span>';
   const hair = panel('box', 'Hair to Bring', `<div class="pb bring">${bring}</div>`, { fb: 'appt.hair' });
   const notes = panel('note', 'Stylist Notes', `<div class="pb"><textarea id="appt-notes" class="note-in" aria-label="Stylist notes" data-fb="appt.notes">${esc(a.notes)}</textarea></div>`, { fb: 'appt.notes-panel' });
 

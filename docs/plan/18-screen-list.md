@@ -39,7 +39,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S14` **To send** (Outbox) · R2: grouped items (confirmations, 48-hour reminders, aftercare, rebook nudges) with Text / Email / Share / Copy, the "Sent it? Yes / Not yet" state, and a group message stepping through clients with **Next client →** (§9.3). **Later:** links and lost-link resends (R3); renewals (Platform).
 - `S15` **Message templates** · R2 (from More and To send): list of kinds; one template open with placeholder chips (including her payment methods, §26.3) and a live sample.
 - `S16` **Menu** · R1: services by category with time and "from" price; + Service.
-- `S17` **Service editor** · R1: name, category, base minutes, price; size × length grid (+minutes, +price, +hair packs); add-ons; prep and aftercare; deposit; consult rule; chemical flag; allowed locations. **Later:** expected usage (R4).
+- `S17` **Service editor** · R1: name, category, base minutes, price; size × length grid (+minutes, +price, and the full number of hair packs, blank for no number); a Packs field when there are no sizes or lengths; add-ons; prep and aftercare; deposit; consult rule; chemical flag; allowed locations. **Later:** expected usage (R4).
 - `S18` **Locations & hours** · R1: her 1 to 3 locations, each **Public** or **Home** type (any mix), + Location while she has fewer than 3; for each: name, type, hours, setup and cleanup minutes, recurring blocks. **Later:** **address release rule** (§7) (R2).
 - `S19` **Inventory** · R4: stock by location (a tab per location), low-stock badges, product state, Shopping list with supplier links.
 - `S20` **Receive a purchase** · R4: receipt photo, vendor, variant lines (color, length, pack) and quantities, total, "adds stock + one expense".
@@ -68,7 +68,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 ## Client side
 - `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3); reviews (R5).
 - `S28` **Book 1: what** · R2: location, "Have you been to [stylist] before?", who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range; a "Consult first" tag where one applies.
-- `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it" (the second only with I provide hair on in Settings), how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration; consultation forms, optional.
+- `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it" (the second only with I provide hair on in Settings), how much to buy (when she has set a number), photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration; consultation forms, optional.
 - `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you" with her deposit methods and the deposit amount (§26.3).
 - `S31` **Client page: upcoming** · R3, in two states:
   - **Link level:** a person switcher for families (me / each child); the next appointment for each person; location area (address shown only when released); prep, what to bring, deposit instructions, and the deposit's invoice while it's owed (§25.4); Add to my calendar, Subscribe; Ask to reschedule / Ask to cancel; Lock with Face ID.

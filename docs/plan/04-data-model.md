@@ -12,8 +12,8 @@
 - **Block:** one-off or recurring (meals, breaks, personal commitments, vacation, salon closed).
 
 **Menu**
-- **Service:** `name`, `category`, `description`, `base_minutes`, `price_from`, `needs_consult` (`never` / `new_client` / `always`), `consult_form_id`, `requires_facility`, `allowed_location_ids`, `hair_needed` (none / optional / required), `prep_instructions`, `aftercare`, `rebook_after_days`, `deposit_amount`, `chemical` (bool, drives §8.4), `public`, `active`.
-- **OptionGroup / Option** (size, length…): `+minutes`, `+price`, `+hair_qty`.
+- **Service:** `name`, `category`, `description`, `base_minutes`, `price_from`, `needs_consult` (`never` / `new_client` / `always`), `consult_form_id`, `requires_facility`, `allowed_location_ids`, `hair_needed` (none / optional / required), `hair_qty` (packs, for a service with no sizes or lengths; blank = no number), `prep_instructions`, `aftercare`, `rebook_after_days`, `deposit_amount`, `chemical` (bool, drives §8.4), `public`, `active`.
+- **OptionGroup / Option** (size, length…): `+minutes`, `+price`, and `hair_qty`: the full number of packs for each size and length together, set by the stylist; blank = no number.
 - **AddOn:** `+minutes`, `+price`, optional expected usage.
 - **UsageTemplate:** expected product variants and quantities per service, option and add-on.
 - **Preset:** a saved combination (service + options + add-ons + hair source), e.g. "Medium knotless, waist, boho curls, Tiff supplies hair". It fills in the form, and everything stays editable per appointment.
