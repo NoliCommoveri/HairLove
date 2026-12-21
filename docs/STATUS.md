@@ -7,5 +7,5 @@
 | Stylist design guide (12 images) | Done | `docs/design/mockup-notes.md` |
 | Prototype part 1 (S03a) | Built, in review | `docs/log/S03a.md`, artifact link in README |
 | Prototype parts 2 and 3 (S03b, S03c) | Not started | `docs/sessions/README.md` |
-| Design differences for Jen | 5 open | `docs/design/questions.md` |
+| Design differences for Jen | 4 open | `docs/design/questions.md` |
 | R1–R5, platform release | Not started | §19 |
