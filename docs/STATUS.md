@@ -11,5 +11,5 @@
 | Prototype part 2 (S03b) | Built, checked side by side, artifact updated; in review | `docs/log/S03b.md`, `docs/log/S03b-finish.md` |
 | Prototype part 3 (S03c): public page and booking | Not started; next session | `docs/sessions/README.md` |
 | Prototype part 4 (S03d): owner, comment mode, checks | Not started | `docs/sessions/README.md` |
-| Design differences for Jen | 4 open | `docs/design/questions.md` |
+| Design differences for Jen | 5 open | `docs/design/questions.md` |
 | R1–R5, platform release | Not started | §19 |

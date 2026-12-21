@@ -8,3 +8,5 @@
 - Screenshots of every part-2 screen sent to Jen, light and dark.
 - Artifact updated at its address, now with the vendored libraries (checked byte for byte against the npm packages), so Print studio's PDF and QR check work there.
 - Still no service worker, so `tools/build-sw.mjs` doesn't exist.
+- Later in the session, from Jen's requests: delete a location (53); archive a client, with an Archived filter and Restore (54); Hide and Archive a service (55); delete a payment method (56); a "These are booked" check when a menu, hours or block change no longer fits booked visits or waiting requests (57); and when switching a location between Public and Home (58). Tests: 31 passing. Artifact updated.
+- Still open from that sweep: presets have no editor yet (a preset pointing at an archived or hidden service is left out of the picker); portfolio photos, form answers and products follow in their own phases (R3, R4). The line on the Public/Home switch sheet is Claude's wording, for Jen to confirm. Design question 5: the fifth Clients filter sits alone on its row from 400 px.
