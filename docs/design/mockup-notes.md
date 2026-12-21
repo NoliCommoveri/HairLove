@@ -30,7 +30,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 | `S18-locations-hours` | Day rows with toggle and time selects; − / + steppers; segmented choice; list rows with edit and delete |
 
 ## Across the images
-- **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. It carries the ribbons and plum shading, without the tagline (Jen, Dec 21 2026). The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
+- **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. It carries the ribbons and plum shading, without the tagline or the braided portrait (Jen, Dec 21 2026). The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
 - **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send, Message templates, My page, Print studio and Settings, in that order (Jen, Dec 21 2026); To send is also reached from Today's count, and Time vs. menu from a button on Menu. Screens also have doors where the work happens (Jen, Dec 21 2026): To send → Message templates; Menu and Service editor → Time vs. menu; Settings → Print studio and Payment methods; Message templates → Payment methods. The tabs in the images are replaced.
 - **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰). The ⋮ appears only on screens with extra actions (e.g. the Client profile's More menu).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
