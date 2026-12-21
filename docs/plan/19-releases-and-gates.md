@@ -26,7 +26,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - → *Tiff runs her current business in it.*
 
 **R2: Online booking**
-- The public page and `/<slug>/book`, including family requests.
+- The public page (without the portfolio, which comes in R3) and `/<slug>/book`, including family requests.
 - Booking requests with options and presets; time and price estimate; hair source and photo or link uploads; Turnstile and rate limits.
 - Holds under §6.4, with its abuse and concurrency tests passing.
 - The request inbox (confirm / adjust / consult / decline) with web push.
@@ -43,7 +43,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - Reschedule and cancel requests from links (§6.5).
 - Lost-link recovery and client email verification; contact changes through the stylist.
 - History, receipts, aftercare, Book again.
-- Photo consent and the retention sweeps; deletion requests.
+- Photo consent, portfolio controls and the portfolio on the public page; the retention sweeps; deletion requests.
 - → *Clients manage their own visits, and parents manage their children's.*
 
 **R4: Business management**

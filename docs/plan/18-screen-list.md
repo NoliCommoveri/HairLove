@@ -12,8 +12,8 @@ The MVP is R1 and R2 (§19): its mockups are the Every round, R1 and R2 rows.
 |---|---|
 | Every round | S00, S37, S38, S39 |
 | R1 | S01, S02, S06–S13, S16–S18, S25, S26, S40–S46 |
-| R2 | S03–S05, S14, S15, S23, S24, S27–S30, S34, S35, S51 |
-| R3 | S31–S33, S47–S50 |
+| R2 | S03–S05, S14, S15, S23, S24, S27–S30, S34, S35 |
+| R3 | S31–S33, S47–S51 |
 | R4 | S19–S22, S52, S53 |
 | Platform | S36 |
 
@@ -58,12 +58,12 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S46` **Time vs. menu** · R1: per service and option combination, menu time vs. actual times ("last 5 took 6h10–7h05; the menu says 6h"), **Update menu time** (§5.2).
 - `S47` **Change request** · R3: a reschedule or cancel request from a client link: current and proposed times, hold, cancellation policy applied (deposit forfeit, late-cancel window), Approve / Decline (§6.5).
 - `S48` **New link / Reset client sign-in** (sheet) · R3: what it cuts off (old link, sessions, calendar feed; for reset, every passkey), then Text the new link (§3.4, §3.6).
-- `S51` **Portfolio & consent** · R2: which photos, services and reviews are public, portfolio order, each image's consent status; record consent (store / public use, method, guardian for minors); withdrawn consent with the promo copies to take down (§13).
+- `S51` **Portfolio & consent** · R3: which photos, services and reviews are public, portfolio order, each image's consent status; record consent (store / public use, method, guardian for minors); withdrawn consent with the promo copies to take down (§13).
 - `S52` **Check my payments** · R4: recorded payments by method and date range, mark each or a whole period as checked (§11.6).
 - `S53` **Figure detail** · R4: the records behind any report figure, with its basis and date range (§11.4).
 
 ## Client side
-- `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, portfolio grid, reviews, policies summary, Book. **Later:** Lost your link? (R3).
+- `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, reviews, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3).
 - `S28` **Book 1: what** · R2: who it's for (me / my child / several people, with Add another person), then service → size and length → add-ons, with running time and price range.
 - `S29` **Book 2: hair** · R2: "I'm bringing my hair / [stylist] provides it", how much to buy, photo of the packs or a link; current-hair photo slots (front, back, sides, edges); inspiration.
 - `S30` **Book 3: when** · R2: available times, name and phone (email optional), policies checkbox, Send request, then "Request sent; [stylist] will text you".
