@@ -10,7 +10,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - Later rounds, each just before its phase, add the next phase's screens:
   - before R3: client link → what a link holder can and can't do, families included;
   - before R4: product usage → stock;
-  - before the platform release: owner and invite screens.
+  - before the platform release: the owner's selling parts (renewals, grants) and the invite screens.
 - *Gate before finalizing the MVP mockups:* HairLove branding confirmed; route structure confirmed; the family view in booking and in the client profile shown; the address hidden or revealed according to §7; simulated actions visibly labeled; §18.6 checks passing.
 - *Gate before finalizing the R3 mockups:* both client access levels and the family view on the client page shown.
 
@@ -64,7 +64,7 @@ Decide what changes, and whether and when the platform release starts.
 **Platform release: selling to other stylists** (§1.5)
 - Invites, access grants, renewals, access income, grace and paused (§14.2–14.4); quota enforcement.
 - The support policy (§14.8) and the shutdown procedure (§14.9).
-- Owner screens S34–S36 in the prototype first.
+- The selling parts of S34 and S35, and S36, in the prototype first.
 - Optionally, comment mode in the real app behind a beta setting.
 - *Gate before the first paying stylist:*
   - tenant-isolation tests passing on every route;
