@@ -91,3 +91,4 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - Drop "Area will be shown to clients until release." (put it behind ⓘ).
 - Each card shows a summary (type, address, area, hours by day, setup, cleanup, release rule); **Edit** opens that location's full editor (hours with switches and times, steppers, the release rule) in place (Jen, Dec 21 2026).
 - Each location has a **name** she types, e.g. the salon's business name, since she may rent from more than one salon (Jen, Dec 21 2026). Name is the editor's first field; a new location opens with it empty and focused, and Done needs it.
+- **Delete** (trash in the editor's header, while she has more than one location) lists the upcoming appointments and waiting requests there to move or cancel first; with none, the location leaves her list and frees its slot, past visits keep its name, with Undo (Jen, Dec 21 2026).

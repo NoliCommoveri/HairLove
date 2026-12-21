@@ -372,3 +372,35 @@ test('a new location opens with Name first, and Done needs a name', async () => 
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('delete a location: blocked while it has upcoming visits; otherwise it frees its slot, Undo restores it', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  await page.waitForSelector('[data-fb=locdel]');
+  assert.match(await page.textContent('[data-fb=locdel]'), /Move or cancel these first/);
+  const first = page.locator('[data-fb^="locdel.appt."]').first();
+  await first.click();
+  await page.waitForSelector('.status-bar');
+  assert.match(await page.textContent('header'), /Locations/);
+  // With nothing upcoming there, it goes, frees a slot, and leaves new appointments.
+  await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    D.appointments.forEach((a) => { if (a.loc === 'L2' && a.day >= D.today) a.status = 'cancelled'; });
+    D.requests.forEach((r) => { if (r.loc === 'L2') r.status = 'declined'; });
+  });
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  assert.match(await page.textContent('.toast'), /deleted/);
+  assert.equal(await page.locator('[data-fb="loc.L2"]').count(), 0);
+  assert.equal(await page.locator('[data-act=add-loc]').count(), 1);
+  await page.click('.toast-undo');
+  assert.equal(await page.locator('[data-fb="loc.L2"]').count(), 1);
+  await open(page, 'locations', { from: 'more', open: 'L2' });
+  await page.click('[data-remove=L2]');
+  await open(page, 'new-appointment', { from: 'today' });
+  assert.equal(await page.locator('[data-loc=L2]').count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

@@ -10,7 +10,7 @@ import { client, service, loc, appt, guardianOf, charges, balance, depositRow, p
 import { cancelSheet } from './cancel-sheet.js';
 import { paymentSheet } from './payment-sheet.js';
 
-const BACK = { today: ['Today', 'today'], calendar: ['Calendar', 'calendar'] };
+const BACK = { today: ['Today', 'today'], calendar: ['Calendar', 'calendar'], locations: ['Locations', 'locations'] };
 
 function monthsAgo(k) {
   const a = fromKey(k), b = fromKey(state.data.today);
@@ -118,7 +118,7 @@ function render(p) {
       <div class="col-r">${chemical ? safetyPanel(c) : ''}${timeP}</div>
     </div>
     ${actions}
-  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today')}`;
+  </main>${nav(p.from === 'calendar' ? 'calendar' : p.from === 'locations' ? 'more' : 'today')}`;
 }
 
 function mount(root, p) {

@@ -8,7 +8,8 @@ import { esc } from './ui.js';
 const D = () => state.data;
 export const client = (id) => D().clients.find((c) => c.id === id);
 export const service = (id) => D().services.find((s) => s.id === id);
-export const loc = (id) => D().locations.find((l) => l.id === id);
+// A deleted location stays in oldLocations, so past visits keep its name (decision 53).
+export const loc = (id) => D().locations.find((l) => l.id === id) || (D().oldLocations || []).find((l) => l.id === id);
 export const appt = (id) => D().appointments.find((a) => a.id === id);
 
 export function guardianOf(c) {
