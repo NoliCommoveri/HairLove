@@ -2,7 +2,7 @@
 
 A **receipt** shows money a client paid. An **invoice** shows money a client still owes. Both are built from the ledger (§11.1), made into a PDF on the phone, and sent or printed from the phone's share sheet. The server makes and sends nothing (`CLAUDE.md` §9).
 
-Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 here). Open questions are in §25.9; nothing below that depends on one is settled until Jen answers.
+Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 here).
 
 ## 25.1 What each one shows
 - **Receipt:** one or more recorded payments (deposit, payment, tip, refund, gift-card redemption), each with its date, method and amount, and what it paid toward (the visit's service, hair, add-ons, discount). Totals: paid, and the balance still owed on the visit if any. Who paid (`paid_by_client_id`) and who the visit was for (`client_id`) both show when they differ, as with a guardian paying for a child (§3.9).
@@ -22,7 +22,8 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 ## 25.3 Making, printing and sending the PDF (Jen, Dec 21 2026)
 - **Printing goes through the share sheet, not the browser's Print.** Print doesn't open reliably from an iPhone home-screen app, so the page's button is **Share PDF**: it hands the file to the iPhone share sheet, where Print, Messages, Mail and Save to Files are.
 - **Sending is the same step:** in the share sheet she picks Messages or Mail, the PDF is attached, and she chooses the client there. The client's number and email aren't filled in for her: the share sheet takes a file or a prefilled message, not both.
-- **On the client page too** (§25.4): a client opens and shares their own receipts the same way.
+- **On the client page too** (§25.4): a client opens and shares their own receipts and invoices the same way.
+- **Nothing asks whether it was sent** (Jen, Dec 21 2026): no "Sent it?" and no To send item. Clients already have them on their page.
 - Where a device can't share files (most computers), the button is **Download PDF**.
 - iPhone only opens the share sheet straight from a tap. So the PDF is made as soon as the document is drawn, and the tap only hands it over. If the phone still refuses, the page asks for another tap.
 - File name: her business name, the kind and the number, e.g. `Sample-Studio-receipt-R-0012.pdf`.
@@ -56,8 +57,3 @@ R3, with the client page (Jen, Dec 21 2026). Nothing of this is in R1 or R2, or 
 - Tenancy: one stylist's documents can't be read by another's routes (§2.3).
 - The page and the PDF draw the same parts; Latin-1 mapping; numbering never repeats.
 - Any file copied from KennelOS (e.g. its share step) keeps a test that fails when the copies drift (`CLAUDE.md` §6).
-
-## 25.9 Open questions for Jen
-Asked one at a time; each answer goes here and in `decisions.md`.
-
-1. After Share PDF, does it ask "Sent it? Yes / Not yet" like messages (§9.1), or nothing?
