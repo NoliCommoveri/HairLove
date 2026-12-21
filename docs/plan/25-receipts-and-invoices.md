@@ -39,7 +39,7 @@ Borrowed from KennelOS's invoice and receipt (§24 of its guide; files in §24 h
 - **Checkout (S10):** after Finish, **Receipt** opens that visit's receipt, payments already chosen.
 - **Appointment (S09)** with a balance or a deposit still owed: **Invoice** opens its invoice.
 - **Client (S12):** past receipts and invoices, with **Share PDF** on each.
-- **Receipt / invoice (new screen):** the drawn document, with Share PDF (or Download PDF) and Back. Before it's drawn she can untick payments or lines to leave off.
+- **Receipt / invoice (S54):** the drawn document, with Share PDF (or Download PDF) and Back. Before it's drawn she can untick payments or lines to leave off.
 
 ## 25.7 Release
 R3, with the client page (Jen, Dec 21 2026). Nothing of this is in R1 or R2, or in the MVP prototype rounds; its screens are mocked up in the round before R3 (§19).

@@ -1,4 +1,4 @@
-# 18.3 Screen list (54 mockups)
+# 18.3 Screen list (55 mockups)
 
 Each screen fits within 1600 pt at 390 pt wide. Where a list could run longer, the screen shows the first items and **See more**. Where a screen has two states, they may be one image side by side or separate images (`S31a`, `S31b`).
 
@@ -13,7 +13,7 @@ The MVP is R1 and R2 (§19): its mockups are the Every round, R1 and R2 rows.
 | Every round | S00, S37, S38, S39 |
 | R1 | S01, S02, S06–S13, S16–S18, S25, S26, S40–S46 |
 | R2 | S03–S05, S14, S15, S23, S24, S27–S30, S34, S35 |
-| R3 | S31–S33, S47–S51 |
+| R3 | S31–S33, S47–S51, S54 |
 | R4 | S19–S22, S52, S53 |
 | Platform | S36 |
 
@@ -31,10 +31,10 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S06` **Calendar: week** · R1: 7 days, colored by location, blocks shaded. **Later:** holds dashed (R2).
 - `S07` **Calendar: day** · R1: hour grid with appointments, blocks and buffers, a "now" line, and **+**. **Later:** holds dashed with expiry, Release hold, Block this number (R2).
 - `S08` **New appointment** · R1: client picker, Preset picker, service/options/add-ons, location (only hers; no choice shown when she has one), start time, estimated length, hair source, and a conflict warning with Override (reason).
-- `S09` **Appointment** · R1: client, services, the **chemical-safety panel** (§8.4) for chemical services, prep checklist, hair to bring (with photo), notes, Start / Done, actual times, money panel sentence (§11.1); **Reschedule** (opens S08 filled in) and **Cancel** (a sheet: reason, and the cancellation policy applied: deposit forfeit, late-cancel window). **Later:** Text: running late (R2).
-- `S10` **Checkout** · R1: charges (service, hair, add-ons, discount), tip, deposit already received, balance; split payment rows (method, amount, who paid), each labeled Recorded; Finish. **Later:** expected vs. actual usage with steppers (R4).
+- `S09` **Appointment** · R1: client, services, the **chemical-safety panel** (§8.4) for chemical services, prep checklist, hair to bring (with photo), notes, Start / Done, actual times, money panel sentence (§11.1); **Reschedule** (opens S08 filled in) and **Cancel** (a sheet: reason, and the cancellation policy applied: deposit forfeit, late-cancel window). **Later:** Text: running late (R2); Invoice, for a deposit or balance still owed (R3, S54).
+- `S10` **Checkout** · R1: charges (service, hair, add-ons, discount), tip, deposit already received, balance; split payment rows (method, amount, who paid), each labeled Recorded; Finish. **Later:** Receipt after Finish (R3, S54); expected vs. actual usage with steppers (R4).
 - `S11` **Clients** · R1: search; filters (All / Overdue for touch-up / New / Balance due); rows with last visit and next appointment.
-- `S12` **Client profile** · R1: summary (visits, total spent, typical return, balance, next), family (guardians or children, with the family balance), history, Edit. **Later:** a "More ▾" menu with Text link / New link / View as client / Reset client sign-in (R3).
+- `S12` **Client profile** · R1: summary (visits, total spent, typical return, balance, next), family (guardians or children, with the family balance), history, Edit. **Later:** a "More ▾" menu with Text link / New link / View as client / Reset client sign-in (R3); receipts and invoices, each with Share PDF (R3, S54).
 - `S13` **Client hair & forms** · R1: hair profile, chemical history with dates, patch tests, allergies, dated form answers. **Later:** before/after photo timeline with consent badges (R3).
 - `S14` **To send** (Outbox) · R2: grouped items (confirmations, 48-hour reminders, aftercare, rebook nudges) with Text / Email / Share / Copy, the "Sent it? Yes / Not yet" state, and a group message stepping through clients with **Next client →** (§9.3). **Later:** links and lost-link resends (R3); renewals (Platform).
 - `S15` **Message templates** · R2: list of kinds; one template open with placeholder chips and a live sample.
@@ -61,6 +61,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S51` **Portfolio & consent** · R3: which photos and services are public, portfolio order, each image's consent status; record consent (store / public use, method, guardian for minors); withdrawn consent with the promo copies to take down (§13).
 - `S52` **Check my payments** · R4: recorded payments by method and date range, mark each or a whole period as checked (§11.6).
 - `S53` **Figure detail** · R4: the records behind any report figure, with its basis and date range (§11.4).
+- `S54` **Receipt / invoice** · R3: the document (header with her business details, number, date, client; lines; totals; payment box on an invoice), lines to leave off, Share PDF (Download PDF on a computer), Back (§25).
 
 ## Client side
 - `S27` **Public page** (`/janedoe`) · R2: hero photo, name, area, about, menu with "from" prices, policies summary, Book. **Later:** portfolio grid and Lost your link? (R3); reviews (R5).
