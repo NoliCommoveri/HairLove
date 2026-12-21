@@ -26,7 +26,7 @@ The images in `mockups/` are the **design direction** for the stylist side (Jen,
 | `S18-locations-hours` | Day rows with toggle and time selects; − / + steppers; segmented choice; list rows with edit and delete |
 
 ## Across the images
-- **Ask Jen:** the header. Two styles appear: the tall one with the portrait and tagline (S01–S08) and the short one with a back label (S09–S18).
+- **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
 - **Ask Jen:** the bottom navigation. Two sets appear: Home / Calendar / Clients / Checkout / Settings, and Home / Calendar / Clients / Book Now / More. The plan doesn't name tabs.
 - **Ask Jen:** the bell, the menu (☰) and the ⋮ in the header (not in the plan).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
