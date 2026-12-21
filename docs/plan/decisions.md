@@ -1,0 +1,18 @@
+# Decisions
+
+Jen's answers, numbered and dated, newest at the bottom. Each answer is also written into the plan file it belongs to.
+
+1. **Who uses HairLove, and how the app addresses them** (Jen, Dec 21 2026): stylists (Tiff first) and their clients. Words in the app speak to them as "you". Recorded in `CLAUDE.md`.
+2. **Prototype address** (Jen, Dec 21 2026): `/prototype/`, lowercase, as in `CLAUDE.md`. Other casings redirect to it. Changed in §2.2, §17.2 and §18.
+3. **Prototype artifact name** (Jen, Dec 21 2026): "HairLove Prototype", as in `CLAUDE.md`. Changed in §18.5.
+4. **Deploys** (Jen, Dec 21 2026): Cloudflare builds and deploys from `main` on every push, as in `CLAUDE.md`. One Worker serves the app, the prototype and the API; no GitHub Action or Cloudflare API token. Changed in §17.2 and §20.
+5. **Coding habits in `CLAUDE.md` §6** (Jen, Dec 21 2026): no CDN (vendor libraries); escape every typed value before `innerHTML`; never log tokens, codes or message bodies; run the service-worker build and its test before every commit.
+6. **App rules in `CLAUDE.md` §9** (Jen, Dec 21 2026): the seven hard rules from the plan: no invented business values; tenant isolation; owner never sees client content; address release everywhere; link alone shows no hair history, forms or private photos; no minor's photo published without guardian consent; no server texts, security email only.
+7. **Mockups per phase** (Jen, Dec 21 2026): mockups are made only for the screens the next phase needs; the rest are made just before their own phase. The screen list moved to `18-screen-list.md`, with a phase on each screen. Changed in §17.3, §18.1, §18.3 and §22 #36.
+8. **The MVP is R1 and R2** (Jen, Dec 21 2026): the first mockups and prototype rounds cover the Every round, R1 and R2 screens. Client link rounds come before R3, stock before R4, owner and invite before the platform release. Changed in §18.3 and §19.
+9. **Owner screens in R2** (Jen, Dec 21 2026): S34 and S35 are built in R2 with their R2 parts (account help incl. the reset link, usage, diagnostics, email budget) and are in the MVP mockups. Their selling parts and S36 wait for the platform release. Changed in §17.3 and §19.
+10. **No portfolio in R2** (Jen, Dec 21 2026): the R2 public page has no portfolio. Photo consent, portfolio controls (S51) and the portfolio grid come in R3. MVP mockups: 39. Changed in §6.1, §18.3 and §19.
+11. **Link texts start in R3** (Jen, Dec 21 2026): R2 sends no client links; the link and lost-link texts, and the calendar feed that belongs to the link, come in R3 with the client page. Changed in §9.2 and §19.
+12. **No calendar files until R3** (Jen, Dec 21 2026): in R2 every client gets the 48-hour reminder text from the Outbox; Add to my calendar and the feed come with the client page in R3. Changed in §9.3 and §19.
+13. **Reviews wait for R5** (Jen, Dec 21 2026): no reviews on the public page before R5; where they come from is decided when R5 is planned. Changed in §6.1, §13.2, §16 and §18.3.
+14. **Stylist usage page in the platform release** (Jen, Dec 21 2026): until then Tiff is the only stylist and `/ops` shows free-tier usage. Shown in Settings (S25) from then. Changed in §18.3, §19 and §20.
