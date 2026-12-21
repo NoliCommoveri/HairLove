@@ -1,7 +1,7 @@
 # 6. Public page and booking
 
 ## 6.1 Public page (`/<slug>`)
-Hero photo, name, area, about, menu with "from" prices, portfolio (from R3; consented photos only, §13), reviews, policies summary, **Book**, and **Lost your link?**. It also has a link-in-bio-friendly layout and an Open Graph image.
+Hero photo, name, area, about, menu with "from" prices, portfolio (from R3; consented photos only, §13), reviews (from R5, §16), policies summary, **Book**, and **Lost your link?**. It also has a link-in-bio-friendly layout and an Open Graph image.
 
 ## 6.2 Booking flow (`/<slug>/book`)
 - **Steps:** who it's for (me, my child, or several people; §3.9) → service → size and length → add-ons (with running time and price range); then hair (bringing or provided, how much, photos or links); current-hair photo slots (front, back, sides, edges); inspiration; then times, name, phone, email (optional), policies checkbox; then **Send request** → "Request sent; [stylist] will text you".

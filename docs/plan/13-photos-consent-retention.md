@@ -7,7 +7,7 @@
 - **Withdrawing public consent** removes the photo from the portfolio and page at once, and lists any promo copies she downloaded so she can take them down.
 
 ## 13.2 Portfolio controls
-She chooses which photos, services and reviews are public, and the order of portfolio images. Each image shows whether its consent is valid.
+She chooses which photos and services are public (and, from R5, which reviews), and the order of portfolio images. Each image shows whether its consent is valid.
 
 ## 13.3 Retention (defaults; open decision)
 | Class | Default |
