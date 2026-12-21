@@ -36,7 +36,8 @@ Seven kinds (Jen, Dec 21 2026):
 
 ## 26.4 Recording a payment
 - Checkout's payment rows (S10) and Record a deposit offer her methods that are on, in her order, then any she has turned off under **Other methods**, so an old way of paying can still be recorded.
-- A Transaction's `method` is the method row it was paid with (§11.1); Check my payments (§11.6) groups by it.
+- Checkout has no built-in Card (Jen, Dec 21 2026): a stylist who takes cards adds an Other named for it.
+- A Transaction's `method` is the method row it was paid with, or gift card (§11.1); Check my payments (§11.6) groups by it.
 
 ## 26.5 Data
 - **PaymentMethod:** `id`, `stylist_id`, `kind` (cash, cash_app, venmo, zelle, apple_cash, paypal, other), `label` (Other only), `handle`, `instructions`, `on`, `for_deposits`, `for_visit`, `position`. It replaces `Stylist.payment_handles` (§4).
@@ -52,5 +53,4 @@ Seven kinds (Jen, Dec 21 2026):
 ## 26.7 Open questions for Jen
 Asked one at a time; each answer goes here and in `decisions.md`.
 
-1. Does **Card** stay a method she can record at Checkout (§11.1 lists it), now that she has no card reader?
-2. Which release: her list in R1 with Checkout, or later?
+1. Which release: her list in R1 with Checkout, or later?
