@@ -78,10 +78,12 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - As shown. The tabs (Summary / Hair & Forms / History / Family) join S12 and S13 as one profile.
 
 **S16 Menu**
+- Hidden services stay, marked Hidden; archived ones are under **Archived (N)** at the bottom (Jen, Dec 21 2026).
 - Show the price once ("From Sample" on the right); the line under the name keeps the time only.
 - Drop "Consultation required for chemical services." (explanatory; consult rules are per service).
 
 **S17 Service editor**
+- **Hide** / **Show** and **Archive** / **Restore** for a saved service; Archive clears upcoming visits and waiting requests first (Jen, Dec 21 2026).
 - Size and length is a grid (each size × each length), with +minutes, +price and **+hair packs**.
 - Add the consult rule.
 - Prices in the tables are labeled "Sample".

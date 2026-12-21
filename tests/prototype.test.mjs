@@ -438,3 +438,36 @@ test('archive a client: blocked by upcoming visits; otherwise gone from Clients 
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('a service: Hide keeps it on Menu marked Hidden and out of new appointments; Archive moves it to Archived', async () => {
+  const { page, errors } = await newPage();
+  const free = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const D = state.data;
+    D.services.push({ ...JSON.parse(JSON.stringify(D.services[2])), id: 'sx', name: 'Sample Trim' });
+    return D.services.find((s) => !D.appointments.some((a) => a.service === s.id && a.status === 'confirmed' && a.day >= D.today)
+      && !D.requests.some((r) => r.status === 'requested' && r.people.some((x) => x.service === s.id)))?.id;
+  });
+  assert.ok(free);
+  await open(page, 'service', { id: free, from: 'menu' });
+  await page.click('[data-act=hide]');
+  await open(page, 'menu', { from: 'more' });
+  assert.match(await page.textContent(`[data-fb="menu.service.${free}"]`), /Hidden/);
+  await open(page, 'new-appointment', { from: 'today' });
+  assert.equal(await page.locator(`#f-service option[value=${free}]`).count(), 0);
+  await open(page, 'service', { id: free, from: 'menu' });
+  await page.click('[data-act=archive]');
+  await open(page, 'menu', { from: 'more' });
+  assert.equal(await page.locator(`[data-fb="menu.service.${free}"]`).count(), 0);
+  await page.click('[data-act=arch]');
+  await page.click(`[data-fb="menu.archived.${free}"]`);
+  await page.click('[data-act=archive]');
+  await open(page, 'menu', { from: 'more' });
+  assert.equal(await page.locator(`[data-fb="menu.service.${free}"]`).count(), 1);
+  // One with an upcoming visit asks to clear it first.
+  await open(page, 'service', { id: 's3', from: 'menu' });
+  await page.click('[data-act=archive]');
+  assert.match(await page.textContent('[data-fb=svcarch]'), /Clear these first/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
