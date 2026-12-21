@@ -67,9 +67,10 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - Keep Call / Message, the status bar, Chemical Safety, Prep Checklist, Hair to Bring, Stylist Notes, Appointment Time with Start / Done / Text: Running Late.
 
 **S11 Clients**
-- As shown.
+- As shown, plus an **Archived** filter (Jen, Dec 21 2026).
 
 **S12 Client profile**
+- **Archive** (Restore when archived): clears upcoming visits, waiting requests and a balance owed first; a parent's children are offered with ticks (Jen, Dec 21 2026).
 - Add the family balance.
 - Label money values "Sample" where they come from Tiff's prices.
 

@@ -404,3 +404,37 @@ test('delete a location: blocked while it has upcoming visits; otherwise it free
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('archive a client: blocked by upcoming visits; otherwise gone from Clients and pickers, back with Restore', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'client', { id: 'c1', from: 'clients' });
+  await page.click('[data-act=archive]');
+  await page.waitForSelector('[data-kid=c9]');
+  await page.click('[data-fb="clientarch.ok"]');
+  await page.waitForSelector('[data-fb="clientarch"] [role=alert]');
+  assert.match(await page.textContent('[data-fb="clientarch"]'), /Clear these first/);
+  await page.keyboard.press('Escape');
+  const free = await page.evaluate(async () => {
+    const { state } = await import('./js/state.js');
+    const { clientBalance } = await import('./js/model.js');
+    const D = state.data;
+    return D.clients.find((c) => !c.minor && !(c.children || []).length && clientBalance(c) <= 0
+      && !D.appointments.some((a) => a.client === c.id && a.status === 'confirmed' && a.day >= D.today)
+      && !D.requests.some((r) => r.status === 'requested' && (r.from === c.id || r.people.some((x) => x.client === c.id))))?.id;
+  });
+  assert.ok(free, 'a sample client with nothing to clear');
+  await open(page, 'client', { id: free, from: 'clients' });
+  await page.click('[data-act=archive]');
+  assert.match(await page.textContent('.toast'), /archived/);
+  await open(page, 'clients');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 0);
+  await page.click('[data-f=archived]');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 1);
+  await open(page, 'client', { id: free, from: 'clients' });
+  await page.click('[data-act=restore]');
+  await open(page, 'clients');
+  await page.click('[data-f=all]');
+  assert.equal(await page.locator(`[data-fb="clients.row.${free}"]`).count(), 1);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
