@@ -21,3 +21,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 17. **One to three locations** (Jen, Dec 21 2026): a stylist has 1 to 3 locations, each Public or Home type, in any mix. Only her own locations appear anywhere, so a stylist with no home studio never sees one. Mobile isn't a type (§22 #40). Changed in §4, §5, §7, §12, §18.3, §21, §22 and the design notes.
 18. **Short header** (Jen, Dec 21 2026): every stylist screen uses the short header with the back label (guide images S09–S18). Sign in keeps its branded top. Changed in the design notes.
 19. **Bottom navigation** (Jen, Dec 21 2026): Today / Calendar / Requests / Clients / More. Checkout opens from an appointment; More holds Menu, Locations & hours, To send and Settings. Changed in §18.3 and the design notes.
+20. **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰) in the stylist header; the ⋮ only on screens with extra actions. Changed in the design notes.

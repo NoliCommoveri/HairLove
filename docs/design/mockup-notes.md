@@ -28,7 +28,7 @@ The images in `mockups/` are the **design direction** for the stylist side (Jen,
 ## Across the images
 - **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
 - **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send and Settings; To send is also reached from Today's count. The tabs in the images are replaced.
-- **Ask Jen:** the bell, the menu (☰) and the ⋮ in the header (not in the plan).
+- **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰). The ⋮ appears only on screens with extra actions (e.g. the Client profile's More menu).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
 
 ## Per image: what the build adds or changes
