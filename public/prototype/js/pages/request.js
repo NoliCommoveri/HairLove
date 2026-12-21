@@ -8,7 +8,7 @@ import { state } from '../state.js';
 import { go, redraw } from '../main.js';
 import { shortDate, time, length, money, range } from '../fmt.js';
 import { client, service, loc, request, holdOf, requestEstimate, estimate, checks, nearestTimes, cell, formsOf, FORMS,
-  CONSULT_BUFFER, PACK_PRICE, HAIR_SOURCE } from '../model.js';
+  CONSULT_BUFFER, PACK_PRICE, HAIR_SOURCE, packText, hairLine } from '../model.js';
 import { holdLine, personLine } from './requests.js';
 import { safetyPanel } from './appointment.js';
 
@@ -24,7 +24,7 @@ function breakdown(r) {
     if (p.size || p.len) out.push([[p.size, p.len].filter(Boolean).join(' • '), gm, gp]);
     s.addons.filter((a) => p.addons.includes(a[0])).forEach((a) => out.push([a[1], a[2], a[3]]));
     if (c.status === 'new') out.push(['New client consult', CONSULT_BUFFER, 0]);
-    if (p.hair === 'stylist') out.push([`Hair (${p.packs} pack${p.packs > 1 ? 's' : ''})`, 0, p.packs * PACK_PRICE]);
+    if (p.hair === 'stylist') out.push([hairLine(p.packs), 0, p.packs * PACK_PRICE]);
     return out.map((x) => [...x, i]);
   });
   if (r.addMinutes) rows.push(['Your adjustment', r.addMinutes, 0]);
@@ -34,6 +34,12 @@ function breakdown(r) {
     <p class="est">Price range: ${money(e.price)} – ${money(e.high)} ${SAMPLE}${r.priceNote ? ` · ${esc(r.priceNote)}` : ''}</p>`;
 }
 
+// Chemical answers sent with this request show in the safety panel when nothing's on record yet.
+function withAnswers(c, sent) {
+  const f = sent.find((x) => x.client === c.id && x.template === 'chemical');
+  return !f || c.safety?.answers ? c : { ...c, safety: { ...c.safety, answers: f.answers.filter(Boolean).join(' • ') } };
+}
+
 function render(p) {
   const D = state.data;
   const r = request(p.id) || D.requests[0];
@@ -41,7 +47,10 @@ function render(p) {
   const u = v(r);
   const c = client(r.from), L = loc(r.loc), e = requestEstimate(r);
   const chemical = r.people.some((x) => service(x.service).chemical);
-  const form = r.form && D.forms.find((f) => f.id === r.form) || formsOf(c)[0];
+  // Answers sent with the request, one form per person and kind; otherwise the latest on record.
+  const sent = (r.forms || [r.form]).map((id) => D.forms.find((f) => f.id === id)).filter(Boolean);
+  const forms = sent.length ? sent : formsOf(c).slice(0, 1);
+  const chem = chemical && r.people.find((x) => service(x.service).chemical).client;
   const closed = !['requested', 'adjusted', 'consult'].includes(r.status);
   const pics = (list, label) => (list.length ? `<div class="pic-group"><b class="small">${label}</b><div class="thumbs">${list.map((src) => photo(src, label, 'ph-sq', 72)).join('')}</div></div>` : '');
   const times = r.times.map(([d, t], i) => {
@@ -52,22 +61,22 @@ function render(p) {
   const people = r.people.map((x, i) => {
     const pc = client(x.client);
     return `<div class="req-person-card" data-fb="request.person.${i}">${face(pc, 48)}<div class="kv"><b>${esc(pc.name)}${pc.minor ? ` <span class="muted small">Age ${esc(pc.age)}</span>` : ''}</b>
-      <span>${esc(personLine(x))}</span><span class="small">${icon('hair')}${esc(HAIR_SOURCE[x.hair] || 'No hair needed')}${x.packs && x.hair !== 'own' ? `, ${x.packs} pack${x.packs > 1 ? 's' : ''}` : ''}</span></div></div>`;
+      <span>${esc(personLine(x))}</span><span class="small">${icon('hair')}${esc(HAIR_SOURCE[x.hair] || 'No hair needed')}${x.packs && x.hair !== 'own' ? `, ${packText(x.packs)}` : ''}</span></div></div>`;
   }).join('');
 
   return `${header({ back: { calendar: 'Calendar', locations: 'Locations' }[p.from] || 'Requests', backTo: p.from === 'calendar' || p.from === 'locations' ? p.from : 'requests' })}<main class="page">
     <section class="card rq-top" data-fb="request.client">${face(c, 72, 'ph-sq')}
       <div class="kv"><h1>${esc(c.name)}</h1><span><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span>${c.archived ? ' <span class="badge-tag returning">Archived</span>' : ''} ${esc(c.phone)}</span>
         <span class="small">Sent ${esc(shortDate(r.sent[0]))}, ${time(r.sent[1])} · Came from: ${esc(r.cameFrom)}</span>
-        <span class="small">${holdLine(r)}</span></div>
+        <span class="small">${holdLine(r)}</span>${r.needsConsult || r.status === 'consult' ? `<span><span class="pill warn">${icon('hourglass')}Needs consult</span></span>` : ''}</div>
       <button class="btn l sm rq-prof" data-go="client" data-params='{"id":"${c.id}","from":"request","backParams":{"id":"${r.id}"}}' data-fb="request.profile">Profile${icon('next')}</button>
       <div class="rq-people" data-fb="request.people">${r.people.length > 1 ? `<b class="small">${r.people.length} people, back to back</b>` : ''}${people}<p class="small">${icon(L.kind === 'home' ? 'home' : 'pin')} ${esc(L.name)}</p></div>
       <div class="rq-pics pics" data-fb="request.photos">${pics(r.photos.current, 'Current hair')}${pics(r.photos.bring, 'Hair to bring')}${pics(r.photos.inspo, 'Inspiration')}${r.hairLink ? `<p class="small">${esc(r.hairLink)}</p>` : ''}</div></section>
     ${closed ? `<section class="card warn-card" data-fb="request.closed"><b>${r.status === 'confirmed' ? 'Confirmed' : r.status === 'declined' ? 'Declined' : esc(r.status)}</b></section>` : ''}
     ${panel('calendar', 'Requested times', `<div class="pb tight">${times}</div>`, { fb: 'request.times' })}
-    ${chemical ? safetyPanel(client(r.people.find((x) => service(x.service).chemical).client)) : ''}
-    ${form ? panel('note', 'Form answers', `<div class="pb tight">${FORMS[form.template].q.slice(0, 2).map((q, i) => `<p class="qa-line"><b>${esc(q)}</b> ${esc(form.answers[i] || '—')}</p>`).join('')}
-      <button class="link-btn qa-more" data-go="form" data-params='{"client":"${form.client}","id":"${form.id}"}' data-fb="request.form.open">All answers (${esc(FORMS[form.template].name)})</button></div>`, { fb: 'request.form' }) : ''}
+    ${chemical ? safetyPanel(withAnswers(client(chem), sent)) : ''}
+    ${forms.length ? panel('note', 'Form answers', forms.map((form, k) => `<div class="pb tight">${forms.length > 1 ? `<b>${esc(client(form.client).name.split(' ')[0])}</b>` : ''}${FORMS[form.template].q.slice(0, 2).map((q, i) => `<p class="qa-line"><b>${esc(q)}</b> ${esc(form.answers[i] || '—')}</p>`).join('')}
+      <button class="link-btn qa-more" data-go="form" data-params='{"client":"${form.client}","id":"${form.id}"}' data-fb="request.form.open${k ? `.${k}` : ''}">All answers (${esc(FORMS[form.template].name)})</button></div>`).join(''), { fb: 'request.form' }) : ''}
     ${panel('hourglass', 'Estimate', breakdown(r), { fb: 'request.estimate' })}
     <section class="sec" data-fb="request.notes"><div class="sec-h">${icon('edit')}Your notes</div>
       <textarea id="rq-note" class="input rq-note" aria-label="Your notes" data-fb="request.notes.text">${esc(u.note)}</textarea></section>
@@ -86,11 +95,11 @@ function itemsFor(x) {
   const items = [[s.name, s.price]];
   if (x.size || x.len) items.push([[x.size && `Size: ${x.size}`, x.len && `Length: ${x.len}`].filter(Boolean).join(' • '), cell(s, x.size, x.len)[1]]);
   s.addons.filter((a) => x.addons.includes(a[0])).forEach((a) => items.push([a[1], a[3]]));
-  if (x.hair === 'stylist') items.push([`Hair (${x.packs} pack${x.packs > 1 ? 's' : ''})`, x.packs * PACK_PRICE]);
+  if (x.hair === 'stylist') items.push([hairLine(x.packs), x.packs * PACK_PRICE]);
   return items;
 }
 
-function snapshot() { return JSON.stringify({ requests: state.data.requests, holds: state.data.holds, appointments: state.data.appointments, outbox: state.data.outbox }); }
+function snapshot() { return JSON.stringify({ clients: state.data.clients, requests: state.data.requests, holds: state.data.holds, appointments: state.data.appointments, outbox: state.data.outbox }); }
 function restore(s) { Object.assign(state.data, JSON.parse(s)); redraw(); }
 
 function confirm(r) {
@@ -107,12 +116,12 @@ function confirm(r) {
     const id = `a${Date.now()}${i}`;
     D.appointments.push({ id, client: x.client, loc: r.loc, day, start: t, minutes, status: 'confirmed', service: x.service, items: itemsFor(x),
       size: x.size, length: x.len, addons: x.addons, hairSource: x.hair === 'stylist' ? 'stylist' : x.hair, hairPacks: x.packs, notes: v(r).note, checklist: [], group: r.people.length > 1 ? r.id : undefined });
-    D.outbox.unshift({ id: `o${Date.now()}${i}`, kind: 'confirm', about: x.client, to: c.minor ? (c.primary || r.from) : x.client, appt: id, status: 'waiting' });
+    D.outbox.unshift({ id: `o${Date.now()}${i}`, kind: 'confirm', about: x.client, to: c.minor ? (c.primary || r.from) : c.phone ? x.client : r.from, appt: id, status: 'waiting' });
     t += minutes;
   });
   D.holds = D.holds.filter((h) => h.request !== r.id);
   r.status = 'confirmed';
-  [r.from, ...r.people.map((x) => x.client)].forEach((id) => { const c = client(id); if (c) c.archived = false; });
+  [r.from, ...r.people.map((x) => x.client)].forEach((id) => { const c = client(id); if (c) { c.archived = false; delete c.pending; } });
   r.note = v(r).note;
   toast(`Confirmed: ${shortDate(day)}, ${time(start)}. Confirmation is in To send.`, { undo: () => restore(before) });
   go('requests');

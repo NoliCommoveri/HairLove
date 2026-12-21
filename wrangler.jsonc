@@ -1,0 +1,14 @@
+// HairLove: one Cloudflare Worker serves the pages in public/ and the API (/api/, /ops).
+// Cloudflare builds and deploys it from main on every push (docs/setup.md). Plan: §2.1, §2.2.
+{
+  "name": "hairlove",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/ops", "/ops/*"]
+  },
+  // The database Jen makes in the dashboard. The Worker builds its tables by itself (worker/src/gate.js).
+  "d1_databases": [{ "binding": "DB", "database_name": "hairlove", "database_id": "d85f23ed-2e89-446f-8182-ab91fc3655fe" }]
+}

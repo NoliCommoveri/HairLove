@@ -96,8 +96,10 @@ export function toast(msg, { undo } = {}) {
 }
 
 // Photo element for a sample picture.
+// Sample pictures live in img/; one added on this device is a data: address.
+export const photoSrc = (src) => (String(src).startsWith('data:image/') ? src : `img/${src}`);
 export function photo(src, alt, cls, size) {
-  return `<img class="${cls}" src="img/${esc(src)}" alt="${esc(alt)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
+  return `<img class="${cls}" src="${esc(photoSrc(src))}" alt="${esc(alt)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
 }
 
 // A client's picture, or their initials when there's none.

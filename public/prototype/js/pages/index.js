@@ -27,6 +27,17 @@ import { settings } from './settings.js';
 import { payMethods } from './pay-methods.js';
 import { updating, needsUpdate } from './updating.js';
 import { notSent } from './not-sent.js';
+import { myPage } from './my-page.js';
+import { publicPage } from './public.js';
+import { book } from './book.js';
+import { bookHair } from './book-hair.js';
+import { bookWhen } from './book-when.js';
+
+import { owner } from './owner.js';
+import { ownerStylist } from './owner-stylist.js';
+import { questions } from './questions.js';
+import { phoneCheck } from './phone-check.js';
+import { myComments } from './my-comments.js';
 
 export const PAGES = {
   'you-are': youAre,
@@ -61,6 +72,16 @@ export const PAGES = {
   templates,
   print: printPick,
   'print-edit': printEdit,
+  'my-page': myPage,
+  public: publicPage,
+  book,
+  'book-hair': bookHair,
+  'book-when': bookWhen,
+  owner,
+  'owner-stylist': ownerStylist,
+  questions,
+  'phone-check': phoneCheck,
+  'my-comments': myComments,
   more,
   'not-built': notBuilt,
 };

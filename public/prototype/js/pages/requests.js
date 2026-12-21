@@ -46,7 +46,7 @@ function card(r) {
     <div class="req-main">
       <h2>${esc(c.name)}${fam ? ' <span class="muted small">for</span>' : ''}</h2>
       ${fam ? r.people.map((p) => `<p class="req-person"><b>${esc(client(p.client).name)}</b><i>${esc(personLine(p))}</i></p>`).join('') : `<p class="req-svc"><i>${esc(personLine(r.people[0]))}</i></p>`}
-      ${STATUS[r.status] ? `<span class="pill warn">${icon('hourglass')}${STATUS[r.status]}</span>` : ''}
+      ${STATUS[r.status] || r.needsConsult ? `<span class="pill warn">${icon('hourglass')}${STATUS[r.status] || STATUS.consult}</span>` : ''}
       <div class="req-lines">
         ${r.times.map(([d, t]) => `<span>${icon('calendar')}${esc(shortDate(d))}, ${time(t)}</span>`).join('')}
         <span>${icon('hourglass')}About ${length(e.minutes)} · ${money(e.price)} – ${money(e.high)} ${SAMPLE}</span>

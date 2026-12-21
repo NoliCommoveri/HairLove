@@ -30,7 +30,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 
 ## Across the images
 - **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
-- **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send, Message templates, Print studio and Settings, in that order (Jen, Dec 21 2026); To send is also reached from Today's count, and Time vs. menu from a button on Menu. Screens also have doors where the work happens (Jen, Dec 21 2026): To send → Message templates; Menu and Service editor → Time vs. menu; Settings → Print studio and Payment methods; Message templates → Payment methods. The tabs in the images are replaced.
+- **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send, Message templates, My page, Print studio and Settings, in that order (Jen, Dec 21 2026); To send is also reached from Today's count, and Time vs. menu from a button on Menu. Screens also have doors where the work happens (Jen, Dec 21 2026): To send → Message templates; Menu and Service editor → Time vs. menu; Settings → Print studio and Payment methods; Message templates → Payment methods. The tabs in the images are replaced.
 - **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰). The ⋮ appears only on screens with extra actions (e.g. the Client profile's More menu).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
 
@@ -85,7 +85,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 **S17 Service editor**
 - Saving a change that no longer fits upcoming visits or waiting requests lists them with **Save anyway** / **Cancel**; a kept visit shows what no longer fits on its Appointment screen (Jen, Dec 21 2026).
 - **Hide** / **Show** and **Archive** / **Restore** for a saved service; Archive clears upcoming visits and waiting requests first (Jen, Dec 21 2026).
-- Size and length is a grid (each size × each length), with +minutes, +price and **+hair packs**.
+- Size and length is a grid (each size × each length), with +minutes, +price and the full number of hair **Packs** (Jen, Dec 21 2026).
 - Add the consult rule.
 - Prices in the tables are labeled "Sample".
 

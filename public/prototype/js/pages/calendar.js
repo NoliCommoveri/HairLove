@@ -102,7 +102,7 @@ function dayView(C) {
 
 function render() {
   const C = cal();
-  return `${header()}<main class="page cal">
+  return `${header()}<main class="page cal"><h1 class="vh">Calendar</h1>
     <div class="seg" role="group" aria-label="View" data-fb="calendar.view">
       <button aria-pressed="${C.view === 'week'}" data-view="week" data-fb="calendar.view.week">${icon('grid')}Week</button>
       <button aria-pressed="${C.view === 'day'}" data-view="day" data-fb="calendar.view.day">${icon('calendarDay')}Day</button></div>

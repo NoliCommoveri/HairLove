@@ -14,7 +14,7 @@ function ui() { return (state.clientsUi ||= { q: '', f: 'all' }); }
 function matches(c, u) {
   if (u.q && !c.name.toLowerCase().includes(u.q.toLowerCase()) && !c.phone.replace(/\D/g, '').includes(u.q.replace(/\D/g, '') || '§')) return false;
   if (u.f === 'archived') return !!c.archived;
-  if (c.archived) return false;
+  if (c.archived || c.pending) return false;
   if (u.f === 'overdue') return overdue(c);
   if (u.f === 'new') return c.status === 'new';
   if (u.f === 'balance') return clientBalance(c) > 0;

@@ -2,18 +2,19 @@
 
 **Conventions**
 - Ids are UUIDs. Date-only fields are `YYYY-MM-DD`. Times are stored in UTC alongside the stylist's `time_zone`.
+- **Every time and date shown or worked out is in the stylist's own time zone, read from her device** (Jen, Dec 21 2026), never UTC: the calendar, open hours, Today, booking times, holds, messages, reminders, calendar files, receipts, and the start and end of a day, week or month in reports. The device's zone is a named one (such as `America/Chicago`), so daylight saving time is handled.
 - Records are archived, not deleted, except in the client deletion flow (§3.10) and account closure (§14.5).
 - Every mutable record has `version`, `created_at` and `updated_at`, and every table has `stylist_id` (§2.3).
 
 **Business setup**
-- **Stylist:** `name`, `business_name`, `time_zone`, `bio`, `policies`, `deposit_rules`, `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
+- **Stylist:** `name`, `business_name`, `time_zone`, `hero_photo`, `bio`, `policies`, `provides_hair` (bool, off by default), `deposit_rules`, `public_slug`, `max_hours_per_day`, `max_consecutive_hours`.
 - **Location:** each stylist has **1 to 3**, in any mix of types (Jen, Dec 21 2026). `name`, `kind` (`public` / `home`), `address` (private), `public_area`, `arrival_notes`, `address_release` (`public` / `on_confirm` / `on_deposit` / `hours_before`), `release_hours_before`, `facilities` (e.g. `sink`, `dryer`), `open_hours`, `setup_minutes`, `cleanup_minutes`.
 - **AvailabilityRule:** weekday, start and end, location, effective dates.
 - **Block:** one-off or recurring (meals, breaks, personal commitments, vacation, salon closed).
 
 **Menu**
-- **Service:** `name`, `category`, `description`, `base_minutes`, `price_from`, `needs_consult` (`never` / `new_client` / `always`), `consult_form_id`, `requires_facility`, `allowed_location_ids`, `hair_needed` (none / optional / required), `prep_instructions`, `aftercare`, `rebook_after_days`, `deposit_amount`, `chemical` (bool, drives §8.4), `public`, `active`.
-- **OptionGroup / Option** (size, length…): `+minutes`, `+price`, `+hair_qty`.
+- **Service:** `name`, `category`, `description`, `base_minutes`, `price_from`, `needs_consult` (`never` / `new_client` / `always`), `consult_form_id`, `requires_facility`, `allowed_location_ids`, `hair_needed` (none / optional / required), `hair_qty` (packs, for a service with no sizes or lengths; blank = no number), `prep_instructions`, `aftercare`, `rebook_after_days`, `deposit_amount`, `chemical` (bool, drives §8.4), `public`, `active`.
+- **OptionGroup / Option** (size, length…): `+minutes`, `+price`, and `hair_qty`: the full number of packs for each size and length together, set by the stylist; blank = no number.
 - **AddOn:** `+minutes`, `+price`, optional expected usage.
 - **UsageTemplate:** expected product variants and quantities per service, option and add-on.
 - **Preset:** a saved combination (service + options + add-ons + hair source), e.g. "Medium knotless, waist, boho curls, Tiff supplies hair". It fills in the form, and everything stays editable per appointment.

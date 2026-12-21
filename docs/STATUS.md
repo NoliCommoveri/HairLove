@@ -9,7 +9,8 @@
 | Payment methods plan | Done (builds in R2) | `docs/plan/26-payment-methods.md`, decisions 38–44 |
 | Prototype part 1 (S03a) | Built, in review | `docs/log/S03a.md`, artifact link in README |
 | Prototype part 2 (S03b) | Built, checked side by side, artifact updated; in review | `docs/log/S03b.md`, `docs/log/S03b-finish.md` |
-| Prototype part 3 (S03c): public page and booking | Not started; next session | `docs/sessions/README.md` |
-| Prototype part 4 (S03d): owner, comment mode, checks | Not started | `docs/sessions/README.md` |
+| Prototype part 3 (S03c): public page, booking, My page | Built, artifact updated; in review | `docs/log/S03c.md` |
+| Prototype part 4 (S03d): owner, comment mode, phone check, questions | Built, artifact updated; in review | `docs/log/S03d.md` |
+| Worker with the feedback store and `/ops` | Built and tested; goes online with the setup steps | `docs/setup.md` |
 | Design differences for Jen | 5 open | `docs/design/questions.md` |
 | R1–R5, platform release | Not started | §19 |

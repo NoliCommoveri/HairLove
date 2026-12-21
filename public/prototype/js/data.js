@@ -4,14 +4,15 @@
 // §26 (payment methods), §6 (requests and holds), §9 (To send and templates), §2.4 (not sent).
 import { addDays, todayKey } from './fmt.js';
 
-// Size × length grid (§17 S17): each combination's +minutes, +price, +hair packs. Built from the
-// per-size and per-length steps, then kept per combination so each cell can be edited.
-function gridOf(sizes, lengths) {
+// Size × length grid (§17 S17): each combination's +minutes, +price, and its full number of hair packs
+// ('' when the service uses no hair). Built from per-size and per-length steps, then kept per combination
+// so each cell can be edited.
+function gridOf(sizes, lengths, hair) {
   const g = {};
   const S = sizes.length ? sizes : [['', 0, 0, 0]];
   const L = lengths.length ? lengths : [['', 0, 0, 0]];
   if (!sizes.length && !lengths.length) return g;
-  for (const s of S) for (const l of L) g[`${s[0]}|${l[0]}`] = [s[1] + l[1], s[2] + l[2], s[3] + l[3]];
+  for (const s of S) for (const l of L) g[`${s[0]}|${l[0]}`] = [s[1] + l[1], s[2] + l[2], hair === 'none' ? '' : 1 + s[3] + l[3]];
   return g;
 }
 
@@ -22,7 +23,9 @@ export function makeData(T = todayKey()) {
   const salonDays = [2, 3, 4, 5, 6];
   const f1 = openAt(6, salonDays), f2 = openAt(f1 + 1, salonDays), f3 = openAt(f2 + 1, salonDays);
 
-  const stylist = { name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', email: '', website: '', logo: '' };
+  const stylist = { name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', email: '', website: '', logo: '',
+    // What her public page says (decision 59): one policy per line.
+    page: { photo: 'hero.jpg', about: 'Braids, installs, silk presses and color, by appointment.', policies: 'Deposits go toward your visit.\nCancel or move at least 48 hours ahead to keep your deposit.' } };
 
   // Hours per weekday (0 = Sunday): [open, close] in minutes, or null when closed.
   const wk = (days, open, close) => [0, 1, 2, 3, 4, 5, 6].map((i) => (days.includes(i) ? [open, close] : null));
@@ -33,7 +36,7 @@ export function makeData(T = todayKey()) {
       address: '200 Sample Ave', area: 'Midtown', release: 'hours_before', releaseHours: 48 },
   ];
 
-  const svc = (o) => ({ public: true, active: true, consult: 'never', locs: ['L1', 'L2'], aftercare: '', ...o, grid: gridOf(o.sizes, o.lengths) });
+  const svc = (o) => ({ public: true, active: true, consult: 'never', locs: ['L1', 'L2'], aftercare: '', packs: '', ...o, grid: gridOf(o.sizes, o.lengths, o.hair) });
   const services = [
     svc({ id: 's1', name: 'Knotless Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 300, price: 180, deposit: 50, chemical: false, hair: 'required', rebook: 56,
       sizes: [['Large', 0, 0, 0], ['Medium', 60, 30, 1], ['Small', 120, 60, 2]],
@@ -51,14 +54,14 @@ export function makeData(T = todayKey()) {
       sizes: [], lengths: [], addons: [], prep: ['Check patch test', 'Section hair'] }),
     svc({ id: 's5', name: 'Silk Press', category: 'Cut & Style', photo: 'hair-waves.jpg', minutes: 90, price: 85, deposit: 0, chemical: false, hair: 'none', rebook: 28,
       sizes: [], lengths: [['Short', 0, 0, 0], ['Long', 20, 15, 0]], addons: [['a4', 'Deep conditioning', 15, 20]], prep: ['Shampoo', 'Detangle'] }),
-    svc({ id: 's6', name: 'Kids Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 120, price: 75, deposit: 25, chemical: false, hair: 'optional', rebook: 42,
+    svc({ id: 's6', name: 'Kids Braids', category: 'Braids', photo: 'hair-braids.jpg', minutes: 120, price: 75, deposit: 25, chemical: false, hair: 'optional', packs: 1, rebook: 42,
       sizes: [], lengths: [], addons: [['a2', 'Beads', 15, 10]], prep: ['Detangle', 'Section hair'] }),
     svc({ id: 's7', name: 'Relaxer', category: 'Color & Chemical', photo: 'hair-curls.jpg', minutes: 120, price: 110, deposit: 30, chemical: true, hair: 'none', rebook: 56, consult: 'always', locs: ['L1'],
       sizes: [], lengths: [], addons: [], prep: ['Base scalp', 'Section hair'] }),
   ];
 
   const presets = [
-    { id: 'p1', name: 'Medium knotless, waist, boho curls, I provide hair', service: 's1', size: 'Medium', length: 'Waist', addons: ['a1'], hairSource: 'stylist' },
+    { id: 'p1', name: 'Medium knotless, waist, boho curls', service: 's1', size: 'Medium', length: 'Waist', addons: ['a1'], hairSource: 'client' },
   ];
 
   const base = { email: '', contactBy: 'text', marketingOk: false, pronouns: '', birthday: '', referredBy: '', tags: [], notes: '', hair: null };
@@ -91,13 +94,13 @@ export function makeData(T = todayKey()) {
       items: [['Sew-In Install', 150], ['Length: 18 in', 15]], length: '18 in', hairSource: 'client', hairPacks: 3, hairPhoto: 'hair-curls.jpg',
       notes: '', checklist: [] },
     { id: 'a3', client: 'c9', loc: 'L1', day: T, start: 16 * 60 + 30, minutes: 135, status: 'confirmed', service: 's6',
-      items: [['Kids Braids', 75], ['Beads', 10], ['Hair (1 pack)', 12]], addons: ['a2'], hairSource: 'stylist', hairPacks: 1, hairPhoto: 'hair-braids.jpg',
+      items: [['Kids Braids', 75], ['Beads', 10]], addons: ['a2'], hairSource: 'client', hairPacks: 1, hairPhoto: 'hair-braids.jpg',
       notes: 'Beads she picked last time.', checklist: [] },
     { id: 'a4', client: 'c2', loc: 'L1', day: d(-1), start: 10 * 60, minutes: 90, status: 'done', service: 's5',
       items: [['Silk Press', 85]], hairSource: 'own', notes: '', checklist: [], actualStart: '10:05 AM', actualEnd: '11:40 AM' },
     { id: 'a5', client: 'c5', loc: 'L1', day: d(1), start: 9 * 60, minutes: 495, status: 'confirmed', service: 's1',
-      items: [['Knotless Braids', 180], ['Size: Medium • Length: Waist', 80], ['Boho curls', 30], ['Hair (3 packs)', 36]],
-      size: 'Medium', length: 'Waist', addons: ['a1'], hairSource: 'stylist', hairPacks: 3, notes: '', checklist: [] },
+      items: [['Knotless Braids', 180], ['Size: Medium • Length: Waist', 80], ['Boho curls', 30]],
+      size: 'Medium', length: 'Waist', addons: ['a1'], hairSource: 'client', hairPacks: 3, notes: '', checklist: [] },
     { id: 'a6', client: 'c7', loc: 'L2', day: d(2), start: 10 * 60 + 30, minutes: 120, status: 'confirmed', service: 's7',
       items: [['Relaxer', 110]], hairSource: 'own', notes: '', checklist: [] },
     { id: 'a7', client: 'c1', loc: 'L1', day: d(3), start: 14 * 60, minutes: 75, status: 'confirmed', service: 's3',
@@ -171,7 +174,7 @@ export function makeData(T = todayKey()) {
       photos: { current: ['hair-waves.jpg'], bring: ['hair-packs.jpg'], inspo: ['hair-braids.jpg'] }, hairLink: '',
       form: 'f5', note: '' },
     { id: 'r2', status: 'requested', from: 'c1', kind: 'returning', sent: [d(0), 7 * 60 + 40], loc: 'L1', cameFrom: 'Her page', hold: '',
-      people: [{ client: 'c9', service: 's6', size: '', len: '', addons: ['a2'], hair: 'stylist', packs: 1 }, { client: 'c10', service: 's6', size: '', len: '', addons: [], hair: 'own', packs: 0 }],
+      people: [{ client: 'c9', service: 's6', size: '', len: '', addons: ['a2'], hair: 'client', packs: 1 }, { client: 'c10', service: 's6', size: '', len: '', addons: [], hair: 'own', packs: 0 }],
       times: [[d(f1), 13 * 60], [d(f2), 13 * 60], [d(f3), 13 * 60]],
       photos: { current: ['face-kid-girl.jpg', 'face-kid-boy.jpg'], bring: [], inspo: [] }, hairLink: '', form: '', note: '' },
     { id: 'r3', status: 'requested', from: 'c7', kind: 'returning', sent: [d(0), 8 * 60 + 15], loc: 'L2', cameFrom: 'Station sign', hold: 'h2',
@@ -231,6 +234,7 @@ export function makeData(T = todayKey()) {
 
   const settings = {
     lockAfter: '30 min',
+    providesHair: false, // Tiff only takes hair the client brings (decision 66)
     passkeys: [
       { id: 'k1', name: "Tiff's iPhone", made: d(-40), used: d(0) },
       { id: 'k2', name: "Tiff's iPad", made: d(-12), used: d(-3) },
@@ -246,6 +250,18 @@ export function makeData(T = todayKey()) {
     sheet: { template: 'sheet', style: 'photo', bg: '#4b1a72', ink: '#ffffff', photo: 'hair-braids.jpg', title: 'Hair by Tiff', line: 'Braids · Installs · Silk Press', handle: '@hairbytiff', phone: true, code: 'H9C5', source: 'Print-at-home cards', back: false },
   };
 
-  return { today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
+  // The owner's view (S34, S35): account-level counts only, never a stylist's clients or money (§14.3).
+  const kinds = [['Verify an email', 6, 0], ['Recovery code', 2, 1], ['Security alert', 4, 0], ['Client email check', 7, 2], ['Client’s lost link', 4, 0]];
+  const sentBefore = [18, 22, 9, 14, 31, 27, 12, 16, 20, 35, 41, 19, 11, 24, 28, 33, 17, 13, 21, 26, 38, 44, 15, 10, 19, 29, 34, 18, 12];
+  const owner = {
+    email: { cap: 80, warn: 60, clientCap: 40, kinds, days: [...sentBefore, kinds.reduce((t, k) => t + k[1], 0)] },
+    stylists: [
+      { id: 'st1', me: true, name: 'Tiff', business: 'Hair by Tiff', phone: '(555) 010-0100', slug: 'tiff', status: 'active', photos: 214, requests: 31, emails: 5, version: '0.1', synced: 'Today, 9:12 AM', failed: 0, codes: [] },
+      { id: 'st2', name: 'Jordan Sample', business: 'Sample Studio One', phone: '(555) 010-0151', slug: 'jordansample', status: 'active', photos: 86, requests: 12, emails: 11, version: '0.1', synced: 'Today, 8:40 AM', failed: 2, codes: ['PHOTO_TOO_BIG', 'OFFLINE'] },
+      { id: 'st3', name: 'Casey Sample', business: 'Sample Studio Two', phone: '(555) 010-0152', slug: 'caseysample', status: 'paused', photos: 40, requests: 0, emails: 0, version: '0.0', synced: `${d(-12)}`, failed: 0, codes: [] },
+    ],
+  };
+
+  return { fullPacks: true, owner, today: T, stylist, locations, services, presets, clients, appointments, payments, payMethods, blocks, holds,
     requests, forms, outbox, templates, drafts, actuals, settings, prints, tips: {}, online: true };
 }
