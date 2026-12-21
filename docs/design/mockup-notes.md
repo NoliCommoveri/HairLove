@@ -50,7 +50,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 **S06 Calendar: week**
 - Use all 7 day columns; color appointments by location (one color per location she has), with a key.
 - Blocks are shaded, not dashed. Holds are dashed (show one).
-- **Ask Jen:** the count tiles under the grid.
+- No count tiles under the grid (Jen, Dec 21 2026); the grid takes that room.
 
 **S08 New appointment**
 - Location cards show only her locations (1 to 3); with one, it's shown as text, not a choice.

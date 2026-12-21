@@ -3,4 +3,3 @@
 From the stylist design guide (Dec 21 2026). Build notes are in `mockup-notes.md`.
 
 1. S01: keep "Need help signing in? ⓘ" and the "or" divider?
-2. S06: keep the count tiles under the week grid?
