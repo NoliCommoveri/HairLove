@@ -16,3 +16,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 12. **No calendar files until R3** (Jen, Dec 21 2026): in R2 every client gets the 48-hour reminder text from the Outbox; Add to my calendar and the feed come with the client page in R3. Changed in §9.3 and §19.
 13. **Reviews wait for R5** (Jen, Dec 21 2026): no reviews on the public page before R5; where they come from is decided when R5 is planned. Changed in §6.1, §13.2, §16 and §18.3.
 14. **Stylist usage page in the platform release** (Jen, Dec 21 2026): until then Tiff is the only stylist and `/ops` shows free-tier usage. Shown in Settings (S25) from then. Changed in §18.3, §19 and §20.
+15. **Mockups show placement, not data** (Jen, Dec 21 2026): mockups show where and how things are displayed; their sample values aren't the prototype's data. Mockups aren't regenerated for misses: the build adds what the plan lists, per `docs/design/mockup-notes.md`. Changed in §18.4.

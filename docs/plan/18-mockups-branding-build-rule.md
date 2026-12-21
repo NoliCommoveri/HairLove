@@ -35,6 +35,7 @@ The screens, with the phase each belongs to, are in `18-screen-list.md`.
 - Where an image can't be read (blurry text, an unclear state), where two mockups disagree, or where a mockup conflicts with this plan (e.g. an address shown before release, ChairSide branding), **ask Jen** and note it in `docs/design/questions.md`. Never decide alone.
 - **Height rule:** at 390 px wide, every screen and state is at most 1600 px of scrolling, measured at the default text size. With enlarged text a screen may grow taller, but nothing may be clipped or hidden (§18.6). A Playwright test measures `document.scrollingElement.scrollHeight` on every screen and fails above 1600. If matching a mockup exactly would go over, that's a question for Jen, not a reason to trim.
 - **Side-by-side check:** a script screenshots each screen at 390 px (2×) and places it next to its mockup in `docs/design/mockups/compare/`. Every visible difference is fixed or listed in `docs/design/questions.md`.
+- **Mockups show placement, not data** (Jen, Dec 21 2026): their names, dates and amounts aren't the prototype's sample data. What a mockup misses from the plan is added in the build, per `docs/design/mockup-notes.md`; mockups aren't regenerated for it.
 - Interactions the images can't show (taps, sheets, transitions) follow this plan.
 
 ## 18.5 The review artifact
