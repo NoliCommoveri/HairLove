@@ -30,3 +30,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 26. **Prototype pictures are cut from the guide images** (Jen, Dec 21 2026): the Sign in portrait, client portraits, hair, hair-pack and service photos are crops of the twelve guide images. Changed in §18.5 and the design notes.
 27. **Readable text size** (Jen, Dec 21 2026): the prototype keeps 15–19 px text rather than the guide images' ~11 px, so screens can run longer than the images. Changed in the design notes.
 28. **Icons in the appointment form's fields** (Jen, Dec 21 2026): the date, time, Service and Hair Source fields carry their icon on the left, as in the S08 guide image. Changed in the design notes.
+29. **Artifact link in CLAUDE.md** (Jen, Dec 21 2026): the "HairLove Prototype" artifact's address is in CLAUDE.md §4 as well as README.
