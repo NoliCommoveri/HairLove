@@ -24,7 +24,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 
 ## Stylist app
 - `S01` **Sign in** · R1: HairLove logo, Sign in with Face ID, Use my recovery sheet; the locked state (Unlock with Face ID, §3.2). **Later:** Email me a code (R2).
-- `S02` **Today** · R1: date; today's appointments by location (time, client, service, hair source, deposit status); Not sent count (§2.4); bottom navigation. **Later:** requests waiting (count), To send (count), Running late (R2); low stock (R4).
+- `S02` **Today** · R1: date; today's appointments by location (time, client, service, hair source, deposit status); Not sent count (§2.4); bottom navigation (Today / Calendar / Requests / Clients / More). **Later:** requests waiting (count), To send (count), Running late (R2); low stock (R4).
 - `S03` **Requests** · R2: pending request cards (client, new or returning, service + size/length, estimate, requested times, "came from", photo thumbnails, hold expiry or "Not held"). A family request shows each person. **Later:** reschedule and cancel requests from client links, and deletion requests (R3).
 - `S04` **Request detail** · R2: client photos (current hair, hair to bring, inspiration); hair source and amount; form answers; the chemical-safety panel when relevant; estimate breakdown (base + options + add-ons + buffers); price range; her notes; Confirm / Adjust time / Adjust price / Needs consult / Decline.
 - `S05` **Adjust time** (sheet) · R2: minutes stepper, new end time, and the "doesn't fit anymore" state with the nearest 3 times that do.
