@@ -44,6 +44,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - Texting clients their link (the link and lost-link templates); Add to my calendar (`.ics` files) and the calendar feed (Subscribe), which live on the client page.
 - Lost-link recovery and client email verification; contact changes through the stylist.
 - History, receipts, aftercare, Book again.
+- Receipts and invoices (§25): made from Checkout, the Appointment and the client profile, shared as a PDF; receipts on the client page.
 - Photo consent, portfolio controls and the portfolio on the public page; the retention sweeps; deletion requests.
 - → *Clients manage their own visits, and parents manage their children's.*
 
