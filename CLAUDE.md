@@ -92,4 +92,10 @@ Each doc has one job (the table is in `docs/START.md`). Docs describe how things
 <!-- App-specific hard rules only: privacy rules, who may see what, content rules,
      rules shared with another of Jen's apps. One short bullet each, stamped (Jen, date). -->
 
-- {{rule}} (Jen, {{date}})
+- **Never invent Tiff's business values** (menu, times, prices, hair amounts, deposits, policies). Use samples labeled "Sample". (Jen, Dec 21 2026)
+- **No stylist can reach another stylist's data**, on any route, photos included. (Jen, Dec 21 2026)
+- **The owner never sees a stylist's clients, appointments, photos, forms or money.** No "log in as". (Jen, Dec 21 2026)
+- **A home-studio address shows only once its release rule allows**, everywhere: pages, messages, calendar files and feeds. (Jen, Dec 21 2026)
+- **A client link alone never shows hair history, form answers or private photos.** (Jen, Dec 21 2026)
+- **A minor's photo is never published without a guardian's consent.** (Jen, Dec 21 2026)
+- **The server sends no texts.** The only email it sends is security email. (Jen, Dec 21 2026)

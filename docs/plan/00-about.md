@@ -14,5 +14,6 @@ Rules for sessions working from it:
 ## People and terms
 - **Jen**: developer and owner of this plan. She reviews each prototype build before Tiff sees it.
 - **Tiff**: a stylist and HairLove's first user. She is also the **platform owner** (role `owner`) who sells access to other stylists.
+- **Owner**: in `CLAUDE.md`, Jen as owner of the repo and the app. In the plan, the `owner` role is the platform owner in the app (Tiff, and Jen if she holds a second owner account).
 - **Stylist**: anyone with a HairLove stylist account, Tiff included.
 - **Client**: a stylist's client. Someone who sees two stylists is two separate client records; nothing is shared across stylists.
