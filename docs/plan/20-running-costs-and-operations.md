@@ -13,7 +13,7 @@ Check current pricing at build time; these are expectations, not quotes.
 | Prototype | served by the app's Worker, plus D1, free tier | |
 
 - **Tiff pays hosting for every stylist she sells to.** Per-stylist usage and quotas show in the Owner section, so one heavy user can't run up her bill. Price access to cover it.
-- A usage page in the stylist app (photos stored, requests this month), with a warning near free-tier limits.
+- From the platform release, a usage page in the stylist app (photos stored, requests this month), with a warning near free-tier limits.
 - **Backups:** a nightly D1 export plus an R2 manifest. A restore drill (§20.2) is part of R1's done list and is repeated each release.
 - A push that couldn't be delivered shows as a banner in the app. Unsent Outbox items show on Today.
 - Operational logs contain no tokens, codes, message bodies or contact details.

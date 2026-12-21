@@ -63,7 +63,7 @@ After Tiff has used R1–R4 for a meaningful period (Jen sets the length), revie
 Decide what changes, and whether and when the platform release starts.
 
 **Platform release: selling to other stylists** (§1.5)
-- Invites, access grants, renewals, access income, grace and paused (§14.2–14.4); quota enforcement.
+- Invites, access grants, renewals, access income, grace and paused (§14.2–14.4); quota enforcement; the stylist's own usage page (§20).
 - The support policy (§14.8) and the shutdown procedure (§14.9).
 - The selling parts of S34 and S35, and S36, in the prototype first.
 - Optionally, comment mode in the real app behind a beta setting.

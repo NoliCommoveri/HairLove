@@ -15,3 +15,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 11. **Link texts start in R3** (Jen, Dec 21 2026): R2 sends no client links; the link and lost-link texts, and the calendar feed that belongs to the link, come in R3 with the client page. Changed in §9.2 and §19.
 12. **No calendar files until R3** (Jen, Dec 21 2026): in R2 every client gets the 48-hour reminder text from the Outbox; Add to my calendar and the feed come with the client page in R3. Changed in §9.3 and §19.
 13. **Reviews wait for R5** (Jen, Dec 21 2026): no reviews on the public page before R5; where they come from is decided when R5 is planned. Changed in §6.1, §13.2, §16 and §18.3.
+14. **Stylist usage page in the platform release** (Jen, Dec 21 2026): until then Tiff is the only stylist and `/ops` shows free-tier usage. Shown in Settings (S25) from then. Changed in §18.3, §19 and §20.
