@@ -44,7 +44,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S19` **Inventory** · R4: stock by location (Home / Salon tabs), low-stock badges, product state, Shopping list with supplier links.
 - `S20` **Receive a purchase** · R4: receipt photo, vendor, variant lines (color, length, pack) and quantities, total, "adds stock + one expense".
 - `S21` **Money** · R4: month picker; **Cash** (received, paid, held deposits, outstanding) clearly separated from **Operational** (earned, profit by location with chair rent, by service with consumed product cost and $/hour, tips); tax set-aside labeled as an estimate; Check my payments; Export CSV. Every figure carries its basis and date range, with missing-data notes.
-- `S22` **Expenses** · R4: list by category, recurring chair rent, + Expense with receipt photo.
+- `S22` **Expenses** · R4: list by category, recurring chair rent, + Expense with receipt photo, mileage trips (optional).
 - `S23` **Print studio: pick** · R2: template thumbnails (station sign, table tent, business card, print-at-home sheet) in her branding.
 - `S24` **Print studio: edit** · R2: live preview with trim, bleed and safe-area lines; fields, colors, photo; short-link source; Check the QR; Download PDF; Share.
 - `S25` **Settings** · R1: sign-in (passkey list, recovery sheet, Test it), Lock HairLove after, Export my data, Add to Home Screen card, business details. **Later:** My HairLove access (Platform).
