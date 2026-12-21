@@ -175,7 +175,8 @@ main.page.form { gap: 8px; }
 .form .sec { padding: 8px 12px 10px; gap: 6px; }
 .form .sec-h { font-size: 19px; }
 .form .sec-h .n { width: 26px; height: 26px; font-size: 15px; }
-.form .choice { min-height: 44px; white-space: nowrap; padding: 6px 8px; gap: 6px; }
+.form .choice { min-height: 44px; padding: 6px 8px; gap: 6px; }
+@media (max-width: 379px) { .form .choices { grid-template-columns: minmax(0, 1fr); } .hair-row { grid-template-columns: minmax(0, 1fr); } }
 .field textarea.notes-1 { min-height: 46px; }
 .dep-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
 .warn-card { background: var(--warn-bg); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }

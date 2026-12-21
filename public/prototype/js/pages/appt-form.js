@@ -55,13 +55,13 @@ function render(p) {
       <option value="">Choose</option>${list.map(([n, m, pr]) => `<option value="${esc(n)}" ${n === val ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : '';
   const serviceBody = `
     <label class="field box"><span>Preset</span><select id="f-preset" data-fb="form.preset"><option value="">None</option>${D.presets.map((x) => `<option value="${x.id}" ${x.id === v.preset ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
-    <label class="field box"><span>Service</span><select id="f-service" data-fb="form.service"><option value="">Choose a service</option>${D.services.map((x) => `<option value="${x.id}" ${x.id === v.service ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <label class="field box ic">${icon('scissors', 'fi')}<span>Service</span><select id="f-service" data-fb="form.service"><option value="">Choose a service</option>${D.services.map((x) => `<option value="${x.id}" ${x.id === v.service ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
     ${err(v, 'service')}
     ${s ? `<div class="grid2">${opt('Size', 'f-size', s.sizes, v.size)}${opt('Length', 'f-len', s.lengths, v.len)}</div>
       ${s.addons.length ? `<div class="field" data-fb="form.addons"><span>Add-ons</span><div class="addon-chips">${s.addons.map(([id, n, m, pr]) => `<button class="choice sm" aria-pressed="${v.addons.includes(id)}" data-addon="${id}" data-fb="form.addon.${id}">${v.addons.includes(id) ? icon('check') : icon('plus')}${esc(n)} <span class="small">+${m}m +${money(pr)}</span></button>`).join('')}</div></div>` : ''}
       <p class="est">${icon('dollar')}Price: ${money(e.price)} ${SAMPLE}</p>` : ''}`;
 
-  const hairBody = `<div class="hair-row"><label class="field"><span class="vh">Hair source</span><select id="f-hair" data-fb="form.hair">${Object.entries(HAIR_SOURCE).map(([k, w]) => `<option value="${k}" ${k === v.hair ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
+  const hairBody = `<div class="hair-row"><label class="field box ic">${icon('box', 'fi')}<span>Hair Source</span><select id="f-hair" data-fb="form.hair">${Object.entries(HAIR_SOURCE).map(([k, w]) => `<option value="${k}" ${k === v.hair ? 'selected' : ''}>${w}</option>`).join('')}</select></label>
     ${v.hair === 'client' || v.hair === 'stylist' ? `<label class="field packs"><span class="vh">Packs</span><input id="f-packs" type="number" inputmode="numeric" min="1" max="12" value="${v.packs}" aria-label="Packs" data-fb="form.packs"><span class="small muted">packs</span></label>` : ''}</div>`;
 
   const dep = v.deposit || (editing && depositRow(editing));
@@ -85,10 +85,10 @@ function render(p) {
     <div class="card title-card" data-fb="form.title"><button class="round-back" data-go="${back[1]}" data-params='${editing ? `{"id":"${editing.id}","from":"${esc(p.from || 'today')}"}` : '{}'}' data-fb="form.back" aria-label="Back">${icon('back')}</button><h1>${title}</h1></div>
     ${sec(1, 'Client', who + err(v, 'client'), 'client', c ? `<button class="btn l sm sec-btn" data-act="pick" data-fb="form.change-client">Change Client${icon('next')}</button>` : '')}
     ${sec(2, 'Date &amp; Time', `
-      <label class="field box"><span>Appointment Date</span><input id="f-day" type="date" value="${v.day}" data-fb="form.date"></label>
+      <label class="field box ic">${icon('calendar', 'fi')}<span>Appointment Date</span><input id="f-day" type="date" value="${v.day}" data-fb="form.date"></label>
       <div class="grid2">
-        <label class="field box"><span>Start Time</span><select id="f-start" data-fb="form.start">${timeOptions(v.start, 6 * 60, 21 * 60)}</select></label>
-        <label class="field box"><span>End Time</span><select id="f-end" data-fb="form.end">${timeOptions(end, v.start + STEP, 23 * 60 + 45)}</select></label></div>
+        <label class="field box ic">${icon('clock', 'fi')}<span>Start Time</span><select id="f-start" data-fb="form.start">${timeOptions(v.start, 6 * 60, 21 * 60)}</select></label>
+        <label class="field box ic">${icon('clock', 'fi')}<span>End Time</span><select id="f-end" data-fb="form.end">${timeOptions(end, v.start + STEP, 23 * 60 + 45)}</select></label></div>
       <p class="est">${icon('hourglass')}Duration: ${length(minutes)}${s ? ` · Estimate: ${length(e.minutes)}` : ''}${v.endEdited != null && s && v.endEdited !== v.start + e.minutes ? ` <button class="link-btn" data-act="use-est" data-fb="form.use-estimate">Use estimate</button>` : ''}</p>`, 'when')}
     ${sec(3, 'Location', locs, 'location')}
     ${sec(4, 'Service', serviceBody, 'service')}

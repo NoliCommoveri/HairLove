@@ -59,6 +59,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - Add: client picker (search), Preset picker, size × length options and add-ons, estimated length from the estimator (end time follows, still editable), conflict warning with Override (reason).
 - The Deposit choice shows what was recorded. Recording one opens Record a payment (S44), labeled Recorded; it isn't a toggle that marks money received.
 - The same screen, filled in, is used to edit an appointment.
+- Date, time, Service and Hair Source fields keep their icon on the left (Jen, Dec 21 2026).
 
 **S09 Appointment**
 - Add: options and add-ons beside the service, the money sentence under the amount rows (§11.1), the deposit amount in it.
