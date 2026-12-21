@@ -1,9 +1,10 @@
-# Design guide for the stylist screens
+# Design guide
 
-The images in `mockups/` are the **design direction** for the stylist side (Jen, Dec 21 2026). There isn't one per screen. They set the look: colors, fonts, header, cards, panel headers, buttons, form controls, tables, badges, lists and navigation. Every stylist screen is built in that look, with its content from the plan (`docs/plan/18-screen-list.md` and the section it points to).
+The images in `mockups/` are the **design direction** for every screen: stylist, client, owner and prototype-only (Jen, Dec 21 2026). There isn't one per screen, and no more are made. They set the look: colors, fonts, header, cards, panel headers, buttons, form controls, tables, badges, lists and navigation. Every screen is built in that look, with its content from the plan (`docs/plan/18-screen-list.md` and the section it points to).
 
 - A screen with its own image keeps that image's layout and components, plus what the plan lists that the image misses (notes below).
 - A screen without one is built from the components in these images. Pick the closest pattern; don't invent new ones.
+- The public page and the booking steps (S27–S30) use the short header too; the public page's hero photo sits under it. You are… (S00) uses the branded top from Sign in.
 - The images show **where and how** things are displayed. Their names, dates and amounts aren't the prototype's data. Business values are labeled "Sample".
 - Explanatory sentences in an image are left out (CLAUDE.md §5).
 - Items marked **Ask Jen** are in `questions.md` and wait for her answer.

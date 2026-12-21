@@ -2,7 +2,7 @@
 
 ## 18.1 Order of work
 1. This plan sets the screen list and the phase of each screen (§18.3).
-2. The stylist side follows a **design guide**: twelve images in `docs/design/mockups/` that set the look (Jen, Dec 21 2026). There isn't a mockup per screen. How the guide is used, and what each image adds or misses: `docs/design/mockup-notes.md`. Whether other screens get mockups is open (`docs/design/questions.md`).
+2. **Every screen** follows a **design guide**: twelve images in `docs/design/mockups/` that set the look (Jen, Dec 21 2026). There isn't a mockup per screen, and no more are made. How the guide is used, and what each image adds or misses: `docs/design/mockup-notes.md`.
 3. A session builds the prototype **in the guide's look**, with each screen's content from the plan (§18.4).
 4. It's published as a **claude.ai artifact** for Jen to review (§18.5). Nothing goes to Cloudflare yet.
 5. **Jen approves.** Only then is it deployed to `/prototype/`, and Tiff gets the link.
@@ -14,13 +14,6 @@ Later changes follow the same path: new or changed guide image or plan → build
 - **The stylesheet comes from the guide images** (§18.1): the first build session picks the exact colors (hex), matches the fonts to the closest free fonts (vendored), and defines buttons, forms, cards, navigation, icons, borders and image treatments from them, in one shared stylesheet with light and dark. The script wordmark is redrawn as SVG.
 - The deep plum, violet, lavender and warm ivory direction is a candidate, pending Tiff's approval (§22).
 - **The design should feel distinctive and rich,** not the plain same-in-every-app look (identical flat cards, one font, one accent color).
-- **Brief for ChatGPT, per screen image** (named by id, e.g. `S04-request-detail.png`):
-  - an iPhone portrait screen, **390 pt wide**, exported at 2× (780 px);
-  - the **whole scrolling page**, no taller than **1600 pt** (3200 px at 2×);
-  - status bar and home-indicator safe areas shown;
-  - real-looking sample text, no lorem ipsum; sample prices labeled "Sample";
-  - popups and bottom sheets as their own image over a dimmed screen.
-- Images go in `docs/design/mockups/`.
 
 ## 18.3 Screen list
 The screens, with the phase each belongs to, are in `18-screen-list.md`.

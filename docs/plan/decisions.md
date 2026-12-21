@@ -22,3 +22,4 @@ Jen's answers, numbered and dated, newest at the bottom. Each answer is also wri
 18. **Short header** (Jen, Dec 21 2026): every stylist screen uses the short header with the back label (guide images S09–S18). Sign in keeps its branded top. Changed in the design notes.
 19. **Bottom navigation** (Jen, Dec 21 2026): Today / Calendar / Requests / Clients / More. Checkout opens from an appointment; More holds Menu, Locations & hours, To send and Settings. Changed in §18.3 and the design notes.
 20. **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰) in the stylist header; the ⋮ only on screens with extra actions. Changed in the design notes.
+21. **No more mockups** (Jen, Dec 21 2026): client, owner and prototype-only screens follow the same design guide as the stylist side. The ChatGPT brief is retired. Changed in §18.1 and the design notes.
