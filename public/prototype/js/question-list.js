@@ -1,7 +1,8 @@
-// Questions for Tiff: the Tiff items from §22 in plain words, each with choices where the plan names them. Questions about
-// client sign-in and client pages (22–25, 29) are left out for now (decision 70). The id is the item's number in §22. `many` lets her pick more than one. Plan: §22, §17.3.
+// Questions for Tiff: the Tiff items from §22 in plain words, each with choices where the plan names them. The
+// id is the item's number in §22. `many` lets her pick more than one. Items 22–25 and 29, about client sign-in
+// and client pages, are left out for now (decision 70). Plan: §22, §17.3.
 export const QUESTIONS = [
-  { id: 1, q: 'What’s on your menu?', note: 'Services, sizes, lengths, time, price, packs of hair, deposit', go: ['menu', 'See the sample menu'] },
+  { id: 1, q: 'How do you set your prices?', a: ['By size and length', 'By style only', 'By the hour', 'It depends'] },
   { id: 2, q: 'How do you handle deposits, split payments and refunds?' },
   { id: 3, q: 'Which ways do you take payment?', many: true, a: ['Cash', 'Cash App', 'Venmo', 'Zelle', 'Apple Cash', 'PayPal'] },
   { id: 4, q: 'Which of these do you need from the start?', many: true, a: ['Tips', 'Refunds', 'Gift cards', 'Writing off a balance'] },

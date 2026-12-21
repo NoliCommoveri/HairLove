@@ -93,6 +93,7 @@
 **Messages**
 - Templates fill every placeholder (no `{name}` left behind).
 - `sms:` and `mailto:` links are well-formed for iOS and Android.
+- Times, "today", hold expiry, reminders and report days follow the stylist's time zone (decision 71): tested late in the evening, when it's already tomorrow in UTC, and across both daylight saving changes.
 - `.ics` has the right time zone and alarms; the feed updates on a move and drops a cancellation.
 - Nothing on the server sends texts, and nothing sends email except §10.
 

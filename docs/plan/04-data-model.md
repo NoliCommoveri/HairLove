@@ -2,6 +2,7 @@
 
 **Conventions**
 - Ids are UUIDs. Date-only fields are `YYYY-MM-DD`. Times are stored in UTC alongside the stylist's `time_zone`.
+- **Every time and date shown or worked out is in the stylist's own time zone, read from her device** (Jen, Dec 21 2026), never UTC: the calendar, open hours, Today, booking times, holds, messages, reminders, calendar files, receipts, and the start and end of a day, week or month in reports. The device's zone is a named one (such as `America/Chicago`), so daylight saving time is handled.
 - Records are archived, not deleted, except in the client deletion flow (§3.10) and account closure (§14.5).
 - Every mutable record has `version`, `created_at` and `updated_at`, and every table has `stylist_id` (§2.3).
 

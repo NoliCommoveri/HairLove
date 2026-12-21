@@ -62,3 +62,4 @@ Each item has a working default so work can continue. Defaults are not decisions
 | 38 | Which real devices and assistive features are in acceptance testing? | P0 | Tiff's iPhone plus one lower-cost Android phone; the §18.6 checks |
 | 39 | When does the pilot end and the platform release begin? | After R4 | Decided at the pilot review |
 | 40 | Is mobile (going to the client) a third location type, with travel time and fees? | Platform | No: Public and Home only |
+| 41 | When a stylist travels to another time zone, does her calendar stay in her business's zone or follow the phone? | R1 | Not set; ask Jen before the calendar is built |

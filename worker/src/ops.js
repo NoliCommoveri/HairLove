@@ -37,14 +37,19 @@ async function cookieValid(secret, value) {
 
 // ---- end of the copy ----
 
+// Times are stored in UTC and shown in the time zone of the device reading them.
+const when = (t) => (t ? `<time datetime="${esc(new Date(t).toISOString())}">${esc(new Date(t).toISOString().slice(0, 16).replace('T', ' '))} UTC</time>` : '');
+const LOCAL = "for(const t of document.querySelectorAll('time'))t.textContent=new Date(t.dateTime).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})";
+
 function page(title, body, status = 200) {
+  const nonce = crypto.randomUUID();
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(title)} · HairLove ops</title><style>
 :root{color-scheme:light dark}body{font:17px/1.45 system-ui,sans-serif;margin:0 auto;padding:20px 16px;max-width:44rem}h1{font-size:1.4rem}h2{font-size:1.1rem;margin:2rem 0 .5rem;border-bottom:1px solid #8886;padding-bottom:4px}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 8px 6px 0;vertical-align:top}button,input{font:inherit;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #8888}button{background:#4b1a72;color:#fff}button:disabled{opacity:.5}
 input{width:100%;box-sizing:border-box;margin:6px 0 12px}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}.ok{color:light-dark(#1f7a37,#86d89a)}.bad{color:light-dark(#b3243a,#f39aa7)}
-</style></head><body>${body}</body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
-    'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" } });
+</style></head><body>${body}<script nonce="${nonce}">${LOCAL}</script></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
+    'content-security-policy': `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'` } });
 }
 const login = (err) => page('Sign in', `<h1>HairLove ops</h1>${err ? `<p class="bad" role="alert">${esc(err)}</p>` : ''}<form method="post" action="/ops/login"><label>OPS_TOKEN<input type="password" name="token" autocomplete="current-password" required></label><button>Sign in</button></form>`, err ? 401 : 200);
 const yes = (v) => (v ? '<span class="ok">yes</span>' : '<span class="bad">no</span>');
@@ -53,21 +58,21 @@ async function dashboard(env, url, flash = '') {
   if (!env.DB) return page('Ops', '<h1>HairLove ops</h1><p class="bad">The database isn’t connected. Tell Claude.</p>');
   const ready = await schemaReady(env.DB), rows = await migrationStatus(env.DB);
   const pending = rows.filter((r) => r.state === 'pending').length;
-  const mig = rows.map((r) => `<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="${r.state === 'applied' ? 'ok' : 'bad'}">${esc(r.state)}</td><td>${esc((r.applied_at || '').slice(0, 16).replace('T', ' '))}</td></tr>`).join('');
+  const mig = rows.map((r) => `<tr><td>${esc(r.id)}</td><td>${esc(r.name)}</td><td class="${r.state === 'applied' ? 'ok' : 'bad'}">${esc(r.state)}</td><td>${when(r.applied_at)}</td></tr>`).join('');
   let proto = '', links = '';
   if (ready) {
     const n = await env.DB.prepare(`SELECT (SELECT COUNT(*) FROM proto_feedback WHERE kind = 'comment') AS comments, (SELECT COUNT(*) FROM proto_feedback WHERE kind = 'comment' AND status = 'open') AS open,
       (SELECT COUNT(*) FROM proto_feedback WHERE kind = 'answer') AS answers, (SELECT COUNT(*) FROM proto_feedback WHERE kind = 'check') AS checks, (SELECT COUNT(*) FROM proto_photos) AS photos,
       (SELECT COALESCE(SUM(LENGTH(jpeg)), 0) FROM proto_photos) AS bytes, (SELECT MAX(updated_at) FROM proto_feedback) AS last`).first();
     proto = `<h2>Prototype feedback</h2><table><tr><td>Comments / open</td><td>${n.comments} / ${n.open}</td></tr><tr><td>Answers</td><td>${n.answers}</td></tr><tr><td>Phone check results</td><td>${n.checks}</td></tr>
-      <tr><td>Pictures</td><td>${n.photos} of 500, ${(n.bytes / 1048576).toFixed(1)} MB of ${DB_LIMIT / 1048576} MB</td></tr><tr><td>Last one</td><td>${n.last ? `${esc(new Date(n.last).toISOString().slice(0, 16).replace('T', ' '))} UTC` : 'none yet'}</td></tr></table>`;
+      <tr><td>Pictures</td><td>${n.photos} of 500, ${(n.bytes / 1048576).toFixed(1)} MB of ${DB_LIMIT / 1048576} MB</td></tr><tr><td>Last one</td><td>${when(n.last) || 'none yet'}</td></tr></table>`;
     const link = `${url.origin}/prototype/?k=${await linkKey(env.DB)}`;
     links = `<h2>Tiff’s link</h2><p><a href="${esc(link)}">Open the prototype</a></p><p><code>${esc(link)}</code></p>
       <h2>Claude’s key</h2><details><summary>Show</summary><p><code>${esc(await claudeKey(env.DB))}</code></p></details>`;
   }
   return page('Ops', `<h1>HairLove ops</h1><form method="post" action="/ops/logout"><button>Sign out</button></form>${flash}
     <p class="${ready ? 'ok' : 'bad'}"><b>${ready ? 'Database is up to date.' : 'The database needs attention: see below.'}</b></p>${links}${proto}
-    <h2>Database updates</h2><table><tr><th>No.</th><th>Name</th><th>State</th><th>Applied (UTC)</th></tr>${mig}</table>
+    <h2>Database updates</h2><table><tr><th>No.</th><th>Name</th><th>State</th><th>Applied</th></tr>${mig}</table>
     <form method="post" action="/ops/migrate"><button ${pending ? '' : 'disabled'}>Apply pending (${pending})</button></form>
     ${rows.some((r) => r.state === 'drifted') ? '<p class="bad">An update no longer matches what was applied. Tell Claude.</p>' : ''}${rows.some((r) => r.state === 'orphaned') ? '<p class="bad">An update was applied that this version doesn’t include. Tell Claude.</p>' : ''}
     <h2>Set up</h2><table><tr><td>Database connected</td><td>${yes(true)}</td></tr><tr><td>OPS_TOKEN set</td><td>${yes(env.OPS_TOKEN)}</td></tr></table>`);

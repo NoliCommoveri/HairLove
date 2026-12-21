@@ -17,7 +17,6 @@ function render(p) {
     <p class="muted" id="q-count">${n} of ${QUESTIONS.length} answered</p>
     <div class="q-bar" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="${QUESTIONS.length}" aria-valuenow="${n}"><span style="width:${(n / QUESTIONS.length) * 100}%"></span></div>
     <section class="card q-card" data-fb="questions.q${q.id}"><p class="muted">${p.at + 1} of ${QUESTIONS.length}</p><h2 id="q-h">${esc(q.q)}</h2>${q.note ? `<p>${esc(q.note)}</p>` : ''}
-      ${q.go ? `<button class="btn l sm" data-go="${q.go[0]}" data-params='{"from":"more"}' data-fb="questions.q${q.id}.go">${icon('eye')}${esc(q.go[1])}</button>` : ''}
       ${q.a ? `<div class="bk-stack" role="group" aria-labelledby="q-h">${q.a.map((w, i) => `<button class="choice" id="q-a${i}" aria-pressed="${(a.picks || []).includes(w)}" data-pick="${i}" data-fb="questions.q${q.id}.a${i}">${(a.picks || []).includes(w) ? icon('checkCircle') : ''}${esc(w)}</button>`).join('')}</div>` : ''}
       <label class="field"><span>${q.a ? 'Anything else <span class="muted small">(Optional)</span>' : 'Your answer'}</span><textarea id="q-text" maxlength="1500" data-fb="questions.q${q.id}.text">${esc(a.text || '')}</textarea></label></section>
     <div class="btn-row"><button class="btn o" data-by="-1" ${p.at ? '' : 'disabled'} data-fb="questions.back">${icon('back')}Back</button>

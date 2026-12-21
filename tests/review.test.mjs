@@ -109,7 +109,7 @@ test('questions: answers are kept while she goes, sent, and still there after a 
   assert.equal(a[0].text, 'Which ways do you take payment?\nApple Cash\nCash App\nZelle too, for deposits');
   await page.reload();
   await open(page, 'questions');
-  assert.match(await page.textContent('#q-h'), /menu/, 'opens on the first one not answered');
+  assert.match(await page.textContent('#q-h'), /set your prices/, 'opens on the first one not answered');
   assert.equal(new Set(QUESTIONS.map((q) => q.id)).size, 25);
   assert.deepEqual(errors, []);
   await done();
@@ -221,4 +221,21 @@ test('owner: statuses, email budget, reset link, phone, and suspend with its way
   assert.equal(await page.locator('[data-fb="more.owner"]').count(), 0, 'Owner shows only for the owner');
   assert.deepEqual(errors, []);
   await done();
+});
+
+test('times follow the device, not UTC: late evening is still today, and /ops shows local time', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'America/Chicago', locale: 'en-US' }), page = await ctx.newPage(), errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.clock.setFixedTime(new Date('2027-01-06T04:30:00Z')); // 10:30 PM on Jan 5 in Chicago
+  await page.goto(`${S.url}/prototype/`);
+  assert.deepEqual(await page.evaluate(async () => { const f = await import('./js/fmt.js'); return [f.todayKey(), f.time(f.nowMinutes()), (await import('./js/state.js')).state.data.today]; }), ['2027-01-05', '10:30 PM', '2027-01-05']);
+  await S.env.DB.prepare("UPDATE _migrations SET applied_at = '2027-01-06T04:30:00.000Z'").run();
+  await page.goto(`${S.url}/ops`);
+  await page.fill('[name=token]', S.env.OPS_TOKEN);
+  await page.click('button');
+  await page.waitForSelector('time');
+  assert.match(await page.locator('time').last().textContent(), /Jan 5, 2027, 10:30\sPM/);
+  assert.doesNotMatch(await page.textContent('body > table >> nth=-2'), /UTC/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
 });
