@@ -1,11 +1,16 @@
 # Code map
 
-No code yet. Planned layout, from `CLAUDE.md` and the plan:
-
 | Path | What |
 |---|---|
-| `public/` | The static PWA (stylist app, public pages, client page); one file per page in `public/js/pages/` |
-| `public/prototype/` | The clickable prototype (§17) |
-| `worker/src/` | The Cloudflare Worker; database changes in `worker/src/migrations/` |
-| `tools/` | Scripts Claude runs (service-worker build, side-by-side check) |
-| `tests/` | `node --test` and Playwright tests |
+| `public/prototype/index.html` | The prototype's page; loads the three stylesheets and `js/main.js` |
+| `public/prototype/css/` | `base.css` fonts and colors (light and dark), `ui.css` shared components, `screens.css` per-screen layout |
+| `public/prototype/fonts/`, `img/` | Vendored fonts (Crimson Pro, Lato); sample pictures cut from the guide images |
+| `public/prototype/js/main.js` | Router (`#name`), redraw that keeps scroll and focus, the You are… button |
+| `public/prototype/js/state.js`, `data.js`, `model.js` | Saved state (`proto:` keys), sample data built around today, balances, estimate and calendar checks |
+| `public/prototype/js/ui.js`, `icons.js`, `brand.js`, `fmt.js` | Helpers (esc, header, nav, panels, sheets, toasts), Lucide icons, the SVG wordmark, date and money formats |
+| `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address |
+| `tests/prototype.test.mjs` | Every screen at six phone widths, height rule, data-fb ids, flows, escaping (`node --test`) |
+| `tests/helpers/` | Local server for the prototype and the Playwright loader |
+| `tools/side-by-side.cjs` | Guide image next to the prototype screen, into `docs/design/mockups/compare/` (not committed) |
+
+Planned: `public/` (the app), `worker/src/` (the Worker; migrations in `worker/src/migrations/`).
