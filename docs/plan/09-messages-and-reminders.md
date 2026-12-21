@@ -9,7 +9,7 @@
 - Clients see her real number, replies come to her, and there's no provider, cost or carrier registration. A separate business number would be a phone-plan choice, not an app feature.
 
 ## 9.2 Templates (she can edit the wording)
-- **Client messages:** link (welcome + their link), confirmation (date, time, estimated length, location, prep, what to bring, deposit instructions), "photos of your hair, please", 48-hour prep reminder, running late, rescheduled, cancelled, aftercare, rebook nudge, "a slot opened" (cancellation list), deposit received, lost-link resend.
+- **Client messages:** link (welcome + their link; from R3), confirmation (date, time, estimated length, location, prep, what to bring, deposit instructions), "photos of your hair, please", 48-hour prep reminder, running late, rescheduled, cancelled, aftercare, rebook nudge, "a slot opened" (cancellation list), deposit received, lost-link resend (from R3).
 - **Owner messages:** invite, renewal reminder, reset link.
 - **Placeholders:** `{first_name}` (the recipient), `{for_name}` (who the appointment is for; differs from the recipient when a guardian gets a message about a child), `{date}`, `{time}`, `{length}`, `{location}` (follows §7), `{link}`, `{deposit}`, `{prep}`, `{hair_needed}`.
 - A filled-in sample is shown before anything goes out.

@@ -31,7 +31,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - Holds under §6.4, with its abuse and concurrency tests passing.
 - The request inbox (confirm / adjust / consult / decline) with web push.
 - The address release rule across every channel (§7).
-- Share-button messages, Outbox and templates (§9); `.ics` files and the calendar feed.
+- Share-button messages, Outbox and templates (§9), except the link and lost-link texts, which start in R3; `.ics` files.
 - The QR and print studio (§15) for her own use.
 - The early parts of the Owner section (§14.1): account help, usage, diagnostics, email panel. Security email (§10) for stylist recovery and alerts.
 - → *New clients request appointments online.*
@@ -41,6 +41,7 @@ Each release is usable on its own. Tiff's own use comes first. Selling to other 
 - `/c/<token>` with the §3.5 access levels and family view; client passkeys.
 - Rotate client link; Reset client sign-in; View as client.
 - Reschedule and cancel requests from links (§6.5).
+- Texting clients their link (the link and lost-link templates); the calendar feed (Subscribe), which belongs to the link.
 - Lost-link recovery and client email verification; contact changes through the stylist.
 - History, receipts, aftercare, Book again.
 - Photo consent, portfolio controls and the portfolio on the public page; the retention sweeps; deletion requests.
