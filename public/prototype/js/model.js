@@ -1,7 +1,9 @@
 // Lookups and rules on the sample data: balances from the ledger, the time estimate, and the
-// calendar checks for a new or moved appointment. Plan: §5.1 (estimate), §5.4 (checks), §11.1 (balance).
+// calendar checks for a new or moved appointment, and Checkout's payment methods.
+// Plan: §5.1 (estimate), §5.4 (checks), §11.1 (balance), §26.4 (methods).
 import { state } from './state.js';
 import { money, monDay, time, length } from './fmt.js';
+import { esc } from './ui.js';
 
 const D = () => state.data;
 export const client = (id) => D().clients.find((c) => c.id === id);
@@ -91,6 +93,19 @@ export function checks({ day, start, minutes, locId, ignoreId }) {
 export function runningLate(a, todayKey, nowMin) {
   return a.day === todayKey && a.status === 'confirmed' && !a.actualStart && nowMin > a.start + 10;
 }
+
+// Checkout's method choices (§26.4): her methods that are on, in her order, then gift card;
+// her methods that are off under "Other methods", so an old way of paying can still be recorded.
+// `keep` adds a method a row already has (a voided row re-entered) if it's no longer listed.
+export function methodOptions(selected = '', keep = '') {
+  const list = D().payMethods || [];
+  const on = [...list.filter((m) => m.on).map((m) => m.label), 'Gift card'];
+  const off = list.filter((m) => !m.on).map((m) => m.label);
+  if (keep && !on.includes(keep) && !off.includes(keep)) off.push(keep);
+  const opt = (m) => `<option ${m === selected ? 'selected' : ''}>${esc(m)}</option>`;
+  return on.map(opt).join('') + (off.length ? `<optgroup label="Other methods">${off.map(opt).join('')}</optgroup>` : '');
+}
+export const firstMethod = () => (D().payMethods || []).find((m) => m.on)?.label || 'Gift card';
 
 export const HAIR_SOURCE = { own: "Client's own hair", client: 'Client bringing hair', stylist: 'I provide it', none: 'No hair needed' };
 export const HAIR_SHORT = { own: 'Natural', client: 'Bringing', stylist: 'Provided', none: 'None' };

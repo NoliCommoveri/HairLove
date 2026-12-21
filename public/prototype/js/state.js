@@ -21,6 +21,8 @@ export const state = fresh
   ? { hat: saved?.hat || 'stylist', signedIn: false, data: makeData(), params: {} }
   : saved;
 state.params ||= {};
+// A browser saved before payment methods were added gets the sample list.
+state.data.payMethods ||= makeData().payMethods;
 
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }

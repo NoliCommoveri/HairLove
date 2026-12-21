@@ -1,12 +1,12 @@
 // S10 Checkout, opened from an appointment: charges (service, options, add-ons, hair, discount), tip,
 // the deposit already recorded, split payment rows (method, amount, who paid), the balance, and Finish.
-// Payments saved here read "Recorded". Plan: §18.3 S10, §11.1, docs/design/mockup-notes.md.
+// Payments saved here read "Recorded". Plan: §18.3 S10, §11.1, §26.4 (her methods), docs/design/mockup-notes.md.
 import { header, nav, icon, esc, panel, toast, SAMPLE } from '../ui.js';
 import { state, save } from '../state.js';
 import { go, redraw } from '../main.js';
 import { money, monDay } from '../fmt.js';
-import { client, appt, charges, depositRow, paymentsFor, tipOf } from '../model.js';
-import { METHODS, payerOptions, TYPE_WORD } from './payment-sheet.js';
+import { client, appt, charges, depositRow, paymentsFor, tipOf, methodOptions, firstMethod } from '../model.js';
+import { payerOptions, TYPE_WORD } from './payment-sheet.js';
 
 const num = (s) => { const n = Number(String(s ?? '').replace(/[$,\s]/g, '')); return Number.isFinite(n) && n > 0 ? n : 0; };
 
@@ -25,7 +25,7 @@ function render(p) {
   const payers = payerOptions(c);
   if (!p.co) {
     const t0 = totals(a, { discount: 0, tip: 0, rows: [] });
-    p.co = { discount: '', tip: '', rows: [{ method: 'Cash App', amount: t0.bal > 0 ? String(t0.bal) : '', paidBy: payers[payers.length - 1].id }] };
+    p.co = { discount: '', tip: '', rows: [{ method: firstMethod(), amount: t0.bal > 0 ? String(t0.bal) : '', paidBy: payers[payers.length - 1].id }] };
   }
   const co = p.co;
   const t = totals(a, co);
@@ -43,7 +43,7 @@ function render(p) {
       <span class="small muted">Recorded by you · ${monDay(x.day)} · ${esc(client(x.paidBy)?.name || '')}</span></div><span class="pill">${icon('check')}Recorded</span></div>`).join('');
   const newRows = co.rows.map((r, i) => `<div class="pay-edit card" data-fb="checkout.payment.${i}">
       <div class="grid2">
-        <label class="field"><span>Method</span><select id="co-m-${i}" data-row="${i}" data-k="method" data-fb="checkout.payment.${i}.method">${METHODS.map((m) => `<option ${m === r.method ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label class="field"><span>Method</span><select id="co-m-${i}" data-row="${i}" data-k="method" data-fb="checkout.payment.${i}.method">${methodOptions(r.method, r.method)}</select></label>
         <label class="field"><span>Amount</span><input id="co-a-${i}" inputmode="decimal" data-row="${i}" data-k="amount" value="${esc(r.amount)}" data-fb="checkout.payment.${i}.amount"></label></div>
       <div class="pay-who">
         <label class="field"><span>Who paid</span><select id="co-w-${i}" data-row="${i}" data-k="paidBy" data-fb="checkout.payment.${i}.who">${payers.map((x) => `<option value="${x.id}" ${x.id === r.paidBy ? 'selected' : ''}>${esc(x.name)}${x.id === c.id ? '' : ' (guardian)'}</option>`).join('')}</select></label>
