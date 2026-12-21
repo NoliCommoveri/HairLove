@@ -73,7 +73,7 @@ function render() {
   return `${header()}<main class="page">
     <div class="card req-title" data-fb="requests.title">${icon('calendar', 'big')}<h1>Booking Requests</h1><span class="pill">${pending} pending</span></div>
     <div class="req-tools"><label class="search" data-fb="requests.search">${icon('search')}<span class="vh">Search requests</span><input id="rq-q" type="search" placeholder="Search requests" value="${esc(u.q)}"></label>
-      <button class="btn o sm" data-act="filter" data-fb="requests.filter">${icon('grid')}${u.f === 'all' ? 'Filter' : esc(f)}${icon('down')}</button></div>
+      <button class="btn o sm" data-act="filter" data-fb="requests.filter">${icon('filter')}${u.f === 'all' ? 'Filter' : esc(f)}${icon('down')}</button></div>
     <div id="rq-list" class="req-list">${listHtml(u)}</div>
   </main>${nav('requests')}`;
 }

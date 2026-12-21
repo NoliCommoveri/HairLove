@@ -15,7 +15,16 @@ const PAIRS = [
   ['S06-calendar-week', 'calendar', {}],
   ['S08-new-appointment', 'edit-appointment', { id: 'a2', from: 'today' }],
   ['S09-appointment', 'appointment', { id: 'a1', from: 'today' }],
+  ['S03-requests', 'requests', {}],
+  ['S11-clients', 'clients', {}],
+  ['S12-client-profile', 'client', { id: 'c1', from: 'clients', tab: 'summary' }],
+  ['S13-client-hair-forms', 'client', { id: 'c6', from: 'clients', tab: 'hair' }],
+  ['S16-menu', 'menu', { from: 'more' }],
+  ['S17-service-editor', 'service', { id: 's1', from: 'menu' }],
+  ['S18-locations-hours', 'locations', { from: 'more' }],
 ];
+// Only these ids when named after the scheme: node tools/side-by-side.cjs light S11-clients S12-client-profile
+const ONLY = process.argv.slice(3);
 
 (async () => {
   const { serve } = await import(path.join(ROOT, 'tests/helpers/serve.mjs'));
@@ -24,7 +33,7 @@ const PAIRS = [
   fs.mkdirSync(OUT, { recursive: true });
   const server = await serve();
   const browser = await chromium.launch();
-  for (const [id, route, params] of PAIRS) {
+  for (const [id, route, params] of PAIRS.filter(([i]) => !ONLY.length || ONLY.includes(i))) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: scheme });
     await page.goto(server.url);
     await page.evaluate(() => localStorage.clear());

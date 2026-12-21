@@ -43,7 +43,7 @@ function summary(c) {
       ${stat('dollar', money(spentBy(c)), 'Total Spent', 'spent', SAMPLE)}
       ${stat('history', tr ? `${tr} weeks` : '—', 'Typical Return', 'return')}
       ${stat('scale', money(bal), 'Balance', 'balance', SAMPLE)}</div>
-    ${fam ? panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><b>${money(familyBalance(c))}</b></div></div>`, { fb: 'client.family' }) : ''}
+    ${fam ? panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><span><b>${money(familyBalance(c))}</b> ${SAMPLE}</span></div></div>`, { fb: 'client.family' }) : ''}
     ${panel('history', 'History', `<div class="hist">${historyRows(c, 3)}</div>${visitsOf(c).length > 3 ? `<button class="btn l block see-more" data-tab="history" data-fb="client.see-more">See More${icon('down')}</button>` : ''}`, { fb: 'client.history' })}
     <div class="btn-row">
       <button class="btn o" data-go="new-appointment" data-params='{"client":"${c.id}","from":"today"}' data-fb="client.new-appt">${icon('calendarPlus')}New appointment</button>
@@ -75,7 +75,7 @@ function historyTab(c) {
 }
 
 function familyTab(c) {
-  return `${panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}${familyOf(c).length > 1 ? `<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><b>${money(familyBalance(c))}</b></div>` : ''}</div>`, { fb: 'client.family' })}
+  return `${panel('clients', 'Family', `<div class="pb tight">${familyRows(c)}${familyOf(c).length > 1 ? `<div class="fam-bal" data-fb="client.family-balance"><span>Family balance</span><span><b>${money(familyBalance(c))}</b> ${SAMPLE}</span></div>` : ''}</div>`, { fb: 'client.family' })}
     <button class="btn o block" data-go="client-edit" data-params='{"id":"${c.id}","from":"client"}' data-fb="client.family.edit">${icon('edit')}Edit family</button>`;
 }
 

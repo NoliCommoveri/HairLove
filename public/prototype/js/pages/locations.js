@@ -21,6 +21,17 @@ function timeSel(id, val, fb, label) {
   return `<select id="${id}" class="tsel" aria-label="${esc(label)}" data-fb="${fb}">${o}</select>`;
 }
 
+// Picked days with runs of three or more joined: "Tue – Sat", "Mon, Wed – Fri".
+function dayRuns(days) {
+  const on = ORDER.filter((i) => days.includes(i));
+  const runs = [];
+  for (const i of on) {
+    const last = runs[runs.length - 1];
+    if (last && ORDER.indexOf(i) === ORDER.indexOf(last[last.length - 1]) + 1) last.push(i); else runs.push([i]);
+  }
+  return runs.map((r) => (r.length >= 3 ? `${DAYS[r[0]]} – ${DAYS[r[r.length - 1]]}` : r.map((i) => DAYS[i]).join(', '))).join(', ');
+}
+
 // Days with the same hours shown together: "Tue – Sat 9:00 AM – 7:00 PM".
 function hoursSummary(L) {
   const runs = [];
@@ -37,7 +48,7 @@ const RELEASE_WORD = (L) => (L.release === 'hours_before' ? `${L.releaseHours} h
 
 function summaryCard(L) {
   const f = `loc.${L.id}`;
-  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name)}</span>
+  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name || 'New location')}</span>
       <button class="ph-btn" data-open="${L.id}" data-fb="${f}.edit">${icon('edit')}Edit</button></h2>
     <div class="pb loc-sum">
       <div class="kv2"><b>Type:</b><span>${L.kind === 'home' ? 'Home' : 'Public'}</span></div>
@@ -56,10 +67,11 @@ function locCard(L, D) {
     return `<div class="day-row" data-fb="${f}.day.${i}"><span>${DAYS[i]}</span>${toggle(`${L.id}-on-${i}`, !!h, `${f}.day.${i}.on`, `${DAYS[i]} open`)}
       ${h ? `${timeSel(`${L.id}-o-${i}`, h[0], `${f}.day.${i}.open`, `${DAYS[i]} opens`)}${timeSel(`${L.id}-c-${i}`, h[1], `${f}.day.${i}.close`, `${DAYS[i]} closes`)}` : '<span class="closed">Closed</span>'}</div>`;
   }).join('');
-  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow">${esc(L.name)}</span>
-      <button class="ph-btn" data-rename="${L.id}" data-fb="${f}.rename">${icon('edit')}Name</button><button class="ph-btn" data-done="${L.id}" data-fb="${f}.done">${icon('check')}Done</button></h2>
+  return `<section class="panel" data-fb="${f}"><h2 class="ph">${icon(L.kind === 'home' ? 'home' : 'store')}<span class="grow loc-title">${esc(L.name || 'New location')}</span>
+      <button class="ph-btn" data-done="${L.id}" data-fb="${f}.done">${icon('check')}Done</button></h2>
     <div class="pb loc-edit">
-      <div class="seg" role="group" aria-label="${esc(L.name)} type" data-fb="${f}.kind"><button aria-pressed="${L.kind === 'public'}" data-kind="public" data-lid="${L.id}" data-fb="${f}.kind.public">${icon('store')}Public</button><button aria-pressed="${L.kind === 'home'}" data-kind="home" data-lid="${L.id}" data-fb="${f}.kind.home">${icon('home')}Home</button></div>
+      <div class="loc-top"><label class="field"><span>Name <b class="req-mark">*</b></span><input id="${L.id}-name" value="${esc(L.name)}" autocomplete="off" data-fb="${f}.name"></label>
+      <div class="seg" role="group" aria-label="Type" data-fb="${f}.kind"><button aria-pressed="${L.kind === 'public'}" data-kind="public" data-lid="${L.id}" data-fb="${f}.kind.public">${icon('store')}Public</button><button aria-pressed="${L.kind === 'home'}" data-kind="home" data-lid="${L.id}" data-fb="${f}.kind.home">${icon('home')}Home</button></div></div><p class="bad-t" id="${L.id}-name-err" role="alert"></p>
       <label class="field box ic">${icon(L.kind === 'home' ? 'lock' : 'pin', 'fi')}<span>Address</span><input id="${L.id}-addr" value="${esc(L.address)}" data-fb="${f}.address"></label>
       <label class="field box ic">${icon('eye', 'fi')}<span>Area clients see</span><input id="${L.id}-area" value="${esc(L.area)}" data-fb="${f}.area"></label>
       <div class="loc-cols">
@@ -79,7 +91,7 @@ function locCard(L, D) {
 function render(p) {
   const D = state.data;
   const blocks = D.blocks.filter((b) => b.every);
-  const dayText = (b) => (b.days.length === 7 ? 'Every day' : b.days.join() === '1,2,3,4,5' ? 'Mon – Fri' : ORDER.filter((i) => b.days.includes(i)).map((i) => DAYS[i]).join(', '));
+  const dayText = (b) => (b.days.length === 7 ? 'Every day' : dayRuns(b.days));
   return `${header({ back: 'More', backTo: 'more' })}<main class="page">
     <div class="card title-card" data-fb="locations.title">${icon('pin', 'big')}<h1>Locations &amp; Hours</h1></div>
     ${D.locations.map((L) => (p.open === L.id ? locCard(L, D) : summaryCard(L))).join('')}
@@ -126,10 +138,17 @@ function blockSheet(b) {
 function mount(root, p) {
   const D = state.data;
   root.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { p.open = b.dataset.open; redraw(); root.querySelector(`[data-done="${p.open}"]`)?.focus({ preventScroll: true }); }));
-  root.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => { const id = p.open; p.open = ''; redraw(); root.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true }); }));
   const L = (id) => D.locations.find((l) => l.id === id);
+  root.querySelectorAll('[data-done]').forEach((b) => b.addEventListener('click', () => {
+    const id = p.open;
+    if (!L(id).name) { root.querySelector(`#${id}-name-err`).textContent = 'Enter a name.'; root.querySelector(`#${id}-name`).focus({ preventScroll: true }); return; }
+    p.open = ''; redraw(); root.querySelector(`[data-open="${id}"]`)?.focus({ preventScroll: true });
+  }));
   wireInfo(root, HELP);
   for (const loc of D.locations.filter((l) => l.id === p.open)) {
+    const nm = root.querySelector(`#${loc.id}-name`);
+    nm.addEventListener('input', () => { loc.name = nm.value.trim(); root.querySelector(`[data-fb="loc.${loc.id}"] .loc-title`).textContent = loc.name || 'New location'; if (loc.name) root.querySelector(`#${loc.id}-name-err`).textContent = ''; });
+    nm.addEventListener('change', () => { if (loc.name) toast('Name saved'); });
     root.querySelector(`#${loc.id}-addr`).addEventListener('change', (e) => { loc.address = e.target.value.trim(); toast('Address saved'); });
     root.querySelector(`#${loc.id}-area`).addEventListener('change', (e) => { loc.area = e.target.value.trim(); toast('Area saved'); });
     for (let i = 0; i < 7; i++) {
@@ -151,12 +170,6 @@ function mount(root, p) {
     redraw();
   }));
   root.querySelectorAll('[data-rel]').forEach((b) => b.addEventListener('click', () => { L(b.dataset.lid).release = b.dataset.rel; redraw(); }));
-  root.querySelectorAll('[data-rename]').forEach((b) => b.addEventListener('click', () => {
-    const loc = L(b.dataset.rename);
-    const { el, close } = sheet('Location name', `<label class="field"><span>Name</span><input id="ln" value="${esc(loc.name)}" data-fb="locname.name"></label><button class="btn p block" data-act="ok" data-fb="locname.save">${icon('check')}Save</button>`, { fb: 'locname' });
-    el.querySelector('#ln').focus();
-    el.querySelector('[data-act=ok]').addEventListener('click', () => { loc.name = el.querySelector('#ln').value.trim() || loc.name; close(); redraw(); });
-  }));
   root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
     const i = D.locations.findIndex((l) => l.id === b.dataset.remove), was = D.locations[i];
     D.locations.splice(i, 1);
@@ -165,10 +178,11 @@ function mount(root, p) {
   }));
   root.querySelector('[data-act=add-loc]')?.addEventListener('click', () => {
     const used = D.locations.map((l) => l.color);
-    D.locations.push({ id: `L${Date.now() % 100000}`, name: 'New location', kind: 'public', color: [1, 2, 3].find((c) => !used.includes(c)), setup: 15, cleanup: 15,
+    D.locations.push({ id: `L${Date.now() % 100000}`, name: '', kind: 'public', color: [1, 2, 3].find((c) => !used.includes(c)), setup: 15, cleanup: 15,
       hours: [null, [540, 1080], [540, 1080], [540, 1080], [540, 1080], [540, 1080], null], address: '', area: '', release: 'public', releaseHours: 48 });
     p.open = D.locations[D.locations.length - 1].id;
     redraw();
+    root.querySelector(`#${p.open}-name`)?.focus();
     toast('Location added');
   });
   root.querySelector('[data-act=add-block]').addEventListener('click', () => blockSheet(null));

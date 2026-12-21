@@ -246,3 +246,129 @@ test("checkout offers her payment methods: on ones in order, off ones under Othe
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+// S03b flows
+test('confirm a request: it leaves Requests, its confirmation waits in To send, Yes marks it sent', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'request', { id: 'r1', from: 'requests' });
+  await page.click('[data-act=confirm]');
+  await page.waitForSelector('#rq-list');
+  assert.match(await page.textContent('.toast'), /Confirmed: .*To send/);
+  assert.equal(await page.locator('[data-fb="requests.card.r1"]').count(), 0);
+  const ob = await page.evaluate(async () => (await import('./js/state.js')).state.data.outbox.find((o) => o.kind === 'confirm' && o.about === 'c8' && o.status === 'waiting')?.id);
+  assert.ok(ob, 'confirmation waiting in To send');
+  await open(page, 'to-send');
+  await page.click(`[data-open="${ob}"]`);
+  await page.click(`[data-yes="${ob}"]`);
+  assert.equal(await page.locator(`[data-yes="${ob}"]`).count(), 0);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('decline a request, then Undo brings it back', async () => {
+  const { page } = await newPage();
+  await open(page, 'request', { id: 'r3', from: 'requests' });
+  await page.click('[data-act=decline]');
+  await page.click('.sheet [data-act=ok]');
+  assert.match(await page.textContent('#dc-err'), /reason/);
+  await page.fill('#dc-reason', 'Fully booked that week');
+  await page.click('.sheet [data-act=ok]');
+  await page.waitForSelector('.toast-undo');
+  const st = () => page.evaluate(async () => (await import('./js/state.js')).state.data.requests.find((r) => r.id === 'r3').status);
+  assert.equal(await st(), 'declined');
+  await page.click('.toast-undo');
+  assert.equal(await st(), 'requested');
+  await page.close();
+});
+
+test('requests filter Returning shows only returning clients', async () => {
+  const { page } = await newPage();
+  await open(page, 'requests');
+  await page.click('[data-act=filter]');
+  await page.click('[data-f=returning]');
+  const tags = await page.$$eval('#rq-list .badge-tag', (els) => els.map((e) => e.textContent));
+  assert.ok(tags.length > 0);
+  assert.ok(tags.every((t) => t === 'Returning'));
+  await page.close();
+});
+
+test('message template: a placeholder goes in at the cursor and the sample follows', async () => {
+  const { page } = await newPage();
+  await open(page, 'templates', { kind: 'confirm' });
+  await page.fill('#tpl-text', 'Hi , see you soon');
+  await page.evaluate(() => document.querySelector('#tpl-text').setSelectionRange(3, 3));
+  await page.click('[data-ins="first_name"]');
+  assert.equal(await page.inputValue('#tpl-text'), 'Hi {first_name}, see you soon');
+  assert.doesNotMatch(await page.textContent('#tpl-sample'), /\{first_name\}/);
+  await page.close();
+});
+
+test('time vs. menu: Update menu time changes the service, Undo puts it back', async () => {
+  const { page } = await newPage();
+  await open(page, 'time-menu', { from: 'menu' });
+  const btn = page.locator('[data-upd]').first();
+  const i = await btn.getAttribute('data-upd');
+  const mins = () => page.evaluate(async (n) => {
+    const { state } = await import('./js/state.js');
+    const x = state.data.actuals[+n];
+    const s = state.data.services.find((y) => y.id === x.service);
+    return JSON.stringify([s.minutes, s.grid[`${x.size}|${x.len}`]]);
+  }, i);
+  const was = await mins();
+  await btn.click();
+  assert.notEqual(await mins(), was);
+  await page.click('.toast-undo');
+  assert.equal(await mins(), was);
+  await page.close();
+});
+
+test('recurring blocks show runs of days as a range', async () => {
+  const { page } = await newPage();
+  await open(page, 'locations', { from: 'more' });
+  const txt = await page.textContent('[data-fb="locations.blocks"]');
+  assert.match(txt, /Tue – Sat/);
+  assert.doesNotMatch(txt, /Tue, Wed/);
+  await page.close();
+});
+
+test('client editor: name and phone are required, then the new client opens', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'client-edit', { from: 'clients' });
+  await page.click('[data-act=save]');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ce-name');
+  await page.fill('#ce-name', 'Kendra Sample');
+  await page.fill('#ce-phone', '(555) 010-0199');
+  await page.click('[data-act=save]');
+  await page.waitForSelector('.prof-who h1');
+  assert.equal(await page.textContent('.prof-who h1'), 'Kendra Sample');
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('service editor: a new price shows on Menu', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'service', { id: 's3', from: 'menu' });
+  await page.fill('#sv-price', '72');
+  await page.dispatchEvent('#sv-price', 'change');
+  await page.click('[data-act=save]');
+  await page.waitForSelector('[data-fb="menu.service.s3"]');
+  assert.match(await page.textContent('[data-fb="menu.service.s3"]'), /\$72/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
+
+test('a new location opens with Name first, and Done needs a name', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'locations', { from: 'more' });
+  await page.click('[data-act=add-loc]');
+  const id = await page.evaluate(() => document.activeElement.id);
+  assert.match(id, /-name$/);
+  await page.click('[data-done]');
+  assert.match(await page.textContent(`#${id}-err`), /Enter a name/);
+  await page.fill(`#${id}`, 'Crown & Co. <Suite 9>');
+  await page.click('[data-done]');
+  assert.equal(await page.locator('[data-done]').count(), 0);
+  assert.match(await page.textContent('[data-fb="locations"]').catch(() => page.textContent('main')), /Crown & Co\. <Suite 9>/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});
