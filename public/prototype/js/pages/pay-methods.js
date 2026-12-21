@@ -34,10 +34,19 @@ function editSheet(m, p) {
     <label class="field"><span>Instructions <span class="muted small">(Optional)</span></span><input id="pe-i" maxlength="80" value="${esc(m.instructions)}" data-fb="pmedit.instructions"></label>
     <p class="bad-t" id="pe-err" role="alert"></p>
     <p class="small muted pm-preview" id="pe-prev">${esc(methodText(m, 50))}</p>
-    <button class="btn p block" data-act="save" data-fb="pmedit.save">${icon('check')}Save</button>`, { fb: 'pmedit' });
+    <button class="btn p block" data-act="save" data-fb="pmedit.save">${icon('check')}Save</button>
+    <button class="btn danger block" data-act="delete" data-fb="pmedit.delete">${icon('trash')}Delete</button>`, { fb: 'pmedit' });
   el.querySelector('input').focus();
   const read = () => ({ ...m, label: el.querySelector('#pe-label')?.value.trim() || m.label, handle: el.querySelector('#pe-h')?.value.trim() ?? m.handle, instructions: el.querySelector('#pe-i').value.trim() });
   el.addEventListener('input', () => { el.querySelector('#pe-prev').textContent = methodText(read(), 50); });
+  // Delete (decision 56): it leaves her list; past payments keep the method's name.
+  el.querySelector('[data-act=delete]').addEventListener('click', () => {
+    const L = state.data.payMethods, i = L.indexOf(m);
+    L.splice(i, 1);
+    close();
+    redraw();
+    toast(`${m.label} deleted`, { undo: () => { L.splice(i, 0, m); redraw(); } });
+  });
   el.querySelector('[data-act=save]').addEventListener('click', () => {
     const v = read();
     const bad = h ? checkHandle(m.kind, v.handle) : '';

@@ -471,3 +471,22 @@ test('a service: Hide keeps it on Menu marked Hidden and out of new appointments
   assert.deepEqual(errors, []);
   await page.close();
 });
+
+test('delete a payment method: it leaves the list, past payments keep its name, Undo puts it back', async () => {
+  const { page, errors } = await newPage();
+  await open(page, 'pay-methods', {});
+  const id = await page.evaluate(async () => (await import('./js/state.js')).state.data.payMethods.find((m) => m.label === 'Zelle').id);
+  await page.click(`[data-edit="${id}"]`);
+  await page.click('[data-fb="pmedit.delete"]');
+  assert.match(await page.textContent('.toast'), /Zelle deleted/);
+  assert.equal(await page.locator(`[data-edit="${id}"]`).count(), 0);
+  await page.click('.toast-undo');
+  assert.equal(await page.locator(`[data-edit="${id}"]`).count(), 1);
+  await page.click(`[data-edit="${id}"]`);
+  await page.click('[data-fb="pmedit.delete"]');
+  await open(page, 'appointment', { id: 'a1', from: 'today' });
+  await page.click('[data-act=pay]');
+  assert.match(await page.textContent('.sheet'), /Zelle/);
+  assert.deepEqual(errors, []);
+  await page.close();
+});

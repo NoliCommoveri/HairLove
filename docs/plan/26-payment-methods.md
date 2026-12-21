@@ -5,7 +5,7 @@ How a client pays her: the methods she takes, each with her details filled in, s
 Borrowed from KennelOS's How families pay (`shared/data/payMethods.js`, §24).
 
 ## 26.1 Her list (Settings → Payment methods, S55)
-- One row per method she takes, in the order clients see them, each with an on/off switch. Turning one off hides it everywhere at once; past payments recorded with it keep their method.
+- One row per method she takes, in the order clients see them, each with an on/off switch. Turning one off hides it everywhere at once; past payments recorded with it keep their method. **Delete** in its Edit sheet takes it off the list for good, with Undo right after; past payments keep its name (Jen, Dec 21 2026).
 - Each row has two ticks, **Deposits** and **At the visit**, both on by default (Jen, Dec 21 2026). A deposit's invoice, message or client-page box shows only methods ticked for deposits; a balance's shows only those ticked for the visit.
 - Each row has her details for that method and an optional short line of instructions she writes (blank by default). Nothing is filled in for her: no sample handles outside sample data (`CLAUDE.md` §9).
 - **Tiff takes Apple Cash, not card payments; there's no card reader** (Jen, Dec 21 2026). Card links (Stripe, Square) stay out of the plan (§11.2).
