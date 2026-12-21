@@ -1,6 +1,6 @@
 # HairLove: rules for Claude
 
-**Who's who.** **Jen** owns, builds and runs HairLove. She is the only one who merges. Whatever GitHub or claude.ai account a session runs under, the owner is Jen. **{{USERS}}** use it: {{one line on who they are}}. Words in the app speak to {{USERS}} as {{"you" / "her"}}.
+**Who's who.** **Jen** owns, builds and runs HairLove. She is the only one who merges. Whatever GitHub or claude.ai account a session runs under, the owner is Jen. **Stylists (Tiff first) and their clients** use it: stylists run their hair business in it, and clients book and see their visits through it. Words in the app speak to them as "you".
 
 The app is **HairLove** at **hairlove.immotus.app**.
 
