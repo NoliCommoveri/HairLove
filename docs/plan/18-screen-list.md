@@ -37,7 +37,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S12` **Client profile** · R1: summary (visits, total spent, typical return, balance, next), family (guardians or children, with the family balance), history, Edit. **Later:** a "More ▾" menu with Text link / New link / View as client / Reset client sign-in (R3); receipts and invoices, each with Share PDF (R3, S54).
 - `S13` **Client hair & forms** · R1: hair profile, chemical history with dates, patch tests, allergies, dated form answers. **Later:** before/after photo timeline with consent badges (R3).
 - `S14` **To send** (Outbox) · R2: grouped items (confirmations, 48-hour reminders, aftercare, rebook nudges) with Text / Email / Share / Copy, the "Sent it? Yes / Not yet" state, and a group message stepping through clients with **Next client →** (§9.3). **Later:** links and lost-link resends (R3); renewals (Platform).
-- `S15` **Message templates** · R2: list of kinds; one template open with placeholder chips (including her payment methods, §26.3) and a live sample.
+- `S15` **Message templates** · R2 (from More and To send): list of kinds; one template open with placeholder chips (including her payment methods, §26.3) and a live sample.
 - `S16` **Menu** · R1: services by category with time and "from" price; + Service.
 - `S17` **Service editor** · R1: name, category, base minutes, price; size × length grid (+minutes, +price, +hair packs); add-ons; prep and aftercare; deposit; consult rule; chemical flag; allowed locations. **Later:** expected usage (R4).
 - `S18` **Locations & hours** · R1: her 1 to 3 locations, each **Public** or **Home** type (any mix), + Location while she has fewer than 3; for each: name, type, hours, setup and cleanup minutes, recurring blocks. **Later:** **address release rule** (§7) (R2).
@@ -45,7 +45,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S20` **Receive a purchase** · R4: receipt photo, vendor, variant lines (color, length, pack) and quantities, total, "adds stock + one expense".
 - `S21` **Money** · R4: month picker; **Cash** (received, paid, held deposits, outstanding) clearly separated from **Operational** (earned, profit by location with chair rent, by service with consumed product cost and $/hour, tips); tax set-aside labeled as an estimate; Check my payments; Export CSV. Every figure carries its basis and date range, with missing-data notes.
 - `S22` **Expenses** · R4: list by category, recurring chair rent, + Expense with receipt photo, mileage trips (optional).
-- `S23` **Print studio: pick** · R2: template thumbnails (station sign, table tent, business card, print-at-home sheet) in her branding.
+- `S23` **Print studio: pick** · R2 (from More and Settings): template thumbnails (station sign, table tent, business card, print-at-home sheet) in her branding.
 - `S24` **Print studio: edit** · R2: live preview with trim, bleed and safe-area lines; fields, colors, photo; short-link source; Check the QR; Download PDF; Share.
 - `S25` **Settings** · R1: sign-in (passkey list, recovery sheet, Test it), Lock HairLove after, Export my data, Add to Home Screen card, business details (name, logo, phone, email, website; email and website optional). **Later:** Payment methods (R2, S55); the note on receipts and invoices, blank by default (R3, §25.1); My HairLove access and My usage (photos stored, requests this month, warning near limits) (Platform).
 - `S26` **Updating / Needs update** · R1: the full-screen "Updating HairLove…" and the blocking Update now popup, side by side.
@@ -55,7 +55,7 @@ A screen first built in one phase gets its **Later:** parts added to its mockup 
 - `S43` **Consultation form** · R1: a built-in form (new client, chemical, install, braiding, big change, minor) filled in for a client, with the date and who answered, plus her follow-up notes.
 - `S44` **Record a payment** (sheet) · R1: deposit or payment outside checkout (method, amount, who paid), refund, void and re-enter, write-off; each labeled Recorded (§11.1).
 - `S45` **Not sent** · R1: online/offline badge, the "N not sent" list with reasons, and a conflict to resolve (yours vs. the newer version) (§2.4).
-- `S46` **Time vs. menu** · R1: per service and option combination, menu time vs. actual times ("last 5 took 6h10–7h05; the menu says 6h"), **Update menu time** (§5.2).
+- `S46` **Time vs. menu** · R1: per service and option combination, menu time vs. actual times ("last 5 took 6h10–7h05; the menu says 6h"), **Update menu time** (§5.2). Opens from a button on Menu and from the Service editor (Jen, Dec 21 2026).
 - `S47` **Change request** · R3: a reschedule or cancel request from a client link: current and proposed times, hold, cancellation policy applied (deposit forfeit, late-cancel window), Approve / Decline (§6.5).
 - `S48` **New link / Reset client sign-in** (sheet) · R3: what it cuts off (old link, sessions, calendar feed; for reset, every passkey), then Text the new link (§3.4, §3.6).
 - `S51` **Portfolio & consent** · R3: which photos and services are public, portfolio order, each image's consent status; record consent (store / public use, method, guardian for minors); withdrawn consent with the promo copies to take down (§13).

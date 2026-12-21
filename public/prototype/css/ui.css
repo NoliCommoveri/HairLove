@@ -198,3 +198,51 @@ main.page.no-nav { padding-bottom: calc(24px + var(--safe-bottom)); }
   display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.3); opacity: .9;
 }
 .proto-btn.low { bottom: calc(16px + var(--safe-bottom)); }
+
+/* Initials when a client has no picture */
+.initials { display: inline-grid; place-items: center; background: var(--lav); color: var(--accent); font-weight: 700; flex: none; }
+
+/* On/off switch (S17, S18) */
+.switch { appearance: none; width: 50px; height: 30px; border-radius: 999px; background: var(--lav-2); position: relative; cursor: pointer; flex: none; margin: 7px 0; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
+.switch:checked { background: var(--plum-l); }
+.switch:checked::after { left: 23px; }
+.switch:focus-visible { outline: 3px solid #9a5fd6; outline-offset: 2px; }
+.sw-row { display: flex; align-items: center; gap: 10px; justify-content: space-between; min-height: 44px; }
+
+/* − / + stepper (S18) */
+.stepper { display: inline-grid; grid-template-columns: 44px minmax(44px, auto) 44px; align-items: center; border: 1.5px solid var(--lav-2); border-radius: 999px; background: var(--card); overflow: hidden; }
+.stepper button { border: 0; background: var(--lav); color: var(--accent); min-height: 40px; font-size: 22px; cursor: pointer; }
+.stepper output { text-align: center; font-weight: 700; font-family: var(--sans); font-size: 16px; padding: 0 6px; white-space: nowrap; }
+
+/* Small tables inside panels (S13, S17) */
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th { text-align: left; font-weight: 700; background: var(--card-2); padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td + td, .tbl th + th { border-left: 1px solid var(--line); }
+.tbl input { width: 100%; min-height: 40px; border: 1px solid var(--lav-2); border-radius: 8px; background: var(--card); color: var(--ink); padding: 4px 6px; font-size: 16px; }
+.tbl .del { background: none; border: 0; color: var(--accent); min-width: 40px; min-height: 40px; cursor: pointer; }
+.tbl-wrap { overflow-x: auto; }
+
+/* Tabs under the profile header (S13) */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--card); border: 1.5px solid var(--lav-2); border-radius: 999px; padding: 3px; gap: 2px; }
+.tabs button { border: 0; background: none; border-radius: 999px; min-height: 40px; color: var(--accent); font-size: 15px; cursor: pointer; padding: 2px 4px; }
+.tabs button[aria-selected=true] { background: var(--plum); color: #fff; box-shadow: var(--shadow); }
+
+/* ⓘ */
+.info-btn { background: none; border: 0; color: var(--accent); min-width: 44px; min-height: 44px; cursor: pointer; display: inline-grid; place-items: center; vertical-align: middle; }
+.ph .info-btn { color: #fff; min-height: 32px; }
+
+/* Panel header button (S12 Edit, S18 Edit) */
+.ph-btn { background: var(--lav); color: var(--plum); border: 0; border-radius: 999px; min-height: 36px; padding: 2px 12px; font-size: 16px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.ph-btn svg.i { width: 18px; height: 18px; }
+
+/* Search box (S03, S11) */
+.search { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 8px; border: 1.5px solid var(--lav-2); border-radius: 999px; background: var(--card); padding: 0 14px; color: var(--accent); }
+.search input { border: 0; background: none; min-height: 46px; color: var(--ink); width: 100%; }
+.search:focus-within { outline: 3px solid #9a5fd6; outline-offset: 1px; }
+.search input:focus-visible { outline: 0; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.title-row h1 { font-size: clamp(30px, 9vw, 40px); }
+.count-line { color: var(--ink-2); font-size: 17px; }

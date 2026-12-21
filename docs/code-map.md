@@ -8,6 +8,8 @@
 | `public/prototype/js/main.js` | Router (`#name`), redraw that keeps scroll and focus, the You are… button |
 | `public/prototype/js/state.js`, `data.js`, `model.js` | Saved state (`proto:` keys), sample data built around today (payment methods included), balances, estimate, calendar checks and Checkout's method choices |
 | `public/prototype/js/ui.js`, `icons.js`, `brand.js`, `fmt.js` | Helpers (esc, header, nav, panels, sheets, toasts), Lucide icons, the SVG wordmark, date and money formats |
+| `public/prototype/js/print-kit.js` | Print studio: sizes, layouts, the QR as paths, SVG preview, PDF, Check the QR |
+| `public/prototype/vendor/` | Vendored pdf-lib, fontkit, qrcode-generator, jsQR (see its README) |
 | `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address |
 | `tests/prototype.test.mjs` | Every screen at six phone widths, height rule, data-fb ids, flows, escaping (`node --test`) |
 | `tests/helpers/` | Local server for the prototype and the Playwright loader |

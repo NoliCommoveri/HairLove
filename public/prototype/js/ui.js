@@ -31,7 +31,11 @@ const TABS = [
   ['clients', 'clients', 'Clients'],
   ['more', 'more', 'More'],
 ];
-export function nav(active, badges = {}) {
+// Waiting counts on the tabs; main.js points this at the model's counts.
+let badgeSource = () => ({});
+export const setBadges = (f) => { badgeSource = f; };
+export function nav(active) {
+  const badges = { requests: badgeSource().requests };
   return `<nav class="nav" aria-label="Main">${TABS.map(([r, ic, label]) => {
     const n = badges[r] ? `<span class="badge" aria-label="${badges[r]} waiting">${badges[r]}</span>` : '';
     return `<button data-go="${r}" data-fb="nav.${r}" ${r === active ? 'aria-current="page"' : ''}>${icon(ic)}${label}${n}</button>`;
@@ -94,4 +98,45 @@ export function toast(msg, { undo } = {}) {
 // Photo element for a sample picture.
 export function photo(src, alt, cls, size) {
   return `<img class="${cls}" src="img/${esc(src)}" alt="${esc(alt)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px">`;
+}
+
+// A client's picture, or their initials when there's none.
+export function face(c, size, cls = 'ph-round') {
+  if (c?.photo) return photo(c.photo, '', cls, size);
+  const n = (c?.name || '?').split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
+  return `<span class="${cls} initials" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.38)}px" aria-hidden="true">${esc(n)}</span>`;
+}
+
+// On/off switch (S17, S18). `label` names it for screen readers when no text sits beside it.
+export function toggle(id, on, fb, label = '') {
+  return `<input type="checkbox" role="switch" class="switch" id="${esc(id)}" ${on ? 'checked' : ''} ${label ? `aria-label="${esc(label)}"` : ''} data-fb="${esc(fb)}">`;
+}
+
+// − value + stepper (S18).
+export function stepper(id, value, fb, label, unit = '') {
+  return `<span class="stepper" role="group" aria-label="${esc(label)}" data-fb="${esc(fb)}">
+    <button type="button" data-step="${esc(id)}" data-by="-1" data-fb="${esc(fb)}.minus" aria-label="Less">−</button>
+    <output id="${esc(id)}">${esc(value)}${unit}</output>
+    <button type="button" data-step="${esc(id)}" data-by="1" data-fb="${esc(fb)}.plus" aria-label="More">+</button></span>`;
+}
+
+// Tabs under a header (S13).
+export function tabs(list, active, fb) {
+  return `<div class="tabs" role="tablist" data-fb="${esc(fb)}">${list.map(([k, w]) => `<button role="tab" aria-selected="${k === active}" data-tab="${esc(k)}" data-fb="${esc(fb)}.${esc(k)}">${esc(w)}</button>`).join('')}</div>`;
+}
+
+// Small ⓘ that opens a short help sheet (CLAUDE.md §5: help sits behind ⓘ).
+export function info(fb, label) {
+  return `<button class="info-btn" data-info="${esc(fb)}" data-fb="${esc(fb)}" aria-label="About ${esc(label)}">${icon('info')}</button>`;
+}
+export function wireInfo(root, texts) {
+  root.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', () => {
+    const t = texts[b.dataset.info];
+    if (t) sheet(t[0], `<p>${esc(t[1])}</p>`, { fb: `${b.dataset.info}.sheet` });
+  }));
+}
+
+// Simulated actions: a toast that says what the real app would do.
+export function wireSim(root) {
+  root.querySelectorAll('[data-sim]').forEach((b) => b.addEventListener('click', () => toast(`Simulated: ${b.dataset.sim}`)));
 }

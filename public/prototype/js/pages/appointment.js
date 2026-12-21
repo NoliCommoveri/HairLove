@@ -2,7 +2,7 @@
 // chemical-safety panel, prep checklist, hair to bring, notes, appointment time with Start / Done /
 // Text: Running Late, money summary with its sentence, Checkout, Record a payment, Reschedule and Cancel.
 // Plan: §18.3 S09, §8.4, §11.1, §5.2, docs/design/mockup-notes.md (S09).
-import { header, nav, icon, esc, panel, photo, toast, SAMPLE, pill } from '../ui.js';
+import { header, nav, icon, esc, panel, photo, face, toast, SAMPLE, pill } from '../ui.js';
 import { state, save } from '../state.js';
 import { go, redraw } from '../main.js';
 import { shortDate, range, time, monDayYear, money, clockOf, fromKey, nowMinutes } from '../fmt.js';
@@ -17,7 +17,7 @@ function monthsAgo(k) {
   return (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth();
 }
 
-function safetyPanel(c) {
+export function safetyPanel(c) {
   const s = c.safety || {};
   const hist = (s.history || []).map(([k, what]) => `<span>${monDayYear(k)} • ${esc(what)}</span>`).join('') || '<span class="warn-t">None on record</span>';
   let patch;
@@ -52,7 +52,7 @@ function render(p) {
   const depWord = dep ? 'Recorded' : s.deposit ? 'Not recorded' : 'None needed';
 
   const top = `<section class="card appt-top" data-fb="appt.client">
-    ${photo(c.photo, c.name, 'ph-round appt-face', 92)}
+    ${face(c, 92, 'ph-round appt-face')}
     <div class="appt-who">
       <h1>${esc(c.name)}</h1>
       ${g ? `<p class="small muted">Child of ${esc(g.name)}</p>` : ''}
@@ -118,7 +118,7 @@ function render(p) {
       <div class="col-r">${chemical ? safetyPanel(c) : ''}${timeP}</div>
     </div>
     ${actions}
-  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today', { requests: state.data.counts.requests })}`;
+  </main>${nav(p.from === 'calendar' ? 'calendar' : 'today')}`;
 }
 
 function mount(root, p) {

@@ -9,7 +9,24 @@ import { newAppointment, editAppointment } from './appt-form.js';
 import { checkout } from './checkout.js';
 import { youAre } from './you-are.js';
 import { more } from './more.js';
-import { requests, clients, notBuilt } from './not-built.js';
+import { notBuilt } from './not-built.js';
+import { requests } from './requests.js';
+import { requestDetail } from './request.js';
+import { toSend } from './to-send.js';
+import { templates } from './templates.js';
+import { printPick, printEdit } from './print.js';
+import { clients } from './clients.js';
+import { clientProfile } from './client.js';
+import { clientEdit } from './client-edit.js';
+import { consultForm } from './form.js';
+import { menu } from './menu.js';
+import { serviceEditor } from './service.js';
+import { timeMenu } from './time-menu.js';
+import { locations } from './locations.js';
+import { settings } from './settings.js';
+import { payMethods } from './pay-methods.js';
+import { updating, needsUpdate } from './updating.js';
+import { notSent } from './not-sent.js';
 
 export const PAGES = {
   'you-are': youAre,
@@ -27,6 +44,23 @@ export const PAGES = {
   checkout,
   requests,
   clients,
+  client: clientProfile,
+  'client-edit': clientEdit,
+  form: consultForm,
+  menu,
+  service: serviceEditor,
+  'time-menu': timeMenu,
+  locations,
+  settings,
+  'pay-methods': payMethods,
+  updating,
+  'needs-update': needsUpdate,
+  'not-sent': notSent,
+  request: requestDetail,
+  'to-send': toSend,
+  templates,
+  print: printPick,
+  'print-edit': printEdit,
   more,
   'not-built': notBuilt,
 };

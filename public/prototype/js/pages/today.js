@@ -3,7 +3,7 @@
 import { header, nav, icon, esc, pill, photo } from '../ui.js';
 import { state } from '../state.js';
 import { range, length, monDay, nowMinutes } from '../fmt.js';
-import { client, service, loc, depositRow, runningLate, HAIR_SHORT } from '../model.js';
+import { client, service, loc, depositRow, runningLate, counts, HAIR_SHORT } from '../model.js';
 
 export function statusPill(a, late) {
   if (a.status.startsWith('cancel')) return pill('bad', 'ban', 'Cancelled');
@@ -50,6 +50,7 @@ function render() {
   const now = nowMinutes();
   const list = D.appointments.filter((a) => a.day === D.today && !a.status.startsWith('cancel')).sort((a, b) => a.start - b.start);
   const groups = D.locations.map((L) => [L, list.filter((a) => a.loc === L.id)]).filter(([, l]) => l.length);
+  const n = counts();
   const late = list.filter((a) => runningLate(a, D.today, now));
   const body = list.length
     ? groups.map(([L, l]) => `<div class="loc-group" data-fb="today.loc.${L.id}"><h3 class="loc-h">${icon(L.kind === 'home' ? 'home' : 'pin')}${esc(L.name)}</h3>${l.map((a) => row(a, now)).join('')}</div>`).join('')
@@ -62,12 +63,12 @@ function render() {
     </div>
     <section class="panel" data-fb="today.appointments"><h2 class="ph">${icon('clipboard')}<span class="grow">Today's Appointments</span><span class="count">${list.length}</span></h2>${body}</section>
     <div class="tiles">
-      ${tile('requests', 'requests', D.counts.requests, 'Requests Waiting', 'requests')}
-      ${tile('to-send', 'send', D.counts.toSend, 'To Send', 'not-built', '{"name":"To send","back":"today"}')}
-      ${tile('not-sent', 'mail', D.counts.notSent, 'Not Sent', 'not-built', '{"name":"Not sent","back":"today"}')}
+      ${tile('requests', 'requests', n.requests, 'Requests Waiting', 'requests')}
+      ${tile('to-send', 'send', n.toSend, 'To Send', 'to-send', '{"from":"today"}')}
+      ${tile('not-sent', 'mail', n.notSent, 'Not Sent', 'not-sent', '{"from":"today"}')}
       ${tile('late', 'triangle', late.length, late.length === 1 ? 'Appointment Running Late' : 'Appointments Running Late', late.length ? 'appointment' : 'today', lateParams, late.length ? 'alert' : '')}
     </div>
-  </main>${nav('today', { requests: D.counts.requests })}`;
+  </main>${nav('today')}`;
 }
 
 export const today = { title: 'Today', render };

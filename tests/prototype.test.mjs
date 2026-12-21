@@ -17,6 +17,12 @@ const SCREENS = [
   ['new-appointment', {}], ['edit-appointment', { id: 'a5', from: 'today' }],
   ['checkout', { id: 'a1', from: 'today' }], ['checkout', { id: 'a3', from: 'today' }],
   ['you-are'], ['more'], ['requests'], ['clients'], ['not-built', { name: 'Menu', back: 'more' }],
+  // S03b
+  ['client', { id: 'c1' }], ['client', { id: 'c9', tab: 'hair' }], ['client-edit', { id: 'c9' }], ['client-edit', {}],
+  ['form', { client: 'c1' }], ['menu'], ['service', { id: 's1' }], ['time-menu'], ['locations'], ['locations', { open: 'L2' }],
+  ['settings'], ['pay-methods'], ['needs-update'], ['not-sent'],
+  ['request', { id: 'r1' }], ['request', { id: 'r2' }], ['request', { id: 'r3' }], ['to-send'], ['templates', { kind: 'confirm' }],
+  ['print'], ['print-edit', { t: 'card' }], ['print-edit', { t: 'sign' }], ['print-edit', { t: 'sheet' }],
 ];
 
 let server, browser;
@@ -67,7 +73,8 @@ for (const width of WIDTHS) {
       const where = `${route} ${JSON.stringify(params || {})} ${view || ''} @${width}`;
       assert.equal(m.w, m.vw, `sideways scroll on ${where}`);
       assert.deepEqual(m.clipped, [], `past the edge on ${where}`);
-      if (width === 390) assert.ok(m.h <= 1600, `${where} is ${m.h}px tall (limit 1600)`);
+      // Decisions 47 and 49: the Service editor and Request detail may run taller.
+      if (width === 390 && !['service', 'request'].includes(route)) assert.ok(m.h <= 1600, `${where} is ${m.h}px tall (limit 1600)`);
     }
     assert.deepEqual(errors, []);
     await page.close();
