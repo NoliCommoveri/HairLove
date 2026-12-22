@@ -577,3 +577,29 @@ test('the look: ribbons on every stylist screen, and a client’s name never sit
     await page.close();
   }
 });
+
+test('Today: the location is a pill over its appointments, no status is guessed from the clock, and nothing in a row wraps', async () => {
+  for (const width of [320, 360, 375, 390, 412, 430]) {
+    const { page } = await newPage(width);
+    await page.clock.setFixedTime(new Date(new Date().setHours(23, 30, 0, 0))); // long after every start time
+    await page.reload();
+    await open(page, 'today');
+    assert.equal(await page.locator('.loc-h .chip').count(), await page.locator('.loc-group').count());
+    assert.equal(await page.locator('.appt-time .chip').count(), 0, 'no second location tag under the time');
+    assert.equal(await page.locator('.appt-row .pill').count(), 0, 'no status until she records one');
+    assert.doesNotMatch(await page.locator('main').innerText(), /running late|confirmed/i);
+    await open(page, 'appointment', { id: 'a1', from: 'today' });
+    assert.doesNotMatch(await page.locator('.status-bar').innerText(), /running late|confirmed/i);
+    await page.evaluate(async () => { const { state } = await import('./js/state.js'); state.data.appointments.find((a) => a.id === 'a1').status = 'in-progress'; });
+    await open(page, 'today');
+    const rows = await page.evaluate(() => [...document.querySelectorAll('.appt-row')].map((r) => {
+      const n = r.querySelector('.appt-name').getBoundingClientRect(), p = r.querySelector('.pill')?.getBoundingClientRect();
+      return { pill: !!p, beside: !p || (p.left >= n.right && p.top < n.bottom), h: r.querySelector('.appt-info > :nth-child(2)').offsetHeight };
+    }));
+    assert.equal(rows.filter((x) => x.pill).length, 1);
+    for (const x of rows) { assert.ok(x.beside, `status beside the name at ${width}px`); assert.ok(x.h < 25, `service on one line at ${width}px`); }
+    const tiles = await page.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => t.querySelector('.tile-t span').scrollWidth <= t.clientWidth && t.scrollWidth <= t.clientWidth));
+    assert.deepEqual(tiles, [true, true, true], `tile labels fit at ${width}px`);
+    await page.close();
+  }
+});

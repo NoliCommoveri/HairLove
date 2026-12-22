@@ -11,7 +11,7 @@
 | Prototype part 2 (S03b) | Built, checked side by side, artifact updated; in review | `docs/log/S03b.md`, `docs/log/S03b-finish.md` |
 | Prototype part 3 (S03c): public page, booking, My page | Built, artifact updated; in review | `docs/log/S03c.md` |
 | Prototype part 4 (S03d): owner, comment mode, phone check, questions | Built, artifact updated; in review | `docs/log/S03d.md` |
-| Prototype look matched to the guide images (S03e) | Built, artifact updated; in review | `docs/log/S03e.md`, decisions 73 and 74 |
+| Prototype look matched to the guide images (S03e) | Built, artifact updated; in review | `docs/log/S03e.md`, decisions 73–76 |
 | Worker with the feedback store and `/ops` | Built and tested; goes online with the setup steps | `docs/setup.md` |
-| Design differences for Jen | 2 open | `docs/design/questions.md` |
+| Design differences for Jen | 1 open | `docs/design/questions.md` |
 | R1–R5, platform release | Not started | §19 |

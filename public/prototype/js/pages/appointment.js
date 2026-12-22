@@ -5,8 +5,8 @@
 import { header, nav, icon, esc, panel, photo, face, toast, SAMPLE, pill } from '../ui.js';
 import { state, save } from '../state.js';
 import { go, redraw } from '../main.js';
-import { shortDate, range, time, monDayYear, money, clockOf, fromKey, nowMinutes } from '../fmt.js';
-import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, runningLate, HAIR_SOURCE, packText } from '../model.js';
+import { shortDate, range, time, monDayYear, money, clockOf, fromKey } from '../fmt.js';
+import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, HAIR_SOURCE, packText } from '../model.js';
 import { cancelSheet } from './cancel-sheet.js';
 import { paymentSheet } from './payment-sheet.js';
 
@@ -44,11 +44,10 @@ function render(p) {
   const services = [s, ...(a.extraServices || []).map(service)];
   const chemical = services.some((x) => x.chemical);
   const cancelled = a.status.startsWith('cancel');
-  const late = runningLate(a, state.data.today, nowMinutes());
   const dep = depositRow(a);
   const [back, backTo] = BACK[p.from] || BACK.today;
 
-  const status = cancelled ? `${icon('ban')}Cancelled` : a.status === 'done' ? `${icon('checkCircle')}Done` : a.status === 'in-progress' ? `${icon('play')}In progress` : late ? `${icon('alert')}Running late` : `${icon('checkCircle')}Confirmed`;
+  const status = cancelled ? `${icon('ban')}Cancelled` : a.status === 'done' ? `${icon('checkCircle')}Done` : a.status === 'in-progress' ? `${icon('play')}In progress` : '';
   const depWord = dep ? 'Recorded' : s.deposit ? 'Not recorded' : 'None needed';
 
   const top = `<section class="card appt-top" data-fb="appt.client">
@@ -63,7 +62,7 @@ function render(p) {
     <div class="appt-when">
       <p>${icon('calendar')}<span><b>${esc(shortDate(a.day))}</b> · ${range(a.start, a.minutes)}</span></p>
       <p>${icon(L.kind === 'home' ? 'home' : 'pin')}<b>${esc(L.name)}</b></p></div>
-    <div class="status-bar ${cancelled ? 'is-bad' : ''}" data-fb="appt.status"><span>${status}</span><span class="sep"></span><span>${icon('card')}Deposit: ${depWord}</span></div>
+    <div class="status-bar ${cancelled ? 'is-bad' : ''}" data-fb="appt.status">${status ? `<span>${status}</span><span class="sep"></span>` : ''}<span>${icon('card')}Deposit: ${depWord}</span></div>
     ${(() => { const now = apptNotes(a); const left = (a.fitNotes || []).filter((t) => now.includes(t)); return a.status === 'confirmed' && left.length ? `<section class="card warn-card" data-fb="appt.no-longer-fits">${left.map((t) => `<p>${icon('triangle')} ${esc(t)}</p>`).join('')}</section>` : ''; })()}
   </section>`;
 

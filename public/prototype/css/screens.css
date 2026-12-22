@@ -38,41 +38,48 @@
 .date-card h1 { flex: 1 1 auto; font-size: clamp(16.5px, 4.6vw, 21.5px); white-space: nowrap; }
 .date-card .btn { padding: 4px 10px; font-size: 14px; }
 .date-card svg.big { width: 28px; height: 28px; color: var(--accent); }
-.loc-h { display: flex; align-items: center; gap: 6px; font-size: 14.5px; padding: 5px 12px 0; color: var(--ink-2); font-weight: 600; }
+.loc-h { display: flex; padding: 7px 10px 0; }
+.loc-h .chip { font-size: 13.5px; padding: 1px 9px; }
 .appt-row {
-  width: 100%; display: grid; grid-template-columns: 96px 66px minmax(0, 1fr) 14px; gap: 7px; align-items: center;
+  width: 100%; display: grid; grid-template-columns: max-content 66px minmax(0, 1fr); gap: 6px; align-items: center; position: relative;
   background: none; border: 0; border-bottom: 1px solid var(--line); padding: 7px 8px 7px 10px; text-align: left; cursor: pointer; color: inherit;
 }
 .loc-group:last-child .appt-row:last-child { border-bottom: 0; }
-.appt-time { display: grid; gap: 2px; font-size: 13px; padding-right: 8px; border-right: 1px solid var(--line); justify-items: start; }
-.appt-time .chip { font-size: 12.5px; padding: 1px 6px; margin-top: 4px; }
+.appt-time { display: grid; gap: 2px; font-size: 13px; white-space: nowrap; min-width: 68px; padding-right: 5px; border-right: 1px solid var(--line); justify-items: start; }
 .appt-ph { border-radius: 12px; }
 .appt-info { display: grid; gap: 1px; font-size: 13px; }
 .appt-info .small { font-size: 13px; }
+.appt-info > :not(.row-top) { padding-right: 14px; }
+.appt-row .chev { position: absolute; right: 5px; top: calc(50% + 2px); width: 16px; height: 16px; }
 .row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1px 4px; }
 .appt-contact > *, .date-card > .btn, .dep-row > * { min-width: auto; flex: none; }
 .appt-name { font-size: 15.5px; color: var(--accent); }
-.appt-info .pill { font-size: 12px; padding: 1px 7px; }
+.appt-info .pill { font-size: 12px; padding: 1px 6px; gap: 3px; }
 .appt-info .small svg.i { margin-right: 4px; }
 .chev { color: var(--accent); width: 18px; height: 18px; }
-@media (max-width: 374px) {
-  .appt-row { grid-template-columns: 96px minmax(0, 1fr) 14px; }
+@media (max-width: 385px) {
+  .appt-row { grid-template-columns: max-content 58px minmax(0, 1fr); padding: 7px 6px 7px 8px; gap: 5px; }
+  .appt-row .appt-ph { width: 58px !important; height: 58px !important; }
+  .appt-time { min-width: 63px; padding-right: 4px; font-size: 12.5px; }
+  .appt-name { font-size: 15px; }
+}
+@media (max-width: 359px) {
+  .appt-row { grid-template-columns: max-content minmax(0, 1fr); }
   .appt-ph { display: none; }
 }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .tile {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) 16px; align-items: center; gap: 8px; text-align: left;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 16px; align-items: center; align-content: center; gap: 2px 7px; text-align: left;
   background: var(--card-fill); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-  padding: 7px 10px; min-height: 62px; cursor: pointer; color: var(--accent);
+  padding: 7px 6px 7px 9px; min-height: 62px; cursor: pointer; color: var(--accent);
 }
-.tile-ic svg.i { width: 34px; height: 34px; fill: url(#hl-ic); stroke: light-dark(#4b1a8a, #c9a2f2); stroke-width: 1.4; }
+.tile-ic svg.i { width: 30px; height: 30px; fill: url(#hl-ic); stroke: light-dark(#4b1a8a, #c9a2f2); stroke-width: 1.4; }
 .tile-ic svg.i .f { fill: inherit; }
 .tile-ic svg.i .in { stroke: #fff; stroke-width: 2; }
-.tile.alert .tile-ic svg.i { fill: url(#hl-bad); stroke: #b3183a; }
-.tile-t { display: grid; line-height: 1.1; }
-.tile-t b { font-size: 26px; }
-.tile-t span { font-size: 14px; }
-.tile.alert { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 40%, transparent); color: var(--bad); }
+.tile-t { display: contents; }
+.tile-t b { font-size: 26px; line-height: 1.1; }
+.tile-t span { font-size: 13.5px; line-height: 1.1; grid-column: 1 / -1; grid-row: 2; white-space: nowrap; }
+@media (max-width: 359px) { .tile { padding: 7px 3px 7px 6px; gap: 2px 4px; } .tile-ic svg.i { width: 26px; height: 26px; } .tile-t span { font-size: 12px; } }
 .empty { padding: 16px 12px; color: var(--ink-2); }
 
 /* Calendar (S06, S07) */

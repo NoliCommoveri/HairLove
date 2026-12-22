@@ -42,7 +42,8 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - Drop "Need help signing in? ⓘ" and the "or" divider (Jen, Dec 21 2026). The screen ends at the three buttons.
 
 **S02 Today**
-- Group appointments by location.
+- Group appointments by location. The location is a colored pill above its group, not under each time; time, photo and details sit close together (Jen, Dec 21 2026).
+- No Confirmed, Pending or Running late tags, and no Running Late tile (Jen, Dec 21 2026). Done and In progress show at the row's top right once she records them. The three count tiles sit in one row.
 
 **S03 Requests**
 - Each card adds: size and length, price estimate, all requested times, "came from", hair photo thumbnails (current, to bring, inspiration) instead of a portrait, and hold expiry or "Not held".
@@ -65,6 +66,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 **S09 Appointment**
 - Add: options and add-ons beside the service, the money sentence under the amount rows (§11.1), the deposit amount in it.
 - Add **Reschedule** (opens S08 filled in) and **Cancel** (a bottom sheet with the reason and the cancellation policy applied). No separate Reschedule or Cancel screens.
+- The status bar shows the deposit, plus In progress, Done or Cancelled once recorded; never Confirmed or Running late (Jen, Dec 21 2026).
 - Keep Call / Message, the status bar, Chemical Safety, Prep Checklist, Hair to Bring, Stylist Notes, Appointment Time with Start / Done / Text: Running Late.
 
 **S11 Clients**
