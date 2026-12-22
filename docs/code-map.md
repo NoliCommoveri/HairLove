@@ -12,7 +12,7 @@
 | `public/prototype/js/pick-photo.js` | A photo chosen on the device, made small enough to keep |
 | `public/prototype/js/print-kit.js` | Print studio: sizes, layouts, the QR as paths, SVG preview, PDF, Check the QR |
 | `public/prototype/vendor/` | Vendored pdf-lib, fontkit, qrcode-generator, jsQR (see its README) |
-| `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address; `affected.js` is the "These are booked" sheet; `client-archive.js` and `service-retire.js` are Archive / Restore for a client and Hide / Archive for a service; `public.js` is the public page, `book.js`, `book-hair.js` and `book-when.js` booking's steps, `book-parts.js` what they share |
+| `public/prototype/js/pages/` | One file per screen or sheet; `index.js` lists every screen by address; `affected.js` is the "These are booked" sheet; `times-sheet.js` is Edit times on an appointment; `client-archive.js` and `service-retire.js` are Archive / Restore for a client and Hide / Archive for a service; `public.js` is the public page, `book.js`, `book-hair.js` and `book-when.js` booking's steps, `book-parts.js` what they share |
 | `public/prototype/js/version.js`, `updates.js` | The prototype's version; the "needs to update" popup for an old open copy |
 | `public/prototype/js/feedback.js`, `comments.js`, `css/proto.css` | The feedback store's phone side (key, sending, answers kept until sent); comment mode, dots and threads |
 | `public/prototype/js/question-list.js`, `passkey-test.js`, `sw.js` | The questions for Tiff; the Face ID test; the service worker for the test alert only |

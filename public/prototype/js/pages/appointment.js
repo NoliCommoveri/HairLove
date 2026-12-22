@@ -1,5 +1,5 @@
 // S09 Appointment: client with Call / Message, status bar, services with options and add-ons, the
-// chemical-safety panel, prep checklist, hair to bring, notes, appointment time with Start / Done /
+// chemical-safety panel, prep checklist, hair to bring, notes, appointment time with Start / Done / Edit times /
 // Text: Running Late, money summary with its sentence, Checkout, Record a payment, Reschedule and Cancel.
 // Plan: §18.3 S09, §8.4, §11.1, §5.2, docs/design/mockup-notes.md (S09).
 import { header, nav, icon, esc, panel, photo, face, toast, SAMPLE, pill } from '../ui.js';
@@ -9,6 +9,7 @@ import { shortDate, range, time, monDayYear, money, clockOf, fromKey } from '../
 import { client, service, loc, appt, guardianOf, apptNotes, charges, balance, depositRow, paymentsFor, tipOf, moneySentence, HAIR_SOURCE, packText } from '../model.js';
 import { cancelSheet } from './cancel-sheet.js';
 import { paymentSheet } from './payment-sheet.js';
+import { timesSheet } from './times-sheet.js';
 
 const BACK = { today: ['Today', 'today'], calendar: ['Calendar', 'calendar'], locations: ['Locations', 'locations'] };
 
@@ -104,6 +105,7 @@ function render(p) {
       <div class="trow"><span>Actual End:</span><span>${esc(a.actualEnd || '—')}</span></div>
       <button class="btn p block" data-act="start" data-fb="appt.start" ${started || cancelled ? 'disabled' : ''}>${icon('play')}Start</button>
       <button class="btn l block" data-act="done" data-fb="appt.done" ${!started || ended || cancelled ? 'disabled' : ''}>${icon('check')}Done</button>
+      <button class="btn o block sm" data-act="times" data-fb="appt.edit-times" ${cancelled || a.day > state.data.today ? 'disabled' : ''}>${icon('edit')}Edit times</button>
       <button class="btn o block sm" data-sim="opens Messages to ${esc(contact.name)} with the running-late text" data-fb="appt.running-late" ${ended || cancelled ? 'disabled' : ''}>${icon('late')}Text: Running Late</button>
     </div>`, { fb: 'appt.time' });
 
@@ -142,6 +144,7 @@ function mount(root, p) {
     toast('Marked done');
   });
   root.querySelector('[data-act=cancel]')?.addEventListener('click', () => cancelSheet(a));
+  root.querySelector('[data-act=times]')?.addEventListener('click', () => timesSheet(a));
   root.querySelector('[data-act=pay]')?.addEventListener('click', () => paymentSheet({ apptId: a.id }));
 }
 
