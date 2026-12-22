@@ -7,7 +7,8 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - The public page and the booking steps (S27–S30) use the branded top from Sign in (S01).
 - The images show **where and how** things are displayed. Their names, dates and amounts aren't the prototype's data. Business values are labeled "Sample".
 - Explanatory sentences in an image are left out (CLAUDE.md §5).
-- Text is 15–19 px, larger than the images, so it reads without zooming; screens may be longer than the images (Jen, Dec 21 2026).
+- Text and spacing follow the images: about 12.5–15.5 px text, tight cards, no added white space (Jen, Dec 21 2026). Controls drawn small take taps from just past their edge.
+- Color shading is part of the look (Jen, Dec 21 2026): satin ribbons in the header and under the navigation, a lavender page, cream title bars, cards that shade from cream to pink, lavender buttons and plum satin for the chosen one, solid icons.
 - Pictures in the prototype (portraits, hair, hair packs, service photos, the Sign in portrait) are crops of these images (Jen, Dec 21 2026).
 - Items marked **Ask Jen** are in `questions.md` and wait for her answer.
 
@@ -29,7 +30,7 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 | `S18-locations-hours` | Day rows with toggle and time selects; − / + steppers; segmented choice; list rows with edit and delete |
 
 ## Across the images
-- **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
+- **Header** (Jen, Dec 21 2026): every stylist screen uses the **short header with the back label**, as in S09–S18. It carries the ribbons and plum shading, without the tagline or the braided portrait (Jen, Dec 21 2026). The tall header in S02–S08 is replaced by it. Sign in (S01) keeps its own branded top as shown.
 - **Bottom navigation** (Jen, Dec 21 2026): **Today / Calendar / Requests / Clients / More**, in the style of the images. Checkout opens from an appointment, not a tab. More holds Menu, Locations & hours, To send, Message templates, My page, Print studio and Settings, in that order (Jen, Dec 21 2026); To send is also reached from Today's count, and Time vs. menu from a button on Menu. Screens also have doors where the work happens (Jen, Dec 21 2026): To send → Message templates; Menu and Service editor → Time vs. menu; Settings → Print studio and Payment methods; Message templates → Payment methods. The tabs in the images are replaced.
 - **Header icons** (Jen, Dec 21 2026): no bell and no menu (☰). The ⋮ appears only on screens with extra actions (e.g. the Client profile's More menu).
 - The selected tab highlight follows the screen you're on (some images highlight the wrong tab).
@@ -41,7 +42,8 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 - Drop "Need help signing in? ⓘ" and the "or" divider (Jen, Dec 21 2026). The screen ends at the three buttons.
 
 **S02 Today**
-- Group appointments by location.
+- Group appointments by location. The location is a colored pill above its group, not under each time; time, photo and details sit close together (Jen, Dec 21 2026).
+- No Confirmed, Pending or Running late tags, and no Running Late tile (Jen, Dec 21 2026). Done and In progress show at the row's top right once she records them. The three count tiles sit in one row.
 
 **S03 Requests**
 - Each card adds: size and length, price estimate, all requested times, "came from", hair photo thumbnails (current, to bring, inspiration) instead of a portrait, and hold expiry or "Not held".
@@ -64,7 +66,8 @@ The images in `mockups/` are the **design direction** for every screen: stylist,
 **S09 Appointment**
 - Add: options and add-ons beside the service, the money sentence under the amount rows (§11.1), the deposit amount in it.
 - Add **Reschedule** (opens S08 filled in) and **Cancel** (a bottom sheet with the reason and the cancellation policy applied). No separate Reschedule or Cancel screens.
-- Keep Call / Message, the status bar, Chemical Safety, Prep Checklist, Hair to Bring, Stylist Notes, Appointment Time with Start / Done / Text: Running Late.
+- The status bar shows the deposit, plus In progress, Done or Cancelled once recorded; never Confirmed or Running late (Jen, Dec 21 2026).
+- Keep Call / Message, the status bar, Chemical Safety, Prep Checklist, Hair to Bring, Stylist Notes, Appointment Time with Start / Done / **Edit times** (Jen, Dec 21 2026) / Text: Running Late.
 
 **S11 Clients**
 - As shown, plus an **Archived** filter (Jen, Dec 21 2026).

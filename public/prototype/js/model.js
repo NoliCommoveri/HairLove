@@ -100,10 +100,6 @@ export function checks({ day, start, minutes, locId, ignoreId, ignoreHold }) {
   return out;
 }
 
-export function runningLate(a, todayKey, nowMin) {
-  return a.day === todayKey && a.status === 'confirmed' && !a.actualStart && nowMin > a.start + 10;
-}
-
 // Checkout's method choices (§26.4): her methods that are on, in her order, then gift card;
 // her methods that are off under "Other methods", so an old way of paying can still be recorded.
 // `keep` adds a method a row already has (a voided row re-entered) if it's no longer listed.

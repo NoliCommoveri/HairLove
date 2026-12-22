@@ -5,7 +5,7 @@
 import { header, nav, icon, esc, photo, face, sheet, toast, SAMPLE } from '../ui.js';
 import { state } from '../state.js';
 import { go, redraw } from '../main.js';
-import { time, length, money } from '../fmt.js';
+import { time, length, money, longDate } from '../fmt.js';
 import { client, service, appt, estimate, checks, depositRow, cell, PACK_PRICE, hairSources, hairLine } from '../model.js';
 import { paymentSheet } from './payment-sheet.js';
 
@@ -45,7 +45,7 @@ function render(p) {
   const end = endOf(v);
   const minutes = end - v.start;
 
-  const who = c ? `<div class="who">${face(c, 64, 'ph-sq')}<div><h2>${esc(c.name)}</h2><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
+  const who = c ? `<div class="who">${face(c, 72, 'ph-sq')}<div><h2>${esc(c.name)}</h2><p class="muted"><i>${c.status === 'new' ? 'New client' : `Client since ${c.since}`}</i></p></div></div>`
     : `<button class="btn o block" data-act="pick" data-fb="form.choose-client">${icon('search')}Choose Client</button>`;
 
   const locs = D.locations.length === 1
@@ -86,7 +86,7 @@ function render(p) {
     <div class="card title-card" data-fb="form.title"><button class="round-back" data-go="${back[1]}" data-params='${editing ? `{"id":"${editing.id}","from":"${esc(p.from || 'today')}"}` : '{}'}' data-fb="form.back" aria-label="Back">${icon('back')}</button><h1>${title}</h1></div>
     ${sec(1, 'Client', who + err(v, 'client'), 'client', c ? `<button class="btn l sm sec-btn" data-act="pick" data-fb="form.change-client">Change Client${icon('next')}</button>` : '')}
     ${sec(2, 'Date &amp; Time', `
-      <label class="field box ic">${icon('calendar', 'fi')}<span>Appointment Date</span><input id="f-day" type="date" value="${v.day}" data-fb="form.date"></label>
+      <label class="field box ic date">${icon('calendar', 'fi')}<span>Appointment Date</span><b aria-hidden="true">${longDate(v.day)}</b><input id="f-day" type="date" value="${v.day}" data-fb="form.date"></label>
       <div class="grid2">
         <label class="field box ic">${icon('clock', 'fi')}<span>Start Time</span><select id="f-start" data-fb="form.start">${timeOptions(v.start, 6 * 60, 21 * 60)}</select></label>
         <label class="field box ic">${icon('clock', 'fi')}<span>End Time</span><select id="f-end" data-fb="form.end">${timeOptions(end, v.start + STEP, 23 * 60 + 45)}</select></label></div>

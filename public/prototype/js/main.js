@@ -9,6 +9,8 @@ import { startComments } from './comments.js';
 import { startUpdates } from './updates.js';
 
 setBadges(counts);
+// iPhones zoom the page when a field with text under 16px is tapped. This stops that; pinch to zoom still works there.
+if (/iP(hone|ad|od)/.test(navigator.userAgent)) document.querySelector('meta[name=viewport]')?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');
 const app = document.getElementById('app');
 let current = null;
 

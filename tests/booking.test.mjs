@@ -188,6 +188,7 @@ test('a second request from the same person replaces the first hold; a blocked n
 
 test('typing, switching who it’s for, and tapping choices lose nothing and never scroll', async () => {
   const { page, errors } = await start('new', 360);
+  await page.setViewportSize({ width: 360, height: 760 }); // short enough to scroll, with the add-ons in view
   await page.click('[data-act=book]');
   await page.click('[data-loc=L1]');
   await page.click('[data-who=child]');
@@ -198,7 +199,7 @@ test('typing, switching who it’s for, and tapping choices lose nothing and nev
   await page.click('[data-who=me]');
   await page.click('[data-who=child]');
   assert.equal(await page.inputValue('[data-name="0"]'), 'Ava');
-  const y = await page.evaluate(() => { scrollTo(0, 150); return scrollY; });
+  const y = await page.evaluate(() => { scrollTo(0, 145); return scrollY; });
   assert.ok(y > 100);
   await page.click('[data-addon=a2]');
   assert.equal(await page.evaluate(() => scrollY), y);

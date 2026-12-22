@@ -11,20 +11,26 @@
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#fbf6f2, #160b21);
+  --bg: light-dark(#f8edf9, #160b21);
+  --edge: light-dark(#efd9f7, #28143c);
+  --page: linear-gradient(90deg, var(--edge), var(--bg) 16%, var(--bg) 84%, var(--edge));
   --bg-2: light-dark(#f4ebf8, #1d1029);
-  --card: light-dark(#fffbf8, #22142f);
-  --card-2: light-dark(#f7effc, #2b1a3c);
+  --card: light-dark(#fdf6f0, #22142f);
+  --ivory: light-dark(#fbf6f2, #160b21);
+  --cream: light-dark(#fff6ea, #2d1b3b);
+  --field: light-dark(#fbf1fb, #2a193a);
+  --card-2: light-dark(#f4e6fb, #2b1a3c);
   --ink: light-dark(#2b1142, #f4eafc);
   --ink-2: light-dark(#5a4470, #c9b6da);
   --accent: light-dark(#4b1a72, #d6b8f3);
+  --head: light-dark(#351060, #e6d2fa);
   --plum: #4b1a72;
   --plum-d: #34104f;
   --plum-l: #6b3a99;
   --on-plum: #ffffff;
-  --lav: light-dark(#ecdcfb, #3a2452);
-  --lav-2: light-dark(#d6bdf0, #5b3b7d);
-  --line: light-dark(#e6d9ef, #3a2850);
+  --lav: light-dark(#e7d1fa, #3a2452);
+  --lav-2: light-dark(#cdaeea, #5b3b7d);
+  --line: light-dark(#e2cfee, #3a2850);
   --ok: light-dark(#1f7a37, #86d89a);
   --ok-bg: light-dark(#dcf3d7, #17391f);
   --warn: light-dark(#9a4a0c, #f4ad70);
@@ -37,7 +43,11 @@
   --loc-2-bar: light-dark(#a3386b, #f29cc3);
   --loc-3: light-dark(#d8eef0, #1f4549);
   --loc-3-bar: light-dark(#23727a, #8fd6dd);
+  --card-fill: linear-gradient(165deg, var(--cream), var(--card) 45%, light-dark(#faecf5, #26163a));
+  --lav-fill: linear-gradient(180deg, light-dark(#f0e0fd, #45305f), light-dark(#dfc3f6, #35204c));
+  --satin: linear-gradient(100deg, #3b1163, #5a2690 45%, #45186f 70%, #350f58);
   --shadow: 0 2px 10px light-dark(rgba(75, 26, 114, .10), rgba(0, 0, 0, .35));
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b1a72' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
   --radius: 14px;
   --serif: "Crimson Pro", Georgia, "Times New Roman", serif;
   --sans: "Lato", "Helvetica Neue", Arial, sans-serif;
@@ -45,41 +55,48 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 :root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
+:root[data-theme=dark] { color-scheme: dark; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6b8f3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6b8f3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E"); } }
 
 * { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { scroll-padding-bottom: 140px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg-2);
   color: var(--ink);
-  font: 17px/1.35 var(--serif);
+  font: 14.5px/1.25 var(--serif);
   overflow-x: clip;
 }
 #app {
   max-width: 430px;
   margin: 0 auto;
   min-height: 100dvh;
-  background: var(--bg);
+  background: var(--page);
   position: relative;
   overflow-x: clip;
 }
 @media (min-width: 600px) {
   #app { box-shadow: 0 0 40px rgba(52, 16, 79, .18); }
 }
-h1, h2, h3 { margin: 0; line-height: 1.15; color: var(--accent); }
-h1 { font-size: 28px; font-weight: 700; }
-h2 { font-size: 22px; font-weight: 700; }
-h3 { font-size: 19px; font-weight: 700; }
+h1, h2, h3 { margin: 0; line-height: 1.12; color: var(--head); }
+h1 { font-size: 24px; font-weight: 700; }
+h2 { font-size: 19px; font-weight: 700; }
+h3 { font-size: 16.5px; font-weight: 700; }
 p { margin: 0; }
 img { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
-input, select, textarea { font-size: 17px; }
+input, select, textarea { font-size: 14.5px; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid #9a5fd6; outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .muted { color: var(--ink-2); }
-.small { font-size: 15px; }
+.small { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 svg.i { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Solid icons, as in the guide images: .f is filled, .in is a line over the fill, .cut is a gap in it. */
+.i .f { fill: currentColor; }
+.i .in { stroke: var(--ic-in, var(--card)); }
+.i .cut { fill: var(--ic-in, var(--card)); stroke: none; }
+.ph, .btn.p, .status-bar, [aria-pressed=true], [aria-current=page], .btn.o.on { --ic-in: #43176f; }
+.i.fi .f { fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

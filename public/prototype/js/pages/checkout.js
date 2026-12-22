@@ -102,6 +102,7 @@ function mount(root, p) {
     const stamp = Date.now();
     co.rows.filter((r) => num(r.amount)).forEach((r, i) => D.payments.push({ id: `t${stamp}${i}`, appt: a.id, client: a.client, paidBy: r.paidBy, type: 'payment', amount: num(r.amount), method: r.method, day: D.today, status: 'recorded' }));
     if (a.status !== 'done') a.status = 'done';
+    a.checkedOut = true;
     const from = p.from || 'today';
     go('appointment', { id: a.id, from });
     toast(t.bal > 0 ? `Checkout finished · ${money(t.bal)} still owed` : 'Checkout finished');

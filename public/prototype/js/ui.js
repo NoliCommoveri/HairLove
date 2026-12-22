@@ -12,16 +12,39 @@ export function icon(name, extra = '') {
   return `<svg class="i ${extra}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 
-const WAVE = `<svg class="hdr-wave" viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true">
-<path d="M0 10 C90 30 180 0 270 8 C320 12 360 18 390 6 L390 26 L0 26Z" fill="rgba(200,160,240,.55)"/>
-<path d="M0 16 C100 30 200 6 290 14 C340 18 370 22 390 14 L390 26 L0 26Z" fill="var(--bg)"/></svg>`;
+// The header's plum shading and satin ribbons, drawn from the guide images (S09–S18).
+export const RIBBONS = `<svg class="hdr-art" viewBox="0 0 390 76" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="hl-bg" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#5c2a94"/><stop offset=".22" stop-color="#43176f"/><stop offset=".5" stop-color="#341058"/><stop offset=".74" stop-color="#4a1c7c"/><stop offset="1" stop-color="#2e0c50"/></linearGradient>
+<linearGradient id="hl-r1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7a3cc0" stop-opacity=".15"/><stop offset=".45" stop-color="#a56be6"/><stop offset=".62" stop-color="#e3c6ff"/><stop offset=".8" stop-color="#8d4fd2"/><stop offset="1" stop-color="#6a2fae" stop-opacity=".5"/></linearGradient>
+<linearGradient id="hl-r2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98af0"/><stop offset=".18" stop-color="#6d34ae"/><stop offset=".5" stop-color="#8a4ed0"/><stop offset=".74" stop-color="#e9d2ff"/><stop offset=".88" stop-color="#a06ae2"/><stop offset="1" stop-color="#dcbcff"/></linearGradient>
+<linearGradient id="hl-r3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d44c2"/><stop offset=".3" stop-color="#4a1c7c"/><stop offset=".65" stop-color="#6a30ac"/><stop offset="1" stop-color="#9a62dd"/></linearGradient>
+<linearGradient id="hl-r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79af8" stop-opacity=".75"/><stop offset="1" stop-color="#8247c6" stop-opacity=".12"/></linearGradient>
+<linearGradient id="hl-ic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4fd0"/><stop offset="1" stop-color="#3b1163"/></linearGradient>
+<linearGradient id="hl-bad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee4560"/><stop offset="1" stop-color="#b3183a"/></linearGradient>
+</defs>
+<path d="M0 0H390V60C350 54 318 72 262 73C190 74 150 58 88 64C52 67 24 70 0 62Z" fill="url(#hl-bg)"/>
+<path d="M96 0C70 18 60 40 74 65C54 66 34 68 20 66C10 40 26 12 52 0Z" fill="#8a52cf" opacity=".2"/>
+<path d="M338 0C310 22 286 46 236 72C290 74 330 62 352 58C358 34 372 14 390 4V0Z" fill="#8a52cf" opacity=".26"/>
+<path d="M22 0C4 16 0 38 16 60C22 66 30 67 38 67C16 54 8 28 30 0Z" fill="url(#hl-r4)"/>
+<path d="M352 0C334 26 298 52 232 70C306 60 348 32 366 0Z" fill="url(#hl-r1)" opacity=".85"/>
+<path d="M0 55C28 66 58 62 92 58C156 51 196 70 262 67C318 64 346 45 390 50V61C350 55 318 73 262 74C190 75 150 60 88 66C52 69 24 72 0 64Z" fill="url(#hl-r3)"/>
+<path d="M0 58C28 69 58 65 92 61C156 55 196 73 262 69C316 65 344 41 390 38V46C348 48 320 70 262 73.500C194 76 156 59 92 64.500C58 67.500 28 71 0 62Z" fill="url(#hl-r2)"/>
+</svg>`;
+// The ribbons under the bottom navigation (S02, S03, S08).
+const FOOT = `<svg class="nav-art" viewBox="0 0 390 34" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="hl-f1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a4fd0"/><stop offset=".3" stop-color="#d9b8ff"/><stop offset=".6" stop-color="#8f56d6"/><stop offset="1" stop-color="#e3c8ff"/></linearGradient>
+<linearGradient id="hl-f2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b1a7c"/><stop offset=".5" stop-color="#2f0c52"/><stop offset="1" stop-color="#5a2690"/></linearGradient></defs>
+<path d="M0 12C60 30 120 14 190 22C270 32 330 22 390 8V34H0Z" fill="url(#hl-f1)"/>
+<path d="M0 20C60 34 130 20 200 27C280 34 340 28 390 17V34H0Z" fill="#6a30ac"/>
+<path d="M0 25C70 36 130 24 200 30C280 36 340 32 390 24V34H0Z" fill="url(#hl-f2)"/></svg>`;
 
 // Short header: back label on the left, the wordmark in the middle, an optional action on the right.
 export function header({ back = '', backTo = '', backParams = null, right = '' } = {}) {
   const b = back
     ? `<button class="back" data-go="${esc(backTo)}" ${backParams ? `data-params='${esc(JSON.stringify(backParams))}'` : ''} data-fb="header.back">${icon('back')}${esc(back)}</button>`
     : '';
-  return `<header class="hdr"><div class="hdr-l">${b}</div>${wordmark('wm')}<div class="hdr-r">${right}</div>${WAVE}</header>`;
+  return `<header class="hdr"><div class="hdr-l">${b}</div>${wordmark('wm')}<div class="hdr-r">${right}</div>${RIBBONS}</header>`;
 }
 
 const TABS = [
@@ -39,7 +62,7 @@ export function nav(active) {
   return `<nav class="nav" aria-label="Main">${TABS.map(([r, ic, label]) => {
     const n = badges[r] ? `<span class="badge" aria-label="${badges[r]} waiting">${badges[r]}</span>` : '';
     return `<button data-go="${r}" data-fb="nav.${r}" ${r === active ? 'aria-current="page"' : ''}>${icon(ic)}${label}${n}</button>`;
-  }).join('')}</nav>`;
+  }).join('')}${FOOT}</nav>`;
 }
 
 export function panel(ic, title, body, { fb, extra = '', cls = '' } = {}) {

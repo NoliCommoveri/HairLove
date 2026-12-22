@@ -95,7 +95,7 @@ test('every button, field and card has a data-fb id', async () => {
   }
   // Sheets too
   await open(page, 'appointment', { id: 'a1', from: 'today' });
-  for (const act of ['cancel', 'pay']) {
+  for (const act of ['cancel', 'pay', 'times']) {
     await page.click(`[data-act=${act}]`);
     assert.deepEqual((await measure(page)).missing, [], `missing data-fb in ${act} sheet`);
     await page.click('.sheet [data-close]');
@@ -107,7 +107,7 @@ test('sheets fit every phone width', async () => {
   for (const width of WIDTHS) {
     const { page, errors } = await newPage(width);
     await open(page, 'appointment', { id: 'a1', from: 'today' });
-    for (const act of ['cancel', 'pay']) {
+    for (const act of ['cancel', 'pay', 'times']) {
       await page.click(`[data-act=${act}]`);
       const m = await measure(page);
       assert.deepEqual(m.clipped, [], `${act} sheet past the edge @${width}`);
@@ -556,5 +556,95 @@ test('room to tap never moves a control: Edit stays in the corner of the client 
   await open(page, 'client', { id: 'c1' });
   const [card, edit] = await page.evaluate(() => ['.prof', '.prof-edit'].map((s) => document.querySelector(s).getBoundingClientRect().toJSON()));
   assert.ok(edit.top - card.top < 20 && card.right - edit.right < 20);
+  await page.close();
+});
+
+test('the look: ribbons on every stylist screen, and a client’s name never sits under Change Client', async () => {
+  for (const width of [320, 390]) {
+    const { page } = await newPage(width);
+    for (const [route, params] of [['you-are'], ['today'], ['requests'], ['clients'], ['client', { id: 'c1' }], ['locations']]) {
+      await open(page, route, params);
+      assert.equal(await page.locator('.hdr .hdr-art').count(), 1, `header ribbons on ${route}`);
+      if (route !== 'you-are') assert.equal(await page.locator('.nav .nav-art').count(), 1, `navigation ribbons on ${route}`);
+    }
+    await open(page, 'edit-appointment', { id: 'a2', from: 'today' });
+    const hit = await page.evaluate(() => {
+      const r = document.createRange(); r.selectNodeContents(document.querySelector('.who h2'));
+      const a = r.getBoundingClientRect(), b = document.querySelector('.sec-btn').getBoundingClientRect();
+      return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+    });
+    assert.equal(hit, false, `name under the button at ${width}px`);
+    await page.close();
+  }
+});
+
+test('Today: the location is a pill over its appointments, no status is guessed from the clock, and nothing in a row wraps', async () => {
+  for (const width of [320, 360, 375, 390, 412, 430]) {
+    const { page } = await newPage(width);
+    await page.clock.setFixedTime(new Date(new Date().setHours(23, 30, 0, 0))); // long after every start time
+    await page.reload();
+    await open(page, 'today');
+    assert.equal(await page.locator('.loc-h .chip').count(), await page.locator('.loc-group').count());
+    assert.equal(await page.locator('.appt-time .chip').count(), 0, 'no second location tag under the time');
+    assert.equal(await page.locator('.appt-row .pill').count(), 0, 'no status until she records one');
+    assert.doesNotMatch(await page.locator('main').innerText(), /running late|confirmed/i);
+    await open(page, 'appointment', { id: 'a1', from: 'today' });
+    assert.doesNotMatch(await page.locator('.status-bar').innerText(), /running late|confirmed/i);
+    await page.evaluate(async () => { const { state } = await import('./js/state.js'); state.data.appointments.find((a) => a.id === 'a1').status = 'in-progress'; });
+    await open(page, 'today');
+    const rows = await page.evaluate(() => [...document.querySelectorAll('.appt-row')].map((r) => {
+      const n = r.querySelector('.appt-name').getBoundingClientRect(), p = r.querySelector('.pill')?.getBoundingClientRect();
+      return { pill: !!p, beside: !p || (p.left >= n.right && p.top < n.bottom), h: r.querySelector('.appt-info > :nth-child(2)').offsetHeight };
+    }));
+    assert.equal(rows.filter((x) => x.pill).length, 1);
+    for (const x of rows) { assert.ok(x.beside, `status beside the name at ${width}px`); assert.ok(x.h < 25, `service on one line at ${width}px`); }
+    const tiles = await page.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => t.querySelector('.tile-t span').scrollWidth <= t.clientWidth && t.scrollWidth <= t.clientWidth));
+    assert.deepEqual(tiles, [true, true, true], `tile labels fit at ${width}px`);
+    await page.close();
+  }
+});
+
+test('Edit times: she can enter or fix the start and end afterwards, and a wrong or half-typed time saves nothing', async () => {
+  const { page, errors } = await newPage(390);
+  await open(page, 'appointment', { id: 'a1', from: 'today' });
+  const visit = () => page.evaluate(async () => { const a = (await import('./js/state.js')).state.data.appointments.find((x) => x.id === 'a1'); return [a.actualStart || '', a.actualEnd || '', a.status]; });
+  const edit = async (s, e) => { await page.click('[data-act=times]'); await page.fill('#at-start', s); await page.fill('#at-end', e); await page.click('[data-act=save-times]'); };
+  await page.click('[data-act=times]');
+  assert.deepEqual([await page.inputValue('#at-start'), await page.inputValue('#at-end')], ['', ''], 'planned times are never filled in as real ones');
+  await page.click('.sheet [data-close]');
+
+  await edit('', '11:50');
+  assert.match(await page.locator('#at-err').innerText(), /start time/);
+  await page.click('.sheet [data-close]');
+  await edit('12:10', '09:05');
+  assert.match(await page.locator('#at-err').innerText(), /after the start/);
+  await page.click('.sheet [data-close]');
+  assert.deepEqual(await visit(), ['', '', 'confirmed']);
+
+  await edit('09:05', '12:10');
+  assert.deepEqual(await visit(), ['9:05 AM', '12:10 PM', 'done']);
+  assert.match(await page.locator('[data-fb="appt.time"]').innerText(), /9:05 AM[\s\S]*12:10 PM/);
+  await page.click('.toast button');
+  assert.deepEqual(await visit(), ['', '', 'confirmed'], 'Undo');
+
+  await page.click('[data-act=start]');
+  await edit('00:15', '');
+  assert.deepEqual(await visit(), ['12:15 AM', '', 'in-progress'], 'a late tap on Start can be fixed');
+  await page.click('[data-act=times]');
+  assert.equal(await page.inputValue('#at-start'), '00:15');
+  await page.locator('#at-start').focus();
+  await page.keyboard.press('Backspace');
+  await page.click('[data-act=save-times]');
+  assert.deepEqual(await visit(), ['12:15 AM', '', 'in-progress'], 'a half-typed time keeps the saved one');
+  await page.click('.sheet [data-close]');
+  await edit('', '');
+  assert.deepEqual(await visit(), ['', '', 'confirmed'], 'an accidental Start can be cleared');
+
+  await page.evaluate(async () => { (await import('./js/state.js')).state.data.appointments.find((x) => x.id === 'a1').checkedOut = true; });
+  await edit('', '');
+  assert.equal((await visit())[2], 'done', 'a visit already checked out stays done');
+  await open(page, 'appointment', { id: 'a5', from: 'calendar' });
+  assert.ok(await page.locator('[data-act=times]').isDisabled(), 'not before the day');
+  assert.deepEqual(errors, []);
   await page.close();
 });

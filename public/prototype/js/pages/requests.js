@@ -13,7 +13,7 @@ const STATUS = { adjusted: 'Waiting for the client', consult: 'Needs consult' };
 
 export function holdLine(r) {
   const h = holdOf(r);
-  return h ? `<span>${icon('clock')}Held until ${esc(shortDate(h.expiresDay))}, ${time(h.expiresAt)}</span>` : `<span class="warn-t">${icon('alert')}Not held</span>`;
+  return h ? `<span>${icon('clock')}<span>Held until ${esc(shortDate(h.expiresDay))}, <span class="nowrap">${time(h.expiresAt)}</span></span></span>` : `<span class="warn-t">${icon('alert')}Not held</span>`;
 }
 export const optsText = (p) => [p.size, p.len].filter(Boolean).join(' • ');
 export function personLine(p) {
@@ -42,14 +42,14 @@ function card(r) {
   const dep = r.people.reduce((t, p) => t + (service(p.service).deposit || 0), 0);
   return `<section class="card req" data-fb="requests.card.${r.id}">
     <div class="req-side"><span class="badge-tag ${r.kind}">${r.kind === 'new' ? 'New' : 'Returning'}</span>${client(r.from)?.archived ? '<span class="badge-tag returning">Archived</span>' : ''}
-      <div class="thumbs">${pics.map((src, i) => photo(src, ['Current hair', 'Hair to bring', 'Inspiration'][i] || '', 'ph-sq', 56)).join('')}</div></div>
+      <div class="thumbs">${pics.map((src, i) => photo(src, ['Current hair', 'Hair to bring', 'Inspiration'][i] || '', 'ph-sq', 66)).join('')}</div></div>
     <div class="req-main">
       <h2>${esc(c.name)}${fam ? ' <span class="muted small">for</span>' : ''}</h2>
       ${fam ? r.people.map((p) => `<p class="req-person"><b>${esc(client(p.client).name)}</b><i>${esc(personLine(p))}</i></p>`).join('') : `<p class="req-svc"><i>${esc(personLine(r.people[0]))}</i></p>`}
       ${STATUS[r.status] || r.needsConsult ? `<span class="pill warn">${icon('hourglass')}${STATUS[r.status] || STATUS.consult}</span>` : ''}
       <div class="req-lines">
         ${r.times.map(([d, t]) => `<span>${icon('calendar')}${esc(shortDate(d))}, ${time(t)}</span>`).join('')}
-        <span>${icon('hourglass')}About ${length(e.minutes)} · ${money(e.price)} – ${money(e.high)} ${SAMPLE}</span>
+        <span>${icon('hourglass')}<span>About ${length(e.minutes)} · <span class="nowrap">${money(e.price)} – ${money(e.high)}</span> ${SAMPLE}</span></span>
         <span>${icon(L.kind === 'home' ? 'home' : 'pin')}${esc(L.name)}</span>
         <hr>
         <span>${icon('hair')}Hair: ${r.people.map((p) => HAIR_SHORT[p.hair] || 'None').join(', ')}</span>
@@ -57,8 +57,8 @@ function card(r) {
         <span>${icon('send')}Came from: ${esc(r.cameFrom)}</span>
         ${holdLine(r)}
       </div>
-      <button class="btn p sm req-btn" data-go="request" data-params='{"id":"${r.id}","from":"requests"}' data-fb="requests.card.${r.id}.review">Review Request${icon('next')}</button>
-    </div></section>`;
+    </div>
+    <div class="req-act"><button class="btn p sm req-btn" data-go="request" data-params='{"id":"${r.id}","from":"requests"}' data-fb="requests.card.${r.id}.review"><span>Review Request</span>${icon('next')}</button></div></section>`;
 }
 
 function listHtml(u) {

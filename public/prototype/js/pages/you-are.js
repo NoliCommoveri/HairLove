@@ -1,7 +1,7 @@
 // S00 You are…: pick who you are and where to start, the prototype version, and Reset sample data.
 // Tiff the stylist, a new client, a parent, Tiff the owner; and the review tools:
 // Questions for Tiff, Phone check, My comments (decision 52). Plan: §17.3, §18.3 S00.
-import { icon, esc, toast } from '../ui.js';
+import { icon, esc, toast, RIBBONS } from '../ui.js';
 import { wordmark } from '../brand.js';
 import { state, save, resetData, VERSION } from '../state.js';
 import { go, redraw } from '../main.js';
@@ -26,7 +26,7 @@ const REVIEW = [
 ];
 
 function render() {
-  return `<header class="hdr proto-hdr"><div></div>${wordmark('wm')}<div></div></header>
+  return `<header class="hdr proto-hdr"><div></div>${wordmark('wm')}<div></div>${RIBBONS}</header>
   <main class="page no-nav">
     <div class="title-card card" data-fb="youare.title"><h1>You are…</h1><p class="muted">Prototype ${VERSION}</p></div>
     <section class="panel" data-fb="youare.stylist"><h2 class="ph">${icon('scissors')}<span class="grow">Tiff the stylist</span></h2>

@@ -80,7 +80,7 @@ function locCard(L, D) {
         <div class="hours" data-fb="${f}.hours"><b>Hours</b>${days}</div>
         <div class="loc-side">
           <div class="grid2 steps"><div class="field"><span>${icon('clock')} Setup Minutes</span>${stepper(`${L.id}-setup`, L.setup, `${f}.setup`, 'Setup minutes')}</div>
-          <div class="field"><span>${icon('hair')} Cleanup Minutes</span>${stepper(`${L.id}-cleanup`, L.cleanup, `${f}.cleanup`, 'Cleanup minutes')}</div></div>
+          <div class="field"><span>${icon('sparkle')} Cleanup Minutes</span>${stepper(`${L.id}-cleanup`, L.cleanup, `${f}.cleanup`, 'Cleanup minutes')}</div></div>
           <hr>
           <p><b>${icon('eye')} Address Release Rule</b>${info('loc.release-info', 'address release')}</p>
           <div class="seg wrap4 rel" role="group" aria-label="${esc(L.name)} address release" data-fb="${f}.release">${RELEASE.map(([k, w]) => `<button aria-pressed="${L.release === k}" data-rel="${k}" data-lid="${L.id}" data-fb="${f}.release.${k}">${w}</button>`).join('')}</div>
